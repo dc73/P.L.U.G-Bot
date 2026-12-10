@@ -2,8 +2,8 @@
   "modules": [
     {
       "type": "registry",
-      "name": "TODO: viam-labs_mujoco-sim or viam-labs_isaac-sim",
-      "module_id": "TODO: viam-labs:mujoco-sim or viam-labs:isaac-sim",
+      "name": "viam-labs_mujoco-sim",
+      "module_id": "viam-labs:mujoco-sim",
       "version": "latest"
     },
     {
@@ -17,7 +17,7 @@
     {
       "name": "sim-world",
       "api": "rdk:component:generic",
-      "model": "TODO: viam-labs:mujoco-sim:world or viam-labs:isaac-sim:world",
+      "model": "viam-labs:mujoco-sim:world",
       "attributes": {}
     }
   ],
