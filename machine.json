@@ -1,0 +1,34 @@
+{
+  "modules": [
+    {
+      "type": "registry",
+      "name": "TODO: viam-labs_mujoco-sim or viam-labs_isaac-sim",
+      "module_id": "TODO: viam-labs:mujoco-sim or viam-labs:isaac-sim",
+      "version": "latest"
+    },
+    {
+      "type": "registry",
+      "name": "hackathons_simjam-template",
+      "module_id": "hackathons:simjam-template",
+      "version": "latest"
+    }
+  ],
+  "components": [
+    {
+      "name": "sim-world",
+      "api": "rdk:component:generic",
+      "model": "TODO: viam-labs:mujoco-sim:world or viam-labs:isaac-sim:world",
+      "attributes": {}
+    }
+  ],
+  "services": [
+    {
+      "name": "simjam-test",
+      "api": "rdk:service:generic",
+      "model": "hackathons:simjam-template:simjam-test",
+      "attributes": {
+        "world": "sim-world"
+      }
+    }
+  ]
+}

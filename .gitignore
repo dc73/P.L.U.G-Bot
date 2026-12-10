@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.installed
+*.egg-info/
+.ruff_cache/
+
+# Build output (viam module build and PyInstaller)
+build/
+dist/
+*.spec
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Keep heavy assets out of Git. Link to them or add a download step in the README.
+*.stl
+*.obj
+*.usd
+*.usda
+*.usdc
+*.usdz
+*.glb
+*.gltf
+*.fbx
+*.mp4
+*.mov
+*.webm
+
+# Never commit credentials
+*.env
+.env*
+viam.json
