@@ -181,7 +181,10 @@ def main():
         art.set_dof_position_targets(np.full((1, 2), width), dof_indices=finger_idx)
 
     def snap(tag):
-        rep.orchestrator.step(rt_subframes=4)
+        # Replicator's step() pauses the timeline by default, which would freeze physics.
+        rep.orchestrator.step(rt_subframes=4, pause_timeline=False)
+        if not timeline.is_playing():
+            timeline.play()
         for n, a in annotators.items():
             rgba = a.get_data()
             if rgba is not None and np.size(rgba):
@@ -191,7 +194,9 @@ def main():
     log = []
 
     def mark(name, **extra):
-        entry = {"t": round(time.monotonic() - t0, 1), "step": name, **extra}
+        entry = {"t": round(time.monotonic() - t0, 1), "step": name,
+                 "q_deg": np.round(np.degrees(art.get_dof_positions().numpy()[0][arm_idx]), 1).tolist(),
+                 "fingers_m": np.round(art.get_dof_positions().numpy()[0][finger_idx], 4).tolist(), **extra}
         log.append(entry)
         print("STEP", json.dumps(entry), flush=True)
 
