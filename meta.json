@@ -17,6 +17,12 @@
       "model": "hackathons:plug-bot:pill-qr-classifier",
       "markdown_link": "README.md",
       "short_description": "Identifies QR-labeled simulation pills."
+    },
+    {
+      "api": "rdk:service:vision",
+      "model": "hackathons:plug-bot:pill-barcode",
+      "markdown_link": "README.md",
+      "short_description": "Reads EAN-13 bottle labels and names the pill."
     }
   ],
   "entrypoint": "dist/main",

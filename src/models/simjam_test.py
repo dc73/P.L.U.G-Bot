@@ -16,7 +16,9 @@ from viam.services.motion import Motion
 from viam.services.vision import Vision
 from viam.utils import struct_to_dict
 
+from . import layout
 from .cabinet_workflow import cabinet_to_tray
+from .plug_controller import PlugController
 
 LOGGER = getLogger(__name__)
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -37,6 +39,25 @@ CABINET_RESOURCES = {
 }
 
 
+V3_RESOURCES = {
+    "world": (GenericComponent, "world"),
+    "arm": (Arm, "arm-1"),
+    "gripper": (Gripper, "gripper"),
+    "motion": (Motion, "builtin"),
+    "cabinet_left": (Arm, "cabinet-left"),
+    "cabinet_right": (Arm, "cabinet-right"),
+    "roller": (Arm, "hopper-roller"),
+    "barcode": (Vision, "pill-barcode"),
+}
+REQUEST_FORMAT = {
+    "reset": {"command": "reset"},
+    "run": {"command": "run", "mode": "identify | full", "schedule": "ABCDABC (default)",
+            "force_seat": "optional A-D: pick this seat whatever the schedule says (wrong-pill test)"},
+    "status": {"command": "status"},
+    "describe": {"command": "describe"},
+}
+
+
 class SimJamTest(Generic, EasyResource):
     MODEL = "hackathons:plug-bot:simjam-test"
 
@@ -51,6 +72,9 @@ class SimJamTest(Generic, EasyResource):
     @classmethod
     def validate_config(cls, config):
         attrs = struct_to_dict(config.attributes)
+        if attrs.get("workflow") == "plug-v3":
+            names = [str(attrs.get(key, name)) for key, (_, name) in V3_RESOURCES.items()]
+            return names + list(attrs.get("bottle_detectors", {}).values()), []
         if attrs.get("workflow") == "cabinet-to-tray":
             resources = CABINET_RESOURCES
         elif attrs.get("workflow") == "single-franka":
@@ -72,6 +96,21 @@ class SimJamTest(Generic, EasyResource):
                 setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
             self.camera = str(attrs.get("camera", "pill-inspection-cam"))
             self.gripper_name = str(attrs.get("gripper", "gripper"))
+        elif self.workflow == "plug-v3":
+            for key, (api, name) in V3_RESOURCES.items():
+                setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
+            self.gripper_name = str(attrs.get("gripper", "gripper"))
+            self.wrist_camera_name = str(attrs.get("wrist_camera", "wrist-cam"))
+            self.shelf_camera_name = str(attrs.get("shelf_camera", "shelf-cam"))
+            self.layout = attrs.get("cabinet_layout") or {}
+            self.schedule = str(attrs.get("schedule", "ABCDABC")).upper()
+            self.pour_tcp = tuple(attrs.get("pour_tcp_m", (0.30, -0.10, 1.12)))
+            self.park_tcp = tuple(attrs.get("park_tcp_m", (0.05, 0.05, 1.30)))
+            self.controller_settings = attrs.get("controller", {})
+            self.bottle_detectors = {
+                letter: dependencies[Vision.get_resource_name(name)]
+                for letter, name in attrs.get("bottle_detectors", {}).items()
+            }
         elif self.workflow == "cabinet-to-tray":
             for key, (api, name) in CABINET_RESOURCES.items():
                 setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
@@ -81,6 +120,31 @@ class SimJamTest(Generic, EasyResource):
                 letter: dependencies[Vision.get_resource_name(name)]
                 for letter, name in attrs.get("bottle_detectors", {}).items()
             }
+
+    async def home(self):
+        """Planned retreat to the park pose above the base (never a raw joint sweep)."""
+        x, y, z = self.park_tcp
+        destination = PoseInFrame(reference_frame="world", pose=Pose(x=1000 * x, y=1000 * y, z=1000 * z, o_z=-1))
+        if not await self.motion.move(self.gripper_name, destination, timeout=60):
+            raise RuntimeError("no collision-free path to the park pose")
+
+    async def identify(self):
+        """Fast real test: open doors, survey, and barcode-check every seat."""
+        controller = PlugController(self, self.controller_settings)
+        metrics = {"seats": {}, "steps": controller.log, "first_failure": None}
+        try:
+            metrics["door_angles_deg"] = [round(a * 57.2958, 1) for a in await controller.open_doors()]
+            metrics["survey"] = await controller.survey()
+            for letter in "ABCD":
+                metrics["seats"][letter] = await controller.scan(letter, f"demo-pill-{letter.lower()}")
+            await self.home()
+        except Exception as error:  # noqa: BLE001
+            metrics["first_failure"] = {"step": controller.step, "error": str(error)}
+        metrics["current_step"] = controller.step
+        ok = metrics["first_failure"] is None
+        return {"passed": ok, "metrics": metrics,
+                "summary": "All four seats hold the labeled pill" if ok
+                else f"{metrics['first_failure']['step']}: {metrics['first_failure']['error']}"}
 
     async def _joint(self, arm, target, tolerance):
         await arm.do_command({"command": "set_joint_targets_radians", "values": [target]}, timeout=5)
@@ -174,8 +238,12 @@ class SimJamTest(Generic, EasyResource):
         cmd = command.get("command")
         if cmd == "status":
             return self.last_result or {"passed": None, "summary": "no run yet", "metrics": {}}
+        if cmd == "describe":
+            return {"workflow": self.workflow, "requests": REQUEST_FORMAT,
+                    "bottles": {k: layout.mm(layout.bottle_position(k)) for k in "ABCD"},
+                    "wells_mm": [layout.mm(w) for w in layout.WELLS]}
         if cmd not in {"reset", "run"}:
-            raise ValueError(f"Unknown command {cmd!r}. Use reset, run or status.")
+            raise ValueError(f"Unknown command {cmd!r}. Use reset, run, status or describe.")
         async with self._lock:
             if cmd == "reset":
                 await self.world.do_command({"command": "reset"}, timeout=20)
@@ -183,7 +251,17 @@ class SimJamTest(Generic, EasyResource):
                 return {"reset": True}
             start = time.monotonic()
             try:
-                if self.workflow == "cabinet-to-tray":
+                if self.workflow == "plug-v3":
+                    if command.get("mode", "full") == "identify":
+                        self.last_result = await self.identify()
+                    else:
+                        schedule = str(command.get("schedule", self.schedule)).upper()
+                        seat = command.get("force_seat")
+                        if not schedule or set(schedule) - set("ABCD") or len(schedule) > 7:
+                            raise ValueError("schedule is up to 7 letters from A-D")
+                        self.last_result = await PlugController(self, self.controller_settings).run(
+                            schedule, force_seat=str(seat).upper() if seat else None)
+                elif self.workflow == "cabinet-to-tray":
                     self.last_result = await cabinet_to_tray(self, str(command.get("bottle", "A")).upper())
                 else:
                     self.last_result = await self.run_task()

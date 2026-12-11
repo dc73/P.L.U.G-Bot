@@ -10,7 +10,7 @@ from viam.robot.client import RobotClient
 from viam.services.generic import Generic
 
 
-async def run(address: str, timeout: float) -> int:
+async def run(address: str, timeout: float, request: dict) -> int:
     try:
         key = os.environ.get("VIAM_API_KEY")
         key_id = os.environ.get("VIAM_API_KEY_ID")
@@ -25,7 +25,7 @@ async def run(address: str, timeout: float) -> int:
             reset = await service.do_command({"command": "reset"}, timeout=timeout)
             if reset.get("reset") is not True:
                 raise RuntimeError("simjam-test did not confirm reset")
-            result = await service.do_command({"command": "run"}, timeout=timeout)
+            result = await service.do_command({"command": "run", **request}, timeout=timeout)
         finally:
             await machine.close()
     except Exception as error:
@@ -44,8 +44,16 @@ def main() -> int:
     parser.add_argument(
         "--timeout", type=float, default=900, help="Timeout per operation in seconds"
     )
+    parser.add_argument("--mode", choices=("identify", "full"), help="v3 run mode")
+    parser.add_argument("--schedule", help="v3 weekly schedule, e.g. ABCDABC")
+    parser.add_argument("--force-seat", help="v3 wrong-pill test: pick this seat (A-D)")
+    parser.add_argument("--expect-fail", action="store_true",
+                        help="exit 0 only if the run fails (for the wrong-pill test)")
     args = parser.parse_args()
-    return asyncio.run(run(args.address, args.timeout))
+    request = {k: v for k, v in (("mode", args.mode), ("schedule", args.schedule),
+                                 ("force_seat", args.force_seat)) if v}
+    code = asyncio.run(run(args.address, args.timeout, request))
+    return (0 if code else 1) if args.expect_fail else code
 
 
 if __name__ == "__main__":

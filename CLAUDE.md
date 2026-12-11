@@ -61,6 +61,8 @@ venv/bin/python scripts/replay_cabinet_motion.py \
 
 ## Resume here
 
+The v3 workcell (wrist hopper, double-door cabinet, barcodes, RGB-D and fisheye cameras) supersedes the steps below. Its status and next steps are in [PLUG_V3_STATUS.md](PLUG_V3_STATUS.md).
+
 1. **Resolve the final cloud approach to the blue vial.** Start after a successful inspection retreat. Use the measured cabinet angle and live vial transforms to compare the rejected poses with the actual geometry. The Franka palm collision capsule measured about 200 mm across, and the finger pads are about 104 mm forward of the palm frame. Check a different approach height or grasp direction with the real dimensions before pursuing another lateral offset. Keep the door and adjacent vials in the planner's obstacle model. Verify a physical hold and measure the vial clear of the cabinet after lifting.
 2. **Verify a controlled pour and one metered tablet.** Test an open vial collider in isolation with the supplied 8 mm tablets, then verify that the arm transfers the grasped vial over the stock dispenser and the tablets reach the inlet. Tune the roller against the supplied geometry and verify exactly one tracked tablet stays in the first well. Treat the roller angle as a motion measurement.
 3. **Connect the validated steps to the Sim Jam service.** Populate the calibrated cabinet layout and keep the `reset`, `run`, and `status` responses stable. Verify the camera, detector output, actual extraction, and tablet count on Plug before recording a full-task pass.

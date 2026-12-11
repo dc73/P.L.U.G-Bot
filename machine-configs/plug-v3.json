@@ -1,0 +1,1395 @@
+{
+  "components": [
+    {
+      "name": "world",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:world",
+      "attributes": {
+        "headless": true,
+        "livestream": true,
+        "world_state_store": "world_state_store",
+        "usd_stage": "${packages.archive.plug-workcell-v3}/plug-v3.usda",
+        "props": [
+          {
+            "name": "vial-a",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/vial-a.usda",
+            "position": [
+              0.56,
+              -0.03,
+              0.78
+            ]
+          },
+          {
+            "name": "tablet-a-1",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-A.usdc",
+            "position": [
+              0.572,
+              -0.03,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-2",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-A.usdc",
+            "position": [
+              0.566,
+              -0.0196,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-3",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-A.usdc",
+            "position": [
+              0.554,
+              -0.0196,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-4",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-A.usdc",
+            "position": [
+              0.548,
+              -0.03,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-5",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-A.usdc",
+            "position": [
+              0.554,
+              -0.0404,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-6",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-A.usdc",
+            "position": [
+              0.566,
+              -0.0404,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "vial-b",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/vial-b.usda",
+            "position": [
+              0.56,
+              0.27,
+              0.78
+            ]
+          },
+          {
+            "name": "tablet-b-1",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-B.usdc",
+            "position": [
+              0.572,
+              0.27,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-2",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-B.usdc",
+            "position": [
+              0.566,
+              0.2804,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-3",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-B.usdc",
+            "position": [
+              0.554,
+              0.2804,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-4",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-B.usdc",
+            "position": [
+              0.548,
+              0.27,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-5",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-B.usdc",
+            "position": [
+              0.554,
+              0.2596,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-6",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-B.usdc",
+            "position": [
+              0.566,
+              0.2596,
+              0.788
+            ],
+            "world_state": false
+          },
+          {
+            "name": "vial-c",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/vial-c.usda",
+            "position": [
+              0.56,
+              -0.03,
+              1.15
+            ]
+          },
+          {
+            "name": "tablet-c-1",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-C.usdc",
+            "position": [
+              0.572,
+              -0.03,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-2",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-C.usdc",
+            "position": [
+              0.566,
+              -0.0196,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-3",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-C.usdc",
+            "position": [
+              0.554,
+              -0.0196,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-4",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-C.usdc",
+            "position": [
+              0.548,
+              -0.03,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-5",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-C.usdc",
+            "position": [
+              0.554,
+              -0.0404,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-6",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-C.usdc",
+            "position": [
+              0.566,
+              -0.0404,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "vial-d",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/vial-d.usda",
+            "position": [
+              0.56,
+              0.27,
+              1.15
+            ]
+          },
+          {
+            "name": "tablet-d-1",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-D.usdc",
+            "position": [
+              0.572,
+              0.27,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-2",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-D.usdc",
+            "position": [
+              0.566,
+              0.2804,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-3",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-D.usdc",
+            "position": [
+              0.554,
+              0.2804,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-4",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-D.usdc",
+            "position": [
+              0.548,
+              0.27,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-5",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-D.usdc",
+            "position": [
+              0.554,
+              0.2596,
+              1.158
+            ],
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-6",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell-v3}/tracked-tablet-D.usdc",
+            "position": [
+              0.566,
+              0.2596,
+              1.158
+            ],
+            "world_state": false
+          }
+        ],
+        "physics_dt": 0.008333333333333333,
+        "rendering_dt": 0.03333333333333333,
+        "camera_idle_sec": 20
+      }
+    },
+    {
+      "name": "arm-1",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "asset": "franka",
+        "end_effector_prim": "/World/arm_1/panda_hand",
+        "joint_names": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7"
+        ],
+        "initial_joint_positions_deg": [
+          160,
+          -30,
+          0,
+          -150,
+          0,
+          120,
+          45
+        ],
+        "kinematics_url": "https://raw.githubusercontent.com/viam-modules/viam-isaac-sim/39e787dbe1edd7740ae4855c854d5359bb23eb71/kinematics/franka_panda.urdf"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -50.0,
+          "y": 120.0,
+          "z": 750.0
+        }
+      }
+    },
+    {
+      "name": "gripper",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:isaac-sim:gripper",
+      "attributes": {
+        "world": "world",
+        "arm": "arm-1",
+        "joint_names": [
+          "panda_finger_joint1",
+          "panda_finger_joint2"
+        ],
+        "open_position": 0.04,
+        "closed_position": 0,
+        "position_unit": "m"
+      },
+      "frame": {
+        "parent": "arm-1",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 103
+        },
+        "geometry": {
+          "type": "box",
+          "x": 190,
+          "y": 125,
+          "z": 196,
+          "label": "wrist-hopper",
+          "translation": {
+            "x": 135,
+            "y": 5,
+            "z": -11
+          }
+        }
+      }
+    },
+    {
+      "name": "hopper-roller",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "usd_path": "${packages.archive.plug-workcell-v3}/wrist-hopper.usdc",
+        "mount_prim": "/World/arm_1/panda_hand",
+        "mount_position": [
+          0,
+          0,
+          0
+        ],
+        "mount_orientation_rpy_deg": [
+          0,
+          0,
+          0
+        ],
+        "joint_names": [
+          "feeder_roller"
+        ],
+        "kinematics_url": "file://${packages.archive.plug-workcell-v3}/kinematics/wrist-hopper-roller.json"
+      },
+      "frame": {
+        "parent": "arm-1",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "name": "cabinet-left",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/Cabinet",
+        "joint_names": [
+          "left_hinge"
+        ],
+        "end_effector_prim": "/World/Cabinet/Links/door_left",
+        "kinematics_url": "file://${packages.archive.plug-workcell-v3}/kinematics/cabinet-left.json"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 600.0,
+          "y": 120.0,
+          "z": 750.0
+        }
+      }
+    },
+    {
+      "name": "cabinet-right",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/Cabinet",
+        "joint_names": [
+          "right_hinge"
+        ],
+        "end_effector_prim": "/World/Cabinet/Links/door_right",
+        "kinematics_url": "file://${packages.archive.plug-workcell-v3}/kinematics/cabinet-right.json"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 600.0,
+          "y": 120.0,
+          "z": 750.0
+        }
+      }
+    },
+    {
+      "name": "wrist-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "parent_prim": "/World/arm_1/panda_hand",
+        "width": 1280,
+        "height": 720,
+        "fov_deg": 55,
+        "depth": true,
+        "max_depth_m": 1.5
+      },
+      "frame": {
+        "parent": "arm-1",
+        "translation": {
+          "x": -70,
+          "y": 0,
+          "z": 40
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0,
+            "y": 0,
+            "z": 1,
+            "th": 90.0
+          }
+        }
+      }
+    },
+    {
+      "name": "shelf-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "width": 960,
+        "height": 600,
+        "fov_deg": 80,
+        "depth": true,
+        "max_depth_m": 3.0
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 150.0,
+          "y": 120.0,
+          "z": 1750.0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0.46528,
+            "y": 0.0,
+            "z": -0.88516,
+            "th": -90.0
+          }
+        }
+      }
+    },
+    {
+      "name": "overhead-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "width": 1280,
+        "height": 720,
+        "fov_deg": 60,
+        "depth": true,
+        "max_depth_m": 3.0
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 180.0,
+          "y": -385.0,
+          "z": 1400.0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0.0,
+            "y": -0.0461,
+            "z": -0.99894,
+            "th": 90.0
+          }
+        }
+      }
+    },
+    {
+      "name": "obs-table-top",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.48,
+          0.32,
+          0.21
+        ],
+        "visual_material": "wood"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 420.0,
+          "y": 0.0,
+          "z": 725.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 1400.0,
+          "y": 1000.0,
+          "z": 50.0
+        }
+      }
+    },
+    {
+      "name": "obs-cabinet-side-low-y",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.9,
+          0.88,
+          0.82
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 600.0,
+          "y": -201.0,
+          "z": 1150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 360.0,
+          "y": 18.0,
+          "z": 800.0
+        }
+      }
+    },
+    {
+      "name": "obs-cabinet-side-high-y",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.9,
+          0.88,
+          0.82
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 600.0,
+          "y": 441.0,
+          "z": 1150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 360.0,
+          "y": 18.0,
+          "z": 800.0
+        }
+      }
+    },
+    {
+      "name": "obs-cabinet-back",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.9,
+          0.88,
+          0.82
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 771.0,
+          "y": 120.0,
+          "z": 1150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 18.0,
+          "y": 624.0,
+          "z": 800.0
+        }
+      }
+    },
+    {
+      "name": "obs-cabinet-roof",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.9,
+          0.88,
+          0.82
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 600.0,
+          "y": 120.0,
+          "z": 1541.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 360.0,
+          "y": 624.0,
+          "z": 18.0
+        }
+      }
+    },
+    {
+      "name": "obs-cabinet-floor",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.9,
+          0.88,
+          0.82
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 600.0,
+          "y": 120.0,
+          "z": 766.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 342.0,
+          "y": 624.0,
+          "z": 28.0
+        }
+      }
+    },
+    {
+      "name": "obs-cabinet-shelf",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.9,
+          0.88,
+          0.82
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 600.0,
+          "y": 120.0,
+          "z": 1141.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 342.0,
+          "y": 624.0,
+          "z": 18.0
+        }
+      }
+    },
+    {
+      "name": "obs-table-leg-00",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.24,
+          0.2,
+          0.17
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -250.0,
+          "y": -470.0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 70.0,
+          "y": 70.0,
+          "z": 700.0
+        }
+      }
+    },
+    {
+      "name": "obs-table-leg-01",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.24,
+          0.2,
+          0.17
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -250.0,
+          "y": 470.0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 70.0,
+          "y": 70.0,
+          "z": 700.0
+        }
+      }
+    },
+    {
+      "name": "obs-table-leg-10",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.24,
+          0.2,
+          0.17
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1090.0,
+          "y": -470.0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 70.0,
+          "y": 70.0,
+          "z": 700.0
+        }
+      }
+    },
+    {
+      "name": "obs-table-leg-11",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.24,
+          0.2,
+          0.17
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1090.0,
+          "y": 470.0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 70.0,
+          "y": 70.0,
+          "z": 700.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-floor",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 180.0,
+          "y": -415.0,
+          "z": 753.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 428.0,
+          "y": 58.0,
+          "z": 6.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-wall-front",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 180.0,
+          "y": -442.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 428.0,
+          "y": 4.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-wall-back",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 180.0,
+          "y": -388.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 428.0,
+          "y": 4.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-0",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -30.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-1",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 30.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-2",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 90.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-3",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 150.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-4",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 210.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-5",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 270.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-6",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 330.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "obs-tray-divider-7",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:isaac-sim:obstacle",
+      "attributes": {
+        "world": "world",
+        "color": [
+          0.31,
+          0.43,
+          0.49
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 390.0,
+          "y": -415.0,
+          "z": 762.5
+        },
+        "geometry": {
+          "type": "box",
+          "x": 4.0,
+          "y": 58.0,
+          "z": 25.0
+        }
+      }
+    },
+    {
+      "name": "camera-1",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "width": 960,
+        "height": 600,
+        "fov_deg": 60,
+        "depth": false
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -750.0,
+          "y": -950.0,
+          "z": 1750.0
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "x": 0.65158,
+            "y": 0.59235,
+            "z": -0.47388,
+            "th": -90.0
+          }
+        }
+      }
+    },
+    {
+      "name": "shelf-fisheye",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "attributes": {
+        "world": "world",
+        "prim_path": "/World/Sensors/shelf_fisheye",
+        "width": 1280,
+        "height": 800
+      }
+    },
+    {
+      "name": "wrist-cam-labels",
+      "api": "rdk:component:camera",
+      "model": "transform",
+      "attributes": {
+        "source": "wrist-cam",
+        "pipeline": [
+          {
+            "type": "detections",
+            "attributes": {
+              "detector_name": "pill-barcode",
+              "confidence_threshold": 0.5
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "world_state_store",
+      "api": "rdk:service:world_state_store",
+      "model": "rdk:builtin:builtin",
+      "attributes": {}
+    },
+    {
+      "name": "pill-barcode",
+      "api": "rdk:service:vision",
+      "model": "hackathons:plug-bot:pill-barcode",
+      "attributes": {
+        "camera": "wrist-cam"
+      }
+    },
+    {
+      "name": "bottle-a-detector",
+      "api": "rdk:service:vision",
+      "model": "rdk:builtin:color_detector",
+      "attributes": {
+        "camera_name": "shelf-cam",
+        "detect_color": "#EB2920",
+        "label": "red-bottle",
+        "hue_tolerance_pct": 0.055,
+        "saturation_cutoff_pct": 0.35,
+        "value_cutoff_pct": 0.16,
+        "segment_size_px": 120
+      }
+    },
+    {
+      "name": "bottle-b-detector",
+      "api": "rdk:service:vision",
+      "model": "rdk:builtin:color_detector",
+      "attributes": {
+        "camera_name": "shelf-cam",
+        "detect_color": "#1F8FF2",
+        "label": "blue-bottle",
+        "hue_tolerance_pct": 0.055,
+        "saturation_cutoff_pct": 0.35,
+        "value_cutoff_pct": 0.16,
+        "segment_size_px": 120
+      }
+    },
+    {
+      "name": "bottle-c-detector",
+      "api": "rdk:service:vision",
+      "model": "rdk:builtin:color_detector",
+      "attributes": {
+        "camera_name": "shelf-cam",
+        "detect_color": "#A838DE",
+        "label": "purple-bottle",
+        "hue_tolerance_pct": 0.055,
+        "saturation_cutoff_pct": 0.35,
+        "value_cutoff_pct": 0.16,
+        "segment_size_px": 120
+      }
+    },
+    {
+      "name": "bottle-d-detector",
+      "api": "rdk:service:vision",
+      "model": "rdk:builtin:color_detector",
+      "attributes": {
+        "camera_name": "shelf-cam",
+        "detect_color": "#4DCC36",
+        "label": "green-bottle",
+        "hue_tolerance_pct": 0.055,
+        "saturation_cutoff_pct": 0.35,
+        "value_cutoff_pct": 0.16,
+        "segment_size_px": 120
+      }
+    },
+    {
+      "name": "bottle-segmenter",
+      "api": "rdk:service:vision",
+      "model": "viam:vision:detections-to-segments",
+      "attributes": {
+        "detector_name": "bottle-b-detector",
+        "camera_name": "shelf-cam",
+        "confidence_threshold_pct": 0.5,
+        "mean_k": 5,
+        "sigma": 1.25
+      }
+    },
+    {
+      "name": "simjam-test",
+      "api": "rdk:service:generic",
+      "model": "hackathons:plug-bot:simjam-test",
+      "attributes": {
+        "workflow": "plug-v3",
+        "world": "world",
+        "arm": "arm-1",
+        "gripper": "gripper",
+        "cabinet_left": "cabinet-left",
+        "cabinet_right": "cabinet-right",
+        "roller": "hopper-roller",
+        "barcode": "pill-barcode",
+        "wrist_camera": "wrist-cam",
+        "shelf_camera": "shelf-cam",
+        "schedule": "ABCDABC",
+        "pour_tcp_m": [
+          0.3,
+          -0.1,
+          1.12
+        ],
+        "bottle_detectors": {
+          "A": "bottle-a-detector",
+          "B": "bottle-b-detector",
+          "C": "bottle-c-detector",
+          "D": "bottle-d-detector"
+        },
+        "cabinet_layout": {},
+        "controller": {
+          "doors": "motorized"
+        }
+      }
+    },
+    {
+      "name": "pill-tflite",
+      "api": "rdk:service:mlmodel",
+      "model": "viam:mlmodel-tflite:tflite_cpu",
+      "attributes": {
+        "model_path": "${packages.archive.plug-workcell-v3}/models/pill-classifier.tflite",
+        "label_path": "${packages.archive.plug-workcell-v3}/models/labels.txt",
+        "num_threads": 1
+      }
+    },
+    {
+      "name": "pill-tflite-classifier",
+      "api": "rdk:service:vision",
+      "model": "mlmodel",
+      "attributes": {
+        "mlmodel_name": "pill-tflite",
+        "camera_name": "wrist-cam",
+        "default_minimum_confidence": 0.8
+      }
+    }
+  ],
+  "modules": [
+    {
+      "type": "registry",
+      "name": "viam-labs_isaac-sim",
+      "module_id": "viam-labs:isaac-sim",
+      "version": "latest"
+    },
+    {
+      "type": "registry",
+      "name": "hackathons_plug-bot",
+      "module_id": "hackathons:plug-bot",
+      "version": "0.0.4"
+    },
+    {
+      "type": "registry",
+      "name": "viam_detections-to-segments",
+      "module_id": "viam:detections-to-segments",
+      "version": "latest"
+    },
+    {
+      "type": "registry",
+      "name": "viam_tflite_cpu",
+      "module_id": "viam:tflite_cpu",
+      "version": "latest"
+    }
+  ],
+  "packages": [
+    {
+      "name": "plug-workcell-v3",
+      "type": "archive",
+      "version": "0.0.4",
+      "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-workcell-v3"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "7cd2adb4-38a7-431b-a511-70176b5d9ede"
+    },
+    {
+      "id": "b511adfa-80ab-4a70-9bd5-fbb14696b17e"
+    }
+  ]
+}

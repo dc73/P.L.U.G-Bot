@@ -13,6 +13,20 @@ P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. The cabinet workcell uses o
 
 The earlier rail workcell remains available as a separate draft with a fixed roller and QR-labeled tokens.
 
+## v3 workcell (new): start here
+
+The v3 scene uses:
+- a double-door cabinet with two shelves and lit bays;
+- four EAN-13-labeled bottles, two per shelf;
+- the supplied pill hopper bolted to the Franka's hand;
+- wrist RGB-D, shelf RGB-D, overhead RGB-D, and fisheye cameras.
+
+[PLUG_V3_STATUS.md](PLUG_V3_STATUS.md) has the quick start, the `simjam-test` request and response format, the control algorithm, calibration, and what is verified and what is left. To check the logic without a simulator:
+
+```sh
+./setup.sh && venv/bin/python -m unittest discover -s tests
+```
+
 ## Build locally
 
 Use Python 3.10+ with virtual environment support. From this directory, run:

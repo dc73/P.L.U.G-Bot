@@ -1,0 +1,177 @@
+{
+  "artifacts": {
+    "assets/meshes/feeder_roller.obj": "4938d2b31ad8c5b91c58bb1d3026b94d63694e2bab05c5c572ee365ef3f7b1e2",
+    "assets/meshes/gripper_bracket.obj": "bf3d09b1ed43de0906c91c9a645334aab4fc2fd4ff97692630864d4712d6b7e5",
+    "assets/meshes/hopper_shell.obj": "39da114af211b205a9b96542eac47d5e655e8997f7d7ac417519ddb8a4f91c3b",
+    "isaac/asset.usda": "fbedde92f150167c36b91a1d00f5468d1e39b39eea3dbf4bae12c5b63a1625f0",
+    "isaac/model.usdc": "525ec9df20d3c5cff6618364d3647cc49e9b29167d789c5f6766c213d13da1e9",
+    "isaac/model_newton.usdc": "315a1dc991c6cd0bd85b283022f3a982d53b3860b9f3ecf773a09a9a61439ea0",
+    "isaac/mujoco.usda": "8ba7f153493c1ef823d834da304ec162d0d1349aa761ea0dd8c721eaf99e9322",
+    "isaac/physics.usdc": "14bd63c733ebac0b2c9fb382c3d85d5c668529f5a737ab05aa8644e411803381",
+    "isaac/physx.usda": "bfe2d778934132dd7ac8450f08d302af6f5fc271395227e813862c725f533852",
+    "model.urdf": "d756c103395becefd331b12150d57e9499d493c2162e52e2d3150c876eb26871",
+    "model.usdz": "e31b7a6a757f7ff7919fdf3a0fc73b7e068b0acab1dc2a537f10649412ffc4a5"
+  },
+  "asset_structure": {
+    "asset_structure_version": "3.0",
+    "entries": {
+      "newton": "isaac/model_newton.usdc",
+      "physx": "isaac/model.usdc"
+    },
+    "entrypoints_flattened": true,
+    "interface_usd": "isaac/asset.usda",
+    "layers": {
+      "interface": "isaac/asset.usda",
+      "newton_mjc": "isaac/mujoco.usda",
+      "physics": "isaac/physics.usdc",
+      "physx": "isaac/physx.usda"
+    },
+    "physics_backends": [
+      "physx",
+      "newton"
+    ],
+    "profile": "minimal_shared_physics",
+    "shared_usdz": "model.usdz",
+    "usdz_backend": "physx"
+  },
+  "checks_run": [
+    "urdf_export",
+    "usd_strict",
+    "physx_usd_strict",
+    "newton_usd_strict",
+    "usd_dependency_closure"
+  ],
+  "metrics": {
+    "asset_structure": {
+      "entrypoints_flattened": true,
+      "interface_usd": "isaac/asset.usda",
+      "layers": {
+        "newton_mjc": "isaac/mujoco.usda",
+        "physics": "isaac/physics.usdc",
+        "physx": "isaac/physx.usda"
+      },
+      "profile": "minimal_shared_physics",
+      "version": "3.0"
+    },
+    "authoring_relation_count": 8,
+    "backend_validation": {
+      "newton": {
+        "checks": [
+          "stage_open",
+          "default_prim",
+          "z_up",
+          "meters",
+          "kilograms",
+          "reusable_asset_no_scene",
+          "finite_authored_values",
+          "dependencies_resolved",
+          "relative_asset_paths",
+          "vendor_namespace_isolation",
+          "physics_graph_acyclic",
+          "joint_parent_child_order",
+          "articulation_root_coverage",
+          "articulation_root_body_binding",
+          "newton_schema_consistency",
+          "mass_inertia_or_collision_derivation",
+          "collider_dimensions",
+          "collider_scale"
+        ],
+        "runtime_status": "not_run",
+        "status": "success"
+      },
+      "physx": {
+        "checks": [
+          "stage_open",
+          "default_prim",
+          "z_up",
+          "meters",
+          "kilograms",
+          "reusable_asset_no_scene",
+          "finite_authored_values",
+          "dependencies_resolved",
+          "relative_asset_paths",
+          "vendor_namespace_isolation",
+          "physics_graph_acyclic",
+          "joint_parent_child_order",
+          "articulation_root_coverage",
+          "articulation_root_body_binding",
+          "physx_schema_consistency"
+        ],
+        "runtime_status": "not_run",
+        "status": "success"
+      }
+    },
+    "body_model_counts": {
+      "flexible_1d": 0,
+      "rigid": 9,
+      "surface_deformable": 0,
+      "volume_deformable": 0
+    },
+    "collision_geometry_derivation_enabled": true,
+    "collision_shape_counts": {
+      "deformable_live": 0,
+      "deformable_rest_shape": 0,
+      "rigid_runtime": 9
+    },
+    "floating_placement_count": 6,
+    "joint_count": 2,
+    "newton_armature_joints": 1,
+    "part_count": 9,
+    "physics_material_count": 4,
+    "prim_count": 88,
+    "rest_support": {
+      "center_of_mass_m": [
+        0.08742191003261039,
+        0.00892161517110177,
+        0.08654678941497433
+      ],
+      "com_outside_support_m": 0.0,
+      "support_colliders": [
+        "gripper_bracket/bracket_shell"
+      ],
+      "support_points": 479,
+      "tips_over": false
+    },
+    "visual_material_count": 4
+  },
+  "model_path": "/Users/callmeizzy/viam-simjam/assets/pill_hopper/model.py",
+  "notes": [
+    "Newton/MuJoCo has no Isaac Sim 6 MJC static mapping for drive target velocity; runtime control is required: feeder_roller",
+    "Newton/MuJoCo keeps one mjc:frictionloss threshold per joint (the absolute static hold effort); the separate dynamic effort stays in customData `usdcraft:newtonFrictionMapping` as static/dynamic: feeder_roller (0.008/0.0056)",
+    "Newton/MuJoCo has no Isaac Sim 6 MJC mapping for joint velocity limits; the values stay in usdcraft customData: feeder_roller"
+  ],
+  "schema_version": 2,
+  "signal_bundle": {
+    "signals": [],
+    "status": "success",
+    "summary": "status=success failures=0 warnings=0 notes=0\nCompile passed cleanly."
+  },
+  "status": "success",
+  "usd_dependency_closure": {
+    "isaac/asset.usda": [
+      "isaac/asset.usda",
+      "isaac/mujoco.usda",
+      "isaac/physics.usdc",
+      "isaac/physx.usda"
+    ],
+    "isaac/model.usdc": [
+      "isaac/model.usdc"
+    ],
+    "isaac/model_newton.usdc": [
+      "isaac/model_newton.usdc"
+    ],
+    "isaac/mujoco.usda": [
+      "isaac/mujoco.usda",
+      "isaac/physics.usdc"
+    ],
+    "isaac/physics.usdc": [
+      "isaac/physics.usdc"
+    ],
+    "isaac/physx.usda": [
+      "isaac/physics.usdc",
+      "isaac/physx.usda"
+    ]
+  },
+  "validation_profile": "generation",
+  "warnings": []
+}
