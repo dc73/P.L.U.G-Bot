@@ -110,7 +110,7 @@ try:
     timeline = omni.timeline.get_timeline_interface()
     timeline.set_looping(False)
     timeline.play()
-    print("P.L.U.G_Bot hopper loaded and Isaac Sim timeline started", flush=True)
+    print("P.L.U.G Bot hopper loaded and Isaac Sim timeline started", flush=True)
     moved_gate = False
     reported = False
     while app.is_running():

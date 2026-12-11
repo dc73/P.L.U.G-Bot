@@ -1,4 +1,4 @@
-# P.L.U.G_Bot build brief
+# P.L.U.G Bot build brief
 
 Use the existing Plug machine in Hackathons → Sim Jam. Build a one-arm Isaac Sim workcell with a Franka on an x-axis rail, a row of four inert pill cartridges A–D, a fixed indexed roller hopper, a close-up QR camera, and seven tray wells. Keep the overhead camera and world state store for observing the scene.
 

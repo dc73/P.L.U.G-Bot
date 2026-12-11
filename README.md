@@ -1,12 +1,15 @@
-# P.L.U.G_Bot
+# P.L.U.G Bot
 
-P.L.U.G_Bot is a Viam Sim Jam project for Isaac Sim. One rail-mounted Franka serves four bottle cartridges in a row and fills a Monday–Sunday organizer from a fixed roller dispenser. The close-up camera classifies each token before placement. The controller uses simulator poses to verify the final well positions.
+P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. One rail-mounted Franka serves four bottle cartridges in a row and fills a Monday–Sunday organizer from a fixed roller dispenser. The close-up camera classifies each token before placement. The controller uses simulator poses to verify the final well positions.
 
 - Module ID for development `hackathons:plug-bot`
 - Implementation brief [BUILD_PROMPT.md](BUILD_PROMPT.md)
 - Slide hopper [asset source and deployment](assets/hopper/README.md)
 - Roller hopper prototype [asset source and preview](assets/roller-hopper/README.md)
 - Kitchen background [Viam props and Isaac stage](assets/kitchen/README.md)
+- First training task [Franka cabinet opening and bottle retrieval](training/README.md)
+- Supplied pill station [colored bottles, tablets, and wrist-tool prototype](assets/pill-station/README.md)
+- Cabinet-to-table workflow [Isaac preview and Viam control configuration](assets/pill-station/CABINET_WORKFLOW.md)
 
 The single-arm workcell uses a scripted cartridge handoff in Isaac Sim. After the Franka docks a bottle, the controller introduces one corresponding pre-staged token at the hopper intake. The roller then moves that token through physics. Bottle bulk flow and live workcell calibration are pending.
 

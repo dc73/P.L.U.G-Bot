@@ -5,6 +5,7 @@ import time
 from math import pi
 
 from viam.components.arm import Arm
+from viam.components.camera import Camera
 from viam.components.generic import Generic as GenericComponent
 from viam.components.gripper import Gripper
 from viam.logging import getLogger
@@ -14,6 +15,8 @@ from viam.services.generic import Generic
 from viam.services.motion import Motion
 from viam.services.vision import Vision
 from viam.utils import struct_to_dict
+
+from .cabinet_workflow import cabinet_to_tray
 
 LOGGER = getLogger(__name__)
 DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -27,6 +30,11 @@ RESOURCES = {
     "classifier": (Vision, "pill-classifier"),
 }
 IDENTITY = [1, 0, 0, 0]
+CABINET_RESOURCES = {
+    **{name: spec for name, spec in RESOURCES.items() if name not in {"rail", "classifier"}},
+    "cabinet": (Arm, "cabinet"),
+    "cabinet_camera": (Camera, "cabinet-camera"),
+}
 
 
 class SimJamTest(Generic, EasyResource):
@@ -43,12 +51,17 @@ class SimJamTest(Generic, EasyResource):
     @classmethod
     def validate_config(cls, config):
         attrs = struct_to_dict(config.attributes)
-        if attrs.get("workflow") != "single-franka":
+        if attrs.get("workflow") == "cabinet-to-tray":
+            resources = CABINET_RESOURCES
+        elif attrs.get("workflow") == "single-franka":
+            resources = RESOURCES
+        else:
             return [str(attrs.get("world", "sim-world"))], []
-        return [str(attrs.get(key, name)) for key, (_, name) in RESOURCES.items()], []
+        return [str(attrs.get(key, name)) for key, (_, name) in resources.items()], []
 
     def reconfigure(self, config, dependencies):
         attrs = struct_to_dict(config.attributes)
+        self.workflow = attrs.get("workflow")
         self.enabled = attrs.get("workflow") == "single-franka"
         self.world = dependencies[GenericComponent.get_resource_name(str(attrs.get("world", "sim-world")))]
         if self.enabled:
@@ -56,6 +69,11 @@ class SimJamTest(Generic, EasyResource):
                 setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
             self.camera = str(attrs.get("camera", "pill-inspection-cam"))
             self.gripper_name = str(attrs.get("gripper", "gripper"))
+        elif self.workflow == "cabinet-to-tray":
+            for key, (api, name) in CABINET_RESOURCES.items():
+                setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
+            self.gripper_name = str(attrs.get("gripper", "gripper"))
+            self.cabinet_layout = attrs.get("cabinet_layout")
 
     async def _joint(self, arm, target, tolerance):
         await arm.do_command({"command": "set_joint_targets_radians", "values": [target]}, timeout=5)
@@ -158,7 +176,10 @@ class SimJamTest(Generic, EasyResource):
                 return {"reset": True}
             start = time.monotonic()
             try:
-                self.last_result = await self.run_task()
+                if self.workflow == "cabinet-to-tray":
+                    self.last_result = await cabinet_to_tray(self, str(command.get("bottle", "A")).upper())
+                else:
+                    self.last_result = await self.run_task()
             except Exception as error:
                 self.last_result = {"passed": False, "summary": str(error), "metrics": {}}
             self.last_result["metrics"]["run_time_s"] = round(time.monotonic() - start, 2)

@@ -38,3 +38,10 @@ viam.json
 
 # Small, authored OpenUSD kitchen stage
 !assets/kitchen/kitchen.usda
+
+# Local Isaac Lab checkpoints and metrics
+/logs/rsl_rl/
+
+# Supplied flattened source USDs for the pill station
+!assets/pill-station/source/bottle.usdc
+!assets/pill-station/source/tray.usdc

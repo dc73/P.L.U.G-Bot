@@ -1,0 +1,28 @@
+# Cabinet to individual pill wells
+
+The local workcell starts with four supplied bottle colors on the shelf behind the closed kitchen cabinet door. Seven separate wells sit on the table. The hopper starts in its table dock. The Franka opens the door, checks the four shelf camera regions for the requested bottle color, takes that bottle out, and tips it into the docked hopper. The robot sets the bottle down, grips the hopper's grasp tab as its tool, and dispenses over one well per gate cycle. One supplied bottle holds six tablets.
+
+## Local Isaac view
+
+Build the station assets following [the pill-station README](README.md), including the hopper prototype, and compile the [cabinet asset](../../training/README.md). Then run:
+
+```sh
+python scripts/build_cabinet_workcell.py
+/path/to/isaac/python -u scripts/preview_cabinet_workcell.py \
+  --image assets/pill-station/build/cabinet-preview.png
+```
+
+The preview uses the cabinet hinge drive to show the open shelf. This is a scene and physics check. In the robot workflow the Franka must grasp the handle and pull the door open.
+
+## Viam workflow configuration
+
+Select `"workflow": "cabinet-to-tray"` on `simjam-test` once the Isaac machine has the named resources and the motion calibration below. Call `{"command":"reset"}`, then `{"command":"run","bottle":"B"}`. The sequence confirms 70° of hinge travel, rejects ambiguous shelf colors, checks grip state during transfer, and counts tracked tablets in each well. The hopper uses a detachable housing with a grasp tab and a separate `feeder_roller` drive.
+
+The workflow uses the existing `world`, `gripper`, `motion`, and `roller` attributes and adds `cabinet` (an arm resource exposing the hinge joint) and `cabinet_camera` (the shelf camera). The `cabinet_layout` attribute contains these calibrated paths:
+
+- `handle_approach`, `door_arc`, and `inspection_approach`
+- Four `bottle_slots`, each with an `roi` in normalized image coordinates, `approach` and `extract` paths, and its six individually tracked `tablets`
+- `pour_into_hopper`, `set_bottle_down`, `bottle_retreat`, `hopper_grasp`, `hopper_lift`, and `dock_hopper`
+- One `wells` entry per planned dispense, with `name`, `waypoints`, and its world-space `center_m`
+
+Paths are lists of Viam pose objects in world coordinates. Use millimeters for pose translations and meters for the well center. For Viam pose verification, configure each tablet as a distinct named USD prop, initially placed inside its associated single-body vial. The local preview composes each loaded bottle and its six bodies in one reference. A cloud rollout still needs asset deployment, camera crops, waypoint calibration, and validation of pouring and tool pickup.
