@@ -8,7 +8,7 @@ Start with the [live demo commands](README.md#run-the-v3-demo-in-plug). Plug now
 
 - Local Isaac contact reports traced the approach stall to the wrist hopper shell hitting the shelf. Raising the upper shelf from 1.21 m to 1.30 m and raising the roof by the same 90 mm cleared its path. Side grip pads and retaining edges on the vials stabilize the grasp.
 - In the [physical pickup trial](docs/pick.json), the gripper opened to 80 mm, closed to 60 mm, lifted vial A by 21 mm and pulled its center to x = 0.362 m. Its 28 mm radius cleared the cabinet front at x = 0.420 m. The gripper reopened and returned A within 1 mm of its seat. The vial moved by contact. See the [shelf camera](docs/grip.jpg).
-- In the separate [tray trial](docs/week.json), the controller placed one simulated tablet in each of the seven wells. The [overhead image](docs/week.jpg) was taken with the arm clear of the tray. Each feed to the chute was scripted. Full physical transfer through the roller remains unverified.
+- The [combined Plug run](docs/week.json) on 0.0.17 passed in 436.65 seconds before camera tuning. It physically retrieved and replaced A, read all four bottle labels and verified seven distinct simulated tablets by pose. An independent check of the [overhead image](docs/week.jpg) after the arm returned home found one colored tablet per day in order ABCDABC. Each feed to the chute was scripted. Full physical transfer through the roller remains unverified.
 - The [barcode checks](docs/barcode-readings.json) cover all four seat services plus the two views on `bottle-letter-detector`. The detector now accepts `Test_barcode` and returns all observed labels for a multi-bottle frame. The old ambiguous result appeared as zero in Viam.
 
 ## Earlier workcell history

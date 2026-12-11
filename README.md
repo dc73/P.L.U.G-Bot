@@ -30,7 +30,9 @@ The default week requires seven days beginning with A. Only the A seat has a cal
 
 ![Seven simulated tablets in the Monday through Sunday wells](docs/week.jpg)
 
-[Weekly tray measurements](docs/week.json) · [Gripper camera](docs/grip.jpg) · [Physical pickup measurements](docs/pick.json)
+[Combined weekly run measurements](docs/week.json) · [Gripper camera](docs/grip.jpg) · [Physical pickup measurements](docs/pick.json)
+
+For a separate visual check, run `venv/bin/python scripts/verify_tray.py docs/week.jpg` or pass a saved overhead JPEG. This uses the two tray markers and counts visible colored objects. Keep both markers and all wells visible. The command exits with an error for a missing marker, empty well or wrong color. The cloud controller uses pose measurements for its pass result.
 
 ## Check the bottle barcodes
 
