@@ -68,6 +68,7 @@ def build(module_version, package_version):
          "attributes": {"world": "world", "asset": "franka", "end_effector_prim": "/World/arm_1/panda_hand",
                         "joint_names": [f"panda_joint{i}" for i in range(1, 8)],
                         "initial_joint_positions_deg": [160, -30, 0, -150, 0, 120, 45],
+                        "move_timeout_sec": 120, "max_joint_deg_s": 120,
                         "kinematics_url": "PRESERVE_LIVE"},
          "frame": frame(L.ARM_BASE)},
         {"name": "gripper", "api": "rdk:component:gripper", "model": "viam-labs:isaac-sim:gripper",
@@ -137,7 +138,7 @@ def build(module_version, package_version):
                         "bottle_detectors": {k: f"bottle-{k.lower()}-detector" for k in "ABCD"},
                         "cabinet_layout": {},
                         # Powered hinges until the robot door-pull arcs are recorded (cabinet_layout).
-                        "controller": {"doors": "none"}}},
+                        "controller": {"doors": "none", "move_timeout_s": 150}}},
     ]
     model_info = ROOT / "assets/pill-station/build/v3/models/pill-classifier.json"
     if model_info.exists():

@@ -260,7 +260,7 @@ class PlugController:
         scan_rot = hand_frame((0, side, 0), (1, 0, 0))
         for attempt in range(self.cfg["scan_retries"] + 1):
             # 0.13-0.16 m out: the arm stays extended (closer standoffs fold link 2 into link 4).
-            view = offset(target, dx=(-0.13, -0.16, -0.10)[attempt % 3], dy=0.04 * side,
+            view = offset(target, dx=(-0.13, -0.10, -0.16)[attempt % 3], dy=0.0,
                           # TCP 65 mm above the vial base: the hopper (55 mm below the TCP in this
                           # roll) clears the shelf or plinth, and the camera looks ~10 deg down at the label.
                           dz=(0.065 - L.GRASP_HEIGHT) + 0.015 * attempt)

@@ -346,6 +346,8 @@
           120,
           45
         ],
+        "move_timeout_sec": 120,
+        "max_joint_deg_s": 120,
         "kinematics_url": "https://raw.githubusercontent.com/viam-modules/viam-isaac-sim/39e787dbe1edd7740ae4855c854d5359bb23eb71/kinematics/franka_panda.urdf"
       },
       "frame": {
@@ -1279,7 +1281,8 @@
         },
         "cabinet_layout": {},
         "controller": {
-          "doors": "none"
+          "doors": "none",
+          "move_timeout_s": 150
         }
       }
     },
@@ -1315,7 +1318,7 @@
       "type": "registry",
       "name": "hackathons_plug-bot",
       "module_id": "hackathons:plug-bot",
-      "version": "0.0.12"
+      "version": "0.0.13"
     },
     {
       "type": "registry",

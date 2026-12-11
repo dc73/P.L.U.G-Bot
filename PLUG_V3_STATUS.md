@@ -184,7 +184,14 @@ Viam reported `no kinematics file known for arm cabinet` and the same for `hoppe
 | 0.0.5 | `reset` and `describe` pass. A full run read bottle A's barcode live (`demo-pill-a`), then stopped at grasp. | With the shelf 30 mm above the table, Viam Motion found no grasp IK without `panda_link7` hitting the cabinet floor. The shelves were raised 70 mm. |
 | 0.0.7 and 0.0.8 | The shelf camera's color segmentation found all four bottles in their seats. The scan pose was refused. | First the hopper box hit the middle shelf edge, then a 270 mm standoff made link 2 and link 4 self-collide. |
 | 0.0.9 and 0.0.10 | The rolled-hand scan (hopper toward the open center) was refused. | First the hopper box hit the cabinet plinth; after raising the TCP, the 200 mm standoff still self-collided. |
-| 0.0.11 | Scan from 130 to 160 mm out with the arm extended. | See the PDF report for the final result. |
+| 0.0.12 and 0.0.13 | Doors removed, giving an open-front cabinet. The scan from 100 to 160 mm out is now planned by Viam Motion. | Executing that path fails in the simulator: `error moving component arm-1 to inputs` after up to 126 s, on the long swing from the home pose (joint 1 at 160 deg). The 40 s client timeout was raised to 150 s first. |
+
+**State at 3:20 PM EST:**
+- `reset`, `run`, `status`, and `describe` answer on Plug. `run` is a real test: it fails with the step and the reason, and it has never passed by accident.
+- In the dispense mode, the prescription week (11 tablets, 1 to 2 per day) has passed with simulated resources (unit tests) but not yet on Plug.
+- The barcode read worked live once, in run 1 (`demo-pill-a`).
+
+**Next step:** move the arm's home pose to face the cabinet (joint 1 at 0) now that there are no doors. Then confirm the scan move executes, and run the week.
 
 Every refusal was Viam Motion enforcing the shared collision model: the 22 obstacles, the door kinematics, and the gripper's hopper box. The arm never forced its way through.
 
