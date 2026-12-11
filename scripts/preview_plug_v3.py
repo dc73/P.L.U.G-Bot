@@ -1,7 +1,7 @@
 """Headless check of the v3 workcell in local Isaac Sim.
 
 Loads ``plug-v3-local.usda``, adds the Franka at ``layout.ARM_BASE`` with the
-wrist hopper fixed to ``panda_hand``, drives both doors open, settles physics,
+wrist hopper fixed to ``panda_hand``, drives any installed doors open, settles physics,
 and renders the overview, shelf, and wrist-scan viewpoints. Reports door
 angles, vial drift, and the barcodes decoded from each scan view.
 
@@ -37,7 +37,7 @@ from models.barcode import decode  # noqa: E402
 FRANKA = ("https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/6.2/"
           "Isaac/IsaacLab/Robots/FrankaEmika/franka_panda.usda")
 BUILD = ROOT / "assets/pill-station/build/v3"
-HOME = (160, -30, 0, -150, 0, 120, 45)  # facing away from the cabinet, clear of both door sweeps
+HOME = (0, -40, 0, -135, 0, 95, 135)  # open-front cloud workcell
 
 
 def look_at(stage, path, eye, target, focal=18.0, aperture=20.955):
@@ -82,6 +82,7 @@ def main():
     mount.CreateBody1Rel().SetTargets([bracket])
 
     hinges = [stage.GetPrimAtPath(f"/World/Cabinet/Joints/{s}_hinge") for s in ("left", "right")]
+    hinges = [hinge for hinge in hinges if hinge.IsValid()]
     for hinge in hinges:
         drive = UsdPhysics.DriveAPI(hinge, "angular")
         drive.GetTargetPositionAttr().Set(L.DOOR_OPEN_DEG)

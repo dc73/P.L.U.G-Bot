@@ -1,0 +1,89 @@
+{
+  "summary": "2 scripted drops verified in 2 wells",
+  "passed": true,
+  "metrics": {
+    "drops": [
+      {
+        "day": "MON",
+        "roller_deg": 87.5,
+        "tablet": "tablet-a-1",
+        "drop_m": [
+          0.0006993117079953325,
+          -0.41480119614276434,
+          0.8403221089319803
+        ],
+        "landed_m": [
+          0.0006993117276579142,
+          -0.4148012101650238,
+          0.7590000629425049
+        ]
+      },
+      {
+        "landed_m": [
+          0.05800963565707207,
+          -0.41476500034332275,
+          0.7590000629425049
+        ],
+        "roller_deg": 177.1,
+        "tablet": "tablet-b-1",
+        "drop_m": [
+          0.0580096490178392,
+          -0.41476499271262257,
+          0.8392775193734128
+        ],
+        "day": "TUE"
+      }
+    ],
+    "mode": "tray",
+    "run_time_s": 22.69,
+    "steps": [
+      {
+        "measured_deg": [
+          -33.493,
+          -35.64,
+          -54.717,
+          -163.119,
+          -40.192,
+          132.712,
+          82.771
+        ],
+        "step": "align MON",
+        "t_s": 0.41
+      },
+      {
+        "t_s": 8.98,
+        "step": "rotate MON"
+      },
+      {
+        "t_s": 13.43,
+        "step": "release MON"
+      },
+      {
+        "t_s": 14.06,
+        "step": "align TUE",
+        "measured_deg": [
+          -25.472,
+          -30.466,
+          -52.434,
+          -161.491,
+          -35.033,
+          135.875,
+          88.329
+        ]
+      },
+      {
+        "t_s": 15.11,
+        "step": "rotate TUE"
+      },
+      {
+        "t_s": 18.17,
+        "step": "release TUE"
+      },
+      {
+        "t_s": 18.35,
+        "step": "verify wells"
+      }
+    ],
+    "feed": "scripted vial to chute, gravity to well"
+  }
+}

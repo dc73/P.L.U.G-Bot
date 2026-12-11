@@ -26,7 +26,11 @@ Open **Control → simjam-test**. Send each command separately. Watch **camera-1
 
 The tray trial accepts one to seven letters, starting Monday. Each letter selects a known vial A–D. It checks alignment and roller feedback before scripting a single tablet from its vial to the chute exit. Isaac simulates the fall and the controller checks tracked tablet poses. This trial isolates dispensing and skips identification. Use `identify` for barcode checks. The complete physical pour remains unverified.
 
-[Live Monday landing](docs/plug-monday.jpg) · [Live shelf approach](docs/plug-approach.jpg)
+The live two-bin run passed in 22.69 seconds. After the run, the arm was separately parked for this unobstructed view. Reset before replaying.
+
+![One red tablet on Monday and one blue tablet on Tuesday](docs/plug-tray-AB.jpg)
+
+[Live run metrics](docs/plug-tray-AB.json) · [Live Monday landing](docs/plug-monday.jpg) · [Live shelf approach](docs/plug-approach.jpg)
 
 ## v3 workcell
 
