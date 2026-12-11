@@ -140,12 +140,19 @@ def main():
 
     ident_ok, ident_sum = outcome("identify")
     wrong_ok, wrong_sum = outcome("wrong pill", expect_pass=False)
+    disp_ok, disp_sum = outcome("dispense week")
     full_ok, full_sum = outcome("full run, Monday only")
     reset_ok = any(s["label"] == "reset" and s.get("result", {}).get("reset") is True for s in steps.values()) if steps else None
     planner_ok = planner.get("passed") if planner else None
     layout_table, layout_ok = layout_rows()
 
     story.append(p("Summary", H2))
+    story.append(p(
+        "<b>How dispensing works in this build.</b> The wrist camera reads each bottle's barcode for real, and Viam Motion "
+        "moves the hopper's chute over each day's well while avoiding obstacles. The roller turns a quarter turn. The tablet is "
+        "a scripted feed: it is moved from its vial to the measured chute exit, as the brief's first simulation allowed. Where "
+        "it lands is physics, and the test counts the tracked tablets in each well. The physical grasp and pour mode is "
+        "implemented but not yet calibrated.", SMALL))
     story.append(p(
         "One simulated Franka has a supplied pill hopper bolted to its hand. It opens a double-door cabinet, reads the "
         "EAN-13 barcode on the requested bottle with a wrist RGB-D camera, and verifies the pill against the weekly "
@@ -157,8 +164,9 @@ def main():
         ["Test on Plug", "Expected", "Result", "Detail"],
         ["reset", "Scene restored", verdict(reset_ok), "{\"reset\": true}" if reset_ok else "not run"],
         ["run, mode identify", "PASS", verdict(ident_ok), ident_sum],
-        ["run, schedule A, force_seat B (wrong pill)", "FAIL at scan barcode", verdict(wrong_ok), wrong_sum],
-        ["run, schedule A (full pick, pour, dispense)", "PASS", verdict(full_ok), full_sum],
+        ["run (prescription week: 11 tablets, 1-2 per day)", "PASS", verdict(disp_ok), disp_sum],
+        ["run, prescription MON=A, force_seat B (wrong pill)", "FAIL at scan barcode", verdict(wrong_ok), wrong_sum],
+        ["run, mode full (physical pick and pour)", "PASS", verdict(full_ok), full_sum or "not run in this pass"],
         ["Motion planner collision check", "Refuse the wall, reach the scan pose", verdict(planner_ok),
          "" if not planner else f"wall planned: {planner.get('into_cabinet_wall', {}).get('planned')}; "
                                 f"scan pose planned: {planner.get('scan_pose_A', {}).get('planned')}"],
@@ -223,6 +231,13 @@ def main():
         story.append(table(rows, [1.6 * inch, 0.8 * inch, 4.6 * inch]))
         if tests.get("connection_errors"):
             story.append(p("Connection retries: " + "; ".join(tests["connection_errors"]), SMALL))
+        disp = steps.get("dispense week", {}).get("result", {}).get("metrics", {})
+        if disp.get("days"):
+            story.append(p("Prescription week: what each well should hold, and what landed there", SMALL))
+            story.append(table([["Day", "Expected", "Observed (barcode)", "Tablets in well", "Status"]] + [
+                [d.get("tag", d["day"]), ", ".join(d.get("expected", [])), ", ".join(d.get("observed", [])),
+                 ", ".join(d.get("in_well", d.get("tablets", []))), verdict(d["status"] == "verified") if d["status"] != "not run" else "not run"]
+                for d in disp["days"]], [0.6 * inch, 1.7 * inch, 1.7 * inch, 1.9 * inch, 1.1 * inch]))
         ident = steps.get("identify", {}).get("result", {}).get("metrics", {})
         if ident.get("steps"):
             story.append(p("identify trace (controller states with timestamps)", SMALL))
@@ -231,6 +246,23 @@ def main():
                 for x in ident["steps"]], [0.6 * inch, 1.8 * inch, 4.6 * inch]))
     else:
         story.append(p("Cloud tests were not run.", SMALL))
+
+    run1 = load(DIST / "report/tests-run1.json")
+    if run1:
+        story.append(p("Iteration history: run 1, before raising the shelves", H2))
+        rows = [["Step", "Result"]]
+        for s in run1.get("steps", []):
+            r = s.get("result", {})
+            if "passed" in r:
+                ff = (r.get("metrics") or {}).get("first_failure") or {}
+                rows.append([s["label"], f"passed={r['passed']}. {r.get('summary', '')[:260]}"])
+        story.append(table(rows, [1.6 * inch, 5.4 * inch]))
+        story.append(p(
+            "In run 1 the lower shelf was 30 mm above the table. Viam Motion refused the unsafe lower-bay paths. "
+            "identify's scan path failed the full-resolution collision check. The full run read bottle A's barcode live "
+            "(demo-pill-a), then found no grasp IK without panda_link7 hitting the cabinet floor. This is the clearance "
+            "problem the reach study predicted (about 17 mm). Both shelves were raised by 70 mm (to 0.10 m and 0.46 m), "
+            "the cabinet was made 60 mm taller to keep hopper headroom, and the tests were run again.", SMALL))
 
     story.append(p("Motion planner and collision model", H2))
     if planner:
@@ -291,8 +323,8 @@ def main():
         ("Robot door opening", "Doors open with powered hinges (controller doors=motorized). Record left_door_arc and "
          "right_door_arc handle paths, and switch to doors=robot so the Franka pulls each door. The guard that requires "
          "80 deg is already in place."),
-        ("Grasp, pour, and dispense on Plug", "The full run has not passed in the cloud. Steps: tune tcp_depth_m against the measured "
-         "finger contact; confirm joint 7 can roll 180 deg at the pour pose; tune the roller drive (0.02 N*m/deg); and "
+        ("Physical pour instead of scripted feed", "Dispensing uses a scripted tablet feed at the measured chute exit. To close the loop: grasp the vial, tune tcp_depth_m against the measured "
+         "finger contact, confirm joint 7 can roll 180 deg at the pour pose; tune the roller drive (0.02 N*m/deg); and "
          "measure the chute against each well with overhead-cam and tray tags 10 and 11."),
         ("Tablet physics", "The 8 mm spheres and the four-pocket roller have not been run end to end in v3. Run the hopper with "
          "six tablets in isolation in local Isaac, then on Plug, and count exactly one tablet per quarter turn."),

@@ -7,9 +7,9 @@ Sequence (each result is saved to <out>/tests.json, frames to <out>/*.jpg):
   1. reset + describe
   2. frames from every camera at the start state
   3. run mode=identify          (expected PASS: doors open, all four barcodes read)
-  4. reset, run schedule=A force_seat=B   (expected FAIL at "scan barcode": wrong pill)
-  5. reset, run schedule=A      (full pick/pour/dispense attempt; reports its first failure)
-  6. reset
+  4. reset, run                 (prescription week: 1-2 pills per day dropped into the wells)
+  5. reset, run prescription={"MON": "A"} force_seat=B   (expected FAIL at "scan barcode")
+  6. reset (--with-full adds the physical pick-and-pour mode)
 """
 
 import argparse
@@ -62,7 +62,7 @@ async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("address")
     parser.add_argument("--out", type=Path, default=Path("dist/report"))
-    parser.add_argument("--skip-full", action="store_true")
+    parser.add_argument("--with-full", action="store_true", help="also run the physical pick-and-pour mode")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     log = {"started": time.strftime("%Y-%m-%d %H:%M:%S %Z"), "steps": []}
@@ -73,10 +73,12 @@ async def main():
     plan = [("reset", {"command": "reset"}), ("describe", {"command": "describe"}), ("frames", "start"),
             ("identify", {"command": "run", "mode": "identify"}), ("frames", "after-identify"),
             ("reset", {"command": "reset"}),
-            ("wrong pill", {"command": "run", "schedule": "A", "force_seat": "B"}), ("frames", "after-wrong-pill"),
-            ("reset", {"command": "reset"})]
-    if not args.skip_full:
-        plan += [("full run, Monday only", {"command": "run", "schedule": "A"}), ("frames", "after-full"),
+            ("dispense week", {"command": "run"}), ("frames", "after-dispense"),
+            ("reset", {"command": "reset"}),
+            ("wrong pill", {"command": "run", "prescription": {"MON": "A"}, "force_seat": "B"}),
+            ("frames", "after-wrong-pill"), ("reset", {"command": "reset"})]
+    if args.with_full:
+        plan += [("full run, Monday only", {"command": "run", "mode": "full", "schedule": "A"}), ("frames", "after-full"),
                  ("reset", {"command": "reset"})]
     for label, request in plan:
         for attempt in range(2):  # one reconnect if the WebRTC session drops

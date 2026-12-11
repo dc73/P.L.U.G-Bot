@@ -94,7 +94,7 @@ def build(module_version, package_version):
         {"name": "wrist-cam", "api": "rdk:component:camera", "model": "viam-labs:isaac-sim:camera",
          "attributes": {"world": "world", "parent_prim": "/World/arm_1/panda_hand", "width": 1280,
                         "height": 720, "fov_deg": 55, "depth": True, "max_depth_m": 1.5},
-         "frame": {"parent": "arm-1", "translation": {"x": -70, "y": 0, "z": 40},
+         "frame": {"parent": "arm-1", "translation": {"x": -85, "y": 0, "z": 70},  # clear of the palm and fingers
                    "orientation": {"type": "ov_degrees", "value": {
                        "x": 0, "y": 0, "z": 1, "th": round(rot_to_ov(wrist_rot)["theta"], 3)}}}},
         camera("shelf-cam", shelf_eye, shelf_target, fov=80),

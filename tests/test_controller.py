@@ -30,9 +30,14 @@ class FakeWorld:
     async def do_command(self, cmd, timeout=None):
         if cmd["command"] == "get_prop_pose":
             return {"pose": {"position": self.poses[cmd["prop"]]}}
+        if cmd["command"] == "set_prop_pose":  # scripted feed: the tablet falls straight down
+            x, y, _ = cmd["position"]
+            self.poses[cmd["prop"]] = [x, y, L.TABLE_TOP + 0.010]
         return {}
 
     def drop_one(self):
+        if self.chute is None or self.loaded is None:
+            return
         for n in range(1, 7):
             name = f"tablet-{self.loaded}-{n}"
             if self.poses[name] == list(L.bottle_position(self.loaded.upper())):
@@ -58,8 +63,12 @@ class FakeMotion:
     def __init__(self, world):
         self.world = world
 
+    async def get_pose(self, component, frame, timeout=None):
+        return SimpleNamespace(pose=self.last)
+
     async def move(self, component, destination, world_state=None, constraints=None, timeout=None):
         p = destination.pose
+        self.last = p
         tcp = np.array([p.x, p.y, p.z]) / 1000
         rot = ov_to_rot(p.o_x, p.o_y, p.o_z, p.theta)
         if self.world.held:
@@ -158,6 +167,26 @@ class ControllerTest(unittest.TestCase):
         result = asyncio.run(svc.controller.run("A"))
         self.assertFalse(result["passed"])
         self.assertIn("left_door_arc is not calibrated", result["summary"])
+
+
+class PrescriptionTest(unittest.TestCase):
+    def test_prescription_week_passes(self):
+        svc = service()
+        svc.controller = PlugController(svc, {"settle_s": 0})
+        result = asyncio.run(svc.controller.run_prescription(
+            {"MON": "AB", "TUE": "C", "WED": "AD", "THU": "B", "FRI": "AC", "SAT": "D", "SUN": "BC"}))
+        self.assertTrue(result["passed"], result["summary"])
+        days = result["metrics"]["days"]
+        self.assertEqual([len(d["tablets"]) for d in days], [2, 1, 2, 1, 2, 1, 2])
+        self.assertEqual(days[0]["observed"], ["demo-pill-a", "demo-pill-b"])
+        self.assertTrue(all(d["status"] == "verified" for d in days))
+
+    def test_prescription_wrong_bottle_fails(self):
+        svc = service()
+        svc.controller = PlugController(svc, {"settle_s": 0})
+        result = asyncio.run(svc.controller.run_prescription({"MON": "A"}, force_seat="B"))
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["metrics"]["first_failure"]["step"], "scan barcode")
 
 
 class MotorizedDoorTest(unittest.TestCase):

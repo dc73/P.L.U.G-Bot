@@ -17,7 +17,7 @@
             "position": [
               0.56,
               -0.03,
-              0.78
+              0.85
             ]
           },
           {
@@ -27,7 +27,7 @@
             "position": [
               0.572,
               -0.03,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -38,7 +38,7 @@
             "position": [
               0.566,
               -0.0196,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -49,7 +49,7 @@
             "position": [
               0.554,
               -0.0196,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -60,7 +60,7 @@
             "position": [
               0.548,
               -0.03,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -71,7 +71,7 @@
             "position": [
               0.554,
               -0.0404,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -82,7 +82,7 @@
             "position": [
               0.566,
               -0.0404,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -93,7 +93,7 @@
             "position": [
               0.56,
               0.27,
-              0.78
+              0.85
             ]
           },
           {
@@ -103,7 +103,7 @@
             "position": [
               0.572,
               0.27,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -114,7 +114,7 @@
             "position": [
               0.566,
               0.2804,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -125,7 +125,7 @@
             "position": [
               0.554,
               0.2804,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -136,7 +136,7 @@
             "position": [
               0.548,
               0.27,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -147,7 +147,7 @@
             "position": [
               0.554,
               0.2596,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -158,7 +158,7 @@
             "position": [
               0.566,
               0.2596,
-              0.788
+              0.858
             ],
             "world_state": false
           },
@@ -169,7 +169,7 @@
             "position": [
               0.56,
               -0.03,
-              1.15
+              1.21
             ]
           },
           {
@@ -179,7 +179,7 @@
             "position": [
               0.572,
               -0.03,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -190,7 +190,7 @@
             "position": [
               0.566,
               -0.0196,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -201,7 +201,7 @@
             "position": [
               0.554,
               -0.0196,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -212,7 +212,7 @@
             "position": [
               0.548,
               -0.03,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -223,7 +223,7 @@
             "position": [
               0.554,
               -0.0404,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -234,7 +234,7 @@
             "position": [
               0.566,
               -0.0404,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -245,7 +245,7 @@
             "position": [
               0.56,
               0.27,
-              1.15
+              1.21
             ]
           },
           {
@@ -255,7 +255,7 @@
             "position": [
               0.572,
               0.27,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -266,7 +266,7 @@
             "position": [
               0.566,
               0.2804,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -277,7 +277,7 @@
             "position": [
               0.554,
               0.2804,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -288,7 +288,7 @@
             "position": [
               0.548,
               0.27,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -299,7 +299,7 @@
             "position": [
               0.554,
               0.2596,
-              1.158
+              1.218
             ],
             "world_state": false
           },
@@ -310,7 +310,7 @@
             "position": [
               0.566,
               0.2596,
-              1.158
+              1.218
             ],
             "world_state": false
           }
@@ -485,9 +485,9 @@
       "frame": {
         "parent": "arm-1",
         "translation": {
-          "x": -70,
+          "x": -85,
           "y": 0,
-          "z": 40
+          "z": 70
         },
         "orientation": {
           "type": "ov_degrees",
@@ -605,13 +605,13 @@
         "translation": {
           "x": 600.0,
           "y": -201.0,
-          "z": 1150.0
+          "z": 1180.0
         },
         "geometry": {
           "type": "box",
           "x": 360.0,
           "y": 18.0,
-          "z": 800.0
+          "z": 860.0
         }
       }
     },
@@ -632,13 +632,13 @@
         "translation": {
           "x": 600.0,
           "y": 441.0,
-          "z": 1150.0
+          "z": 1180.0
         },
         "geometry": {
           "type": "box",
           "x": 360.0,
           "y": 18.0,
-          "z": 800.0
+          "z": 860.0
         }
       }
     },
@@ -659,13 +659,13 @@
         "translation": {
           "x": 771.0,
           "y": 120.0,
-          "z": 1150.0
+          "z": 1180.0
         },
         "geometry": {
           "type": "box",
           "x": 18.0,
           "y": 624.0,
-          "z": 800.0
+          "z": 860.0
         }
       }
     },
@@ -686,7 +686,7 @@
         "translation": {
           "x": 600.0,
           "y": 120.0,
-          "z": 1541.0
+          "z": 1601.0
         },
         "geometry": {
           "type": "box",
@@ -713,13 +713,13 @@
         "translation": {
           "x": 600.0,
           "y": 120.0,
-          "z": 766.0
+          "z": 801.0
         },
         "geometry": {
           "type": "box",
           "x": 342.0,
           "y": 624.0,
-          "z": 28.0
+          "z": 98.0
         }
       }
     },
@@ -740,7 +740,7 @@
         "translation": {
           "x": 600.0,
           "y": 120.0,
-          "z": 1141.0
+          "z": 1201.0
         },
         "geometry": {
           "type": "box",
@@ -1361,7 +1361,7 @@
       "type": "registry",
       "name": "hackathons_plug-bot",
       "module_id": "hackathons:plug-bot",
-      "version": "0.0.4"
+      "version": "0.0.10"
     },
     {
       "type": "registry",
@@ -1380,7 +1380,7 @@
     {
       "name": "plug-workcell-v3",
       "type": "archive",
-      "version": "0.0.4",
+      "version": "0.0.6",
       "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-workcell-v3"
     }
   ],

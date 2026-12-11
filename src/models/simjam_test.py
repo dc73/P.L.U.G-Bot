@@ -51,7 +51,9 @@ V3_RESOURCES = {
 }
 REQUEST_FORMAT = {
     "reset": {"command": "reset"},
-    "run": {"command": "run", "mode": "identify | full", "schedule": "ABCDABC (default)",
+    "run": {"command": "run", "mode": "dispense (default) | identify | full",
+            "prescription": {"MON": "AB", "TUE": "C", "WED": "AD", "THU": "B", "FRI": "AC", "SAT": "D", "SUN": "BC"},
+            "schedule": "full mode only, e.g. ABCDABC",
             "force_seat": "optional A-D: pick this seat whatever the schedule says (wrong-pill test)"},
     "status": {"command": "status"},
     "describe": {"command": "describe"},
@@ -104,6 +106,7 @@ class SimJamTest(Generic, EasyResource):
             self.shelf_camera_name = str(attrs.get("shelf_camera", "shelf-cam"))
             self.layout = attrs.get("cabinet_layout") or {}
             self.schedule = str(attrs.get("schedule", "ABCDABC")).upper()
+            self.prescription = attrs.get("prescription")
             self.pour_tcp = tuple(attrs.get("pour_tcp_m", (0.30, -0.10, 1.12)))
             self.park_tcp = tuple(attrs.get("park_tcp_m", (0.05, 0.05, 1.30)))
             self.controller_settings = attrs.get("controller", {})
@@ -252,8 +255,15 @@ class SimJamTest(Generic, EasyResource):
             start = time.monotonic()
             try:
                 if self.workflow == "plug-v3":
-                    if command.get("mode", "full") == "identify":
+                    mode = command.get("mode", "dispense")
+                    seat = command.get("force_seat")
+                    if mode == "identify":
                         self.last_result = await self.identify()
+                    elif mode == "dispense":
+                        from .plug_controller import PRESCRIPTION
+                        rx = command.get("prescription") or self.prescription or PRESCRIPTION
+                        self.last_result = await PlugController(self, self.controller_settings).run_prescription(
+                            rx, force_seat=str(seat).upper() if seat else None)
                     else:
                         schedule = str(command.get("schedule", self.schedule)).upper()
                         seat = command.get("force_seat")

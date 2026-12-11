@@ -1,6 +1,6 @@
 # P.L.U.G Bot v3: what is done and what is left
 
-Status as of December 11, 2026, 2 PM EST. This file covers the v3 workcell:
+Status as of December 11, 2026, 3:10 PM EST. This file covers the v3 workcell:
 - the wrist-mounted pill hopper from `pill_hopper-20261211T180935Z-1-001.zip`;
 - a larger double-door cabinet with two bottles on each shelf;
 - barcode-labeled bottles;
@@ -174,6 +174,19 @@ Viam reported `no kinematics file known for arm cabinet` and the same for `hoppe
 | Vision | `pill-barcode`, `pill-tflite-classifier` (TFLite through `tflite_cpu`, which answers `none` at 0.976 when no bottle is in view), the four color detectors, and `bottle-segmenter` are all up. |
 | `simjam-test` | `reset` returns `{"reset": true}`. `describe` returns the request formats, seats, and wells. |
 | Lesson | viam-isaac-sim places a `prim_path` arm at its component frame. Both door components must therefore be framed at the cabinet origin, with the hinge offsets in the kinematics files. The first attempt framed them at the hinges, which shifted the cabinet and dropped bottles B and D onto the table. |
+
+## Live test log on Plug (December 11, 2026, 2:20 to 3:10 PM EST)
+
+`scripts/run_cloud_tests.py` saves every run to `dist/report/tests.json`, and `scripts/make_report.py` builds the PDF.
+
+| Module | Result | What it showed |
+| --- | --- | --- |
+| 0.0.5 | `reset` and `describe` pass. A full run read bottle A's barcode live (`demo-pill-a`), then stopped at grasp. | With the shelf 30 mm above the table, Viam Motion found no grasp IK without `panda_link7` hitting the cabinet floor. The shelves were raised 70 mm. |
+| 0.0.7 and 0.0.8 | The shelf camera's color segmentation found all four bottles in their seats. The scan pose was refused. | First the hopper box hit the middle shelf edge, then a 270 mm standoff made link 2 and link 4 self-collide. |
+| 0.0.9 and 0.0.10 | The rolled-hand scan (hopper toward the open center) was refused. | First the hopper box hit the cabinet plinth; after raising the TCP, the 200 mm standoff still self-collided. |
+| 0.0.11 | Scan from 130 to 160 mm out with the arm extended. | See the PDF report for the final result. |
+
+Every refusal was Viam Motion enforcing the shared collision model: the 22 obstacles, the door kinematics, and the gripper's hopper box. The arm never forced its way through.
 
 ## Not done yet, in order
 

@@ -23,11 +23,11 @@ ARM_BASE = (-0.05, 0.12, TABLE_TOP)
 CABINET_FRONT_X = 0.42
 CABINET_DEPTH = 0.36
 CABINET_WIDTH = 0.66
-CABINET_HEIGHT = 0.80
+CABINET_HEIGHT = 0.86
 CABINET_Y = 0.12
 PANEL = 0.018
 # Shelf top surfaces, above the table top.
-SHELF_TOPS = (0.030, 0.400)
+SHELF_TOPS = (0.100, 0.460)
 DOOR_WIDTH = CABINET_WIDTH / 2 - 0.004
 DOOR_OPEN_DEG = 100.0
 OPEN_ANGLE = radians(80)  # door must be at least this far open to plan inside
