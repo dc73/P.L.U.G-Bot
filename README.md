@@ -8,7 +8,7 @@ P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. The cabinet workcell uses o
 - Roller hopper prototype [asset source and preview](assets/roller-hopper/README.md)
 - Kitchen background [Viam props and Isaac stage](assets/kitchen/README.md)
 - First training task [Franka cabinet opening and bottle retrieval](training/README.md)
-- Supplied pill station [colored bottles, tablets, and wrist-tool prototype](assets/pill-station/README.md)
+- Supplied pill station [colored bottles, tablets, and metering dispenser](assets/pill-station/README.md)
 - Cabinet-to-table workflow [Isaac preview and Viam control configuration](assets/pill-station/CABINET_WORKFLOW.md)
 
 The earlier rail workcell remains available as a separate draft with a fixed roller and QR-labeled tokens.

@@ -65,8 +65,13 @@ def scene():
         place("Bottle_" + letter, f"bottle-{letter}.usdc", (x, 0.02, 0.001))
         place("Tray_" + letter, "tray.usdc", (x, 0.02, 0.001))
         place("Sample_" + letter, f"tablet-{letter}.usdc", (x, -0.095, 0.005))
-    if (BUILD / "hopper-tool.usdc").exists():
-        place("HopperPrototype", "hopper-tool.usdc", (0.14, 0.23, 0.001))
+    place("Dispenser", "supplied-dispenser.usdc", (0.14, 0.23, 0.048))
+    for label, y in (("Left", 0.2545), ("Right", 0.2055)):
+        support = UsdGeom.Cube.Define(stage, f"/World/DispenserDock{label}")
+        support.CreateSizeAttr(1)
+        support.AddTranslateOp().Set(Gf.Vec3d(0.14, y, 0.024))
+        support.AddScaleOp().Set(Gf.Vec3d(0.050, 0.012, 0.048))
+        UsdPhysics.CollisionAPI.Apply(support.GetPrim())
     stage.GetRootLayer().Save()
 
 
@@ -76,9 +81,7 @@ def main():
         for form in ("bottle", "vial", "tablet"):
             bottle_variant(letter, rgb, form)
     shutil.copy2(STATION / "source/tray.usdc", BUILD / "tray.usdc")
-    hopper = STATION / "hopper/build/isaac/model.usdc"
-    if hopper.is_file():
-        shutil.copy2(hopper, BUILD / "hopper-tool.usdc")
+    shutil.copy2(STATION / "source/dispenser.usdc", BUILD / "supplied-dispenser.usdc")
     scene()
 
 

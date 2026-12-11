@@ -129,6 +129,7 @@ def main():
     parser.add_argument("--plan-only", action="store_true")
     parser.add_argument("--approach-only", action="store_true",
                         help="Check handle approach and finger closure without pulling")
+    parser.add_argument("--joint-path", type=Path, help="Save the planned joint path in degrees")
     args = parser.parse_args()
     app = SimulationApp({"headless": not args.gui, "multi_gpu": False, "width": 900,
                          "height": 540, "renderer": "RayTracedLighting"})
@@ -172,9 +173,15 @@ def run(app, args):
     initial_door = door.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
     pivot = np.asarray(initial_door.ExtractTranslation())
     handle = np.asarray(initial_door.Transform(Gf.Vec3d(-0.041, -0.330, 0)))
-    max_angle = 0 if args.approach_only else 78
+    max_angle = 0 if args.approach_only else 75
     waypoints, forward = plan(links, hand_offset, BASE, pivot, handle, max_angle)
     print(f"Planned {len(waypoints)} Franka waypoints with {max_angle}° of pull", flush=True)
+    if args.joint_path:
+        args.joint_path.write_text(json.dumps({
+            "home": HOME,
+            "approach": np.rad2deg(waypoints[:3]).tolist(),
+            "pull": np.rad2deg(waypoints[3:]).tolist(),
+        }, indent=2) + "\n")
     if args.plan_only:
         return
 

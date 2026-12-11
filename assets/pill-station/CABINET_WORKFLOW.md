@@ -14,7 +14,7 @@ python scripts/build_cabinet_workcell.py
 
 The preview uses the cabinet hinge drive to show the open shelf. This is a scene and physics check. In the robot workflow the Franka must grasp the handle and pull the door open.
 
-Use `scripts/run_cabinet_motion.py` with Isaac Sim Python to solve and exercise the Franka's handle approach, finger closure, and pull. Use `--plan-only` for the inverse-kinematics check or `--gui` to watch the attempt. The script measures the resulting hinge angle and requires at least 70°.
+Use `scripts/run_cabinet_motion.py` with Isaac Sim Python to solve and exercise the Franka's handle approach, finger closure, and pull. Use `--plan-only` for the inverse-kinematics check, `--approach-only` for a handle reach and finger closure check, or `--gui` to watch the pull. The full pull measures the resulting hinge angle and requires at least 70°.
 
 ## Viam workflow configuration
 
