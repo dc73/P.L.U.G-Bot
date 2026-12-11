@@ -11,7 +11,7 @@ Keep the existing weekly sorter available as a separate workflow. Its camera cla
 - `assets/cabinet/model.py` authors the cabinet and its hinge with USDCraft. Use the pinned checkout in `assets/hopper/README.md`.
 - `training/cabinet_train.py` registers the Isaac Lab door-opening environment and starts PPO.
 - `assets/workcell/build/bottle-A.usdc` comes from `scripts/build_workcell.py`.
-- `machine-configs/isaac.json` is the draft cloud sorter configuration. Plug's running scene may differ.
+- `machine-configs/isaac-cabinet.json` is the standalone cabinet machine configuration. `machine-configs/isaac.json` is the earlier rail sorter draft.
 - `src/models/simjam_test.py` owns the Viam `reset`, `run`, and `status` contract.
 
 ## Working on the repo

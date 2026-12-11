@@ -1,6 +1,6 @@
 # P.L.U.G Bot
 
-P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. One rail-mounted Franka serves four bottle cartridges in a row and fills a Monday–Sunday organizer from a fixed roller dispenser. The close-up camera classifies each token before placement. The controller uses simulator poses to verify the final well positions.
+P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. The cabinet workcell uses one Franka at a kitchen table, four color-coded demonstration bottles, a detachable roller hopper, and seven organizer wells. The cabinet controller uses shelf camera colors to select a bottle and tablet poses to verify each dispense. It requires live camera crops, arm waypoints, and individually tracked tablets before it can complete a run.
 
 - Module ID for development `hackathons:plug-bot`
 - Implementation brief [BUILD_PROMPT.md](BUILD_PROMPT.md)
@@ -11,7 +11,7 @@ P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. One rail-mounted Franka ser
 - Supplied pill station [colored bottles, tablets, and wrist-tool prototype](assets/pill-station/README.md)
 - Cabinet-to-table workflow [Isaac preview and Viam control configuration](assets/pill-station/CABINET_WORKFLOW.md)
 
-The single-arm workcell uses a scripted cartridge handoff in Isaac Sim. After the Franka docks a bottle, the controller introduces one corresponding pre-staged token at the hopper intake. The roller then moves that token through physics. Bottle bulk flow and live workcell calibration are pending.
+The earlier rail workcell remains available as a separate draft with a fixed roller and QR-labeled tokens.
 
 ## Build locally
 
@@ -49,14 +49,14 @@ The inspection camera coordinates in the draft are provisional. Frame the comple
 
 ## Connect the Isaac Sim workcell
 
-1. Use the existing [Plug machine](https://app.viam.com/machine/a82f1705-1414-4985-8643-3c121ad0a073/configure/builder?org=6d6c7293-bc67-43e4-9c8b-31c76aac27d3) in **Hackathons → Sim Jam**. Review its resources in CONFIGURE → JSON. The [draft Isaac configuration](machine-configs/isaac.json) uses the existing `world`, a rail-mounted Franka with a gripper, four upright bottles, a fixed roller dispenser, a seven-well tray, and three cameras. The asset and module entries require the corresponding Registry packages.
+1. Use the existing [Plug machine](https://app.viam.com/machine/a82f1705-1414-4985-8643-3c121ad0a073/configure/builder?org=6d6c7293-bc67-43e4-9c8b-31c76aac27d3) in **Hackathons → Sim Jam**. Review its resources in CONFIGURE → JSON. The [cabinet machine configuration](machine-configs/isaac-cabinet.json) pins the cabinet asset archive and the control module.
 2. Start the cloud simulator and check LOGS for the Isaac world startup. In CONFIGURE, select the camera and add it to Quick Test from Test → Control. Allow several minutes for a cold start. [Viam simulator setup](https://docs.viam.com/simulate/set-up-a-simulation/)
-3. Upload the [workcell asset package](assets/workcell/README.md), deploy the module, and apply the Isaac machine config. Verify the mounted Franka prim path, grasp and dock poses, rail travel, and inspection camera crop before triggering a run.
+3. For a new machine, upload or grant access to the cabinet asset archive and apply the cabinet configuration. For the earlier rail prototype, use its [draft configuration](machine-configs/isaac.json) and [asset package](assets/workcell/README.md).
 4. For development, run `viam module reload --part-id <part-id>` against a cloud development machine after authenticating with `viam login`. Before judging, release the tested module through the Registry.
 
 ## View Plug in Viam
 
-Open Plug and select **3D SCENE → Monitor** for the live robot frames and geometry. The configured `world_state_store` lets the Isaac world publish simulation props there as they are added. Select **CONTROL → camera-1** for the rendered scene. The overhead and close-up camera views serve inspection and tray verification. [Viam 3D Scene](https://docs.viam.com/visualization/3d-scene/)
+Open Plug and select **3D SCENE → Monitor** for the live robot frames and registered tabletop and well geometry. Select **CONTROL → camera-1** for the rendered kitchen workcell or **cabinet-camera** for the shelf view. [Viam 3D Scene](https://docs.viam.com/visualization/3d-scene/)
 
 ## Release for judging
 

@@ -1,5 +1,6 @@
 """Compose the tabletop kitchen, cabinet, supplied pills, and detachable hopper."""
 
+import json
 import shutil
 from pathlib import Path
 
@@ -41,6 +42,8 @@ def main():
         item.AddTranslateOp().Set(Gf.Vec3d(*xyz))
         return item
 
+    fixed_props = []
+
     def box(name, pos, size, color):
         item = UsdGeom.Cube.Define(stage, f"/World/{name}")
         item.CreateSizeAttr(1)
@@ -48,6 +51,15 @@ def main():
         item.AddTranslateOp().Set(Gf.Vec3d(*pos))
         item.AddScaleOp().Set(Gf.Vec3d(*size))
         UsdPhysics.CollisionAPI.Apply(item.GetPrim())
+        fixed_props.append({
+            "name": name.replace("_", "-").lower(),
+            "type": "cube",
+            "size": 1,
+            "scale": size,
+            "position": pos,
+            "color": color,
+            "fixed": True,
+        })
 
     box("Worktable", (0.41, 0.01, 0.725), (1.45, 1.00, 0.05), (0.48, 0.32, 0.21))
     for i, x in enumerate((-0.25, 1.07)):
@@ -80,6 +92,17 @@ def main():
                 color,
             )
     stage.GetRootLayer().Save()
+    # Viam publishes configured props to its 3D viewer. Keep their geometry in
+    # the local preview and let Viam spawn the same shapes in the cloud stage.
+    cloud_stage = BUILD / "cabinet-viam.usda"
+    stage.GetRootLayer().Export(str(cloud_stage))
+    cloud = Usd.Stage.Open(str(cloud_stage))
+    for prim in list(cloud.GetDefaultPrim().GetChildren()):
+        name = prim.GetName()
+        if name == "Worktable" or name.startswith(("Well_", "Leg_")):
+            cloud.RemovePrim(prim.GetPath())
+    cloud.GetRootLayer().Save()
+    (BUILD / "cabinet-viam-props.json").write_text(json.dumps(fixed_props, indent=2) + "\n")
 
 
 if __name__ == "__main__":

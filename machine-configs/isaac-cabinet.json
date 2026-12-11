@@ -1,0 +1,1077 @@
+{
+  "components": [
+    {
+      "api": "rdk:component:generic",
+      "attributes": {
+        "headless": true,
+        "livestream": true,
+        "props": [
+          {
+            "color": [
+              0.48,
+              0.32,
+              0.21
+            ],
+            "fixed": true,
+            "name": "worktable",
+            "position": [
+              0.41,
+              0.01,
+              0.725
+            ],
+            "scale": [
+              1.45,
+              1,
+              0.05
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.24,
+              0.2,
+              0.17
+            ],
+            "fixed": true,
+            "name": "leg-0-0",
+            "position": [
+              -0.25,
+              -0.43,
+              0.35
+            ],
+            "scale": [
+              0.07,
+              0.07,
+              0.7
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.24,
+              0.2,
+              0.17
+            ],
+            "fixed": true,
+            "name": "leg-0-1",
+            "position": [
+              -0.25,
+              0.45,
+              0.35
+            ],
+            "scale": [
+              0.07,
+              0.07,
+              0.7
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.24,
+              0.2,
+              0.17
+            ],
+            "fixed": true,
+            "name": "leg-1-0",
+            "position": [
+              1.07,
+              -0.43,
+              0.35
+            ],
+            "scale": [
+              0.07,
+              0.07,
+              0.7
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.24,
+              0.2,
+              0.17
+            ],
+            "fixed": true,
+            "name": "leg-1-1",
+            "position": [
+              1.07,
+              0.45,
+              0.35
+            ],
+            "scale": [
+              0.07,
+              0.07,
+              0.7
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-1-floor",
+            "position": [
+              0.45,
+              -0.29,
+              0.754
+            ],
+            "scale": [
+              0.052,
+              0.057,
+              0.008
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-1-x-minus",
+            "position": [
+              0.426,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-1-y-minus",
+            "position": [
+              0.45,
+              -0.316,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-1-x-plus",
+            "position": [
+              0.47400000000000003,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-1-y-plus",
+            "position": [
+              0.45,
+              -0.26399999999999996,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-2-floor",
+            "position": [
+              0.511,
+              -0.29,
+              0.754
+            ],
+            "scale": [
+              0.052,
+              0.057,
+              0.008
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-2-x-minus",
+            "position": [
+              0.487,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-2-y-minus",
+            "position": [
+              0.511,
+              -0.316,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-2-x-plus",
+            "position": [
+              0.535,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-2-y-plus",
+            "position": [
+              0.511,
+              -0.26399999999999996,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-3-floor",
+            "position": [
+              0.5720000000000001,
+              -0.29,
+              0.754
+            ],
+            "scale": [
+              0.052,
+              0.057,
+              0.008
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-3-x-minus",
+            "position": [
+              0.548,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-3-y-minus",
+            "position": [
+              0.5720000000000001,
+              -0.316,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-3-x-plus",
+            "position": [
+              0.5960000000000001,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-3-y-plus",
+            "position": [
+              0.5720000000000001,
+              -0.26399999999999996,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-4-floor",
+            "position": [
+              0.633,
+              -0.29,
+              0.754
+            ],
+            "scale": [
+              0.052,
+              0.057,
+              0.008
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-4-x-minus",
+            "position": [
+              0.609,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-4-y-minus",
+            "position": [
+              0.633,
+              -0.316,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-4-x-plus",
+            "position": [
+              0.657,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-4-y-plus",
+            "position": [
+              0.633,
+              -0.26399999999999996,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-5-floor",
+            "position": [
+              0.694,
+              -0.29,
+              0.754
+            ],
+            "scale": [
+              0.052,
+              0.057,
+              0.008
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-5-x-minus",
+            "position": [
+              0.6699999999999999,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-5-y-minus",
+            "position": [
+              0.694,
+              -0.316,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-5-x-plus",
+            "position": [
+              0.718,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-5-y-plus",
+            "position": [
+              0.694,
+              -0.26399999999999996,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-6-floor",
+            "position": [
+              0.755,
+              -0.29,
+              0.754
+            ],
+            "scale": [
+              0.052,
+              0.057,
+              0.008
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-6-x-minus",
+            "position": [
+              0.731,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-6-y-minus",
+            "position": [
+              0.755,
+              -0.316,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-6-x-plus",
+            "position": [
+              0.779,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-6-y-plus",
+            "position": [
+              0.755,
+              -0.26399999999999996,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-7-floor",
+            "position": [
+              0.8160000000000001,
+              -0.29,
+              0.754
+            ],
+            "scale": [
+              0.052,
+              0.057,
+              0.008
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-7-x-minus",
+            "position": [
+              0.792,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-7-y-minus",
+            "position": [
+              0.8160000000000001,
+              -0.316,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-7-x-plus",
+            "position": [
+              0.8400000000000001,
+              -0.29,
+              0.766
+            ],
+            "scale": [
+              0.004,
+              0.057,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.31,
+              0.43,
+              0.49
+            ],
+            "fixed": true,
+            "name": "well-7-y-plus",
+            "position": [
+              0.8160000000000001,
+              -0.26399999999999996,
+              0.766
+            ],
+            "scale": [
+              0.045,
+              0.004,
+              0.025
+            ],
+            "size": 1,
+            "type": "cube"
+          }
+        ],
+        "usd_stage": "${packages.archive.plug-cabinet-workcell}/cabinet-viam.usda",
+        "world_state_store": "world_state_store"
+      },
+      "model": "viam-labs:isaac-sim:world",
+      "name": "world"
+    },
+    {
+      "api": "rdk:component:arm",
+      "attributes": {
+        "asset": "franka",
+        "end_effector_prim": "/World/arm_1/panda_hand",
+        "joint_names": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7"
+        ],
+        "world": "world"
+      },
+      "frame": {
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "th": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
+        },
+        "parent": "world",
+        "translation": {
+          "x": -180,
+          "y": -190,
+          "z": 750
+        }
+      },
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "arm-1"
+    },
+    {
+      "api": "rdk:component:gripper",
+      "attributes": {
+        "arm": "arm-1",
+        "closed_position": 0,
+        "joint_names": [
+          "panda_finger_joint1",
+          "panda_finger_joint2"
+        ],
+        "open_position": 0.04,
+        "position_unit": "m",
+        "world": "world"
+      },
+      "frame": {
+        "parent": "arm-1",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 103
+        }
+      },
+      "model": "viam-labs:isaac-sim:gripper",
+      "name": "gripper"
+    },
+    {
+      "api": "rdk:component:camera",
+      "attributes": {
+        "height": 720,
+        "target": [
+          0.3,
+          0.2,
+          0.77
+        ],
+        "width": 1280,
+        "world": "world"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 350,
+          "y": 250,
+          "z": 1900
+        }
+      },
+      "model": "viam-labs:isaac-sim:camera",
+      "name": "overhead-cam"
+    },
+    {
+      "api": "rdk:component:camera",
+      "attributes": {
+        "height": 540,
+        "target": [
+          0.37,
+          0.04,
+          0.92
+        ],
+        "width": 960,
+        "world": "world"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -380,
+          "y": -960,
+          "z": 1720
+        }
+      },
+      "model": "viam-labs:isaac-sim:camera",
+      "name": "camera-1"
+    },
+    {
+      "api": "rdk:component:arm",
+      "attributes": {
+        "end_effector_prim": "/World/Cabinet/Links/door",
+        "joint_names": [
+          "cabinet_hinge"
+        ],
+        "prim_path": "/World/Cabinet",
+        "visual_models": true,
+        "world": "world"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 750,
+          "y": 190,
+          "z": 750
+        }
+      },
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "cabinet"
+    },
+    {
+      "api": "rdk:component:arm",
+      "attributes": {
+        "end_effector_prim": "/World/DockedHopper/Links/roller",
+        "joint_names": [
+          "feeder_roller"
+        ],
+        "prim_path": "/World/DockedHopper",
+        "visual_models": true,
+        "world": "world"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 250,
+          "y": -240,
+          "z": 751
+        }
+      },
+      "model": "viam-labs:isaac-sim:arm",
+      "name": "hopper-roller"
+    },
+    {
+      "api": "rdk:component:camera",
+      "attributes": {
+        "height": 540,
+        "target": [
+          0.75,
+          0.18,
+          0.85
+        ],
+        "width": 960,
+        "world": "world"
+      },
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 260,
+          "y": 110,
+          "z": 1020
+        }
+      },
+      "model": "viam-labs:isaac-sim:camera",
+      "name": "cabinet-camera"
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "viam-labs:isaac-sim",
+      "name": "viam-labs_isaac-sim",
+      "type": "registry",
+      "version": "latest"
+    },
+    {
+      "module_id": "hackathons:plug-bot",
+      "name": "hackathons_plug-bot",
+      "type": "registry",
+      "version": "0.0.1"
+    }
+  ],
+  "packages": [
+    {
+      "name": "plug-cabinet-workcell",
+      "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-cabinet-workcell",
+      "type": "archive",
+      "version": "0.0.3"
+    }
+  ],
+  "services": [
+    {
+      "api": "rdk:service:world_state_store",
+      "attributes": {},
+      "model": "rdk:builtin:builtin",
+      "name": "world_state_store"
+    },
+    {
+      "api": "rdk:service:generic",
+      "attributes": {
+        "workflow": "cabinet-to-tray",
+        "world": "world"
+      },
+      "model": "hackathons:plug-bot:simjam-test",
+      "name": "simjam-test"
+    },
+    {
+      "api": "rdk:service:vision",
+      "attributes": {
+        "camera": "cabinet-camera"
+      },
+      "model": "hackathons:plug-bot:pill-qr-classifier",
+      "name": "pill-classifier"
+    }
+  ]
+}
