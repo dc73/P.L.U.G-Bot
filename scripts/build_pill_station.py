@@ -67,6 +67,8 @@ def bottle_variant(letter, rgb, form):
     for prim in stage.Traverse():
         if "/Visuals/" in str(prim.GetPath()) and prim.IsA(UsdGeom.Gprim):
             UsdGeom.Gprim(prim).CreateDisplayColorAttr().Set([linear_color(rgb)])
+        elif prim.GetName() == "Collisions" and prim.IsA(UsdGeom.Imageable):
+            UsdGeom.Imageable(prim).MakeInvisible()
     links = stage.GetPrimAtPath("/Asset/Links")
     if form != "tablet":
         open_vial_collision(stage)

@@ -1193,7 +1193,7 @@
             "world_state": false
           }
         ],
-        "usd_stage": "${packages.archive.plug-vision-workcell}/cabinet-vision-viam.usda",
+        "usd_stage": "${packages.archive.plug-vision-workcell}/cabinet-vision-v2.usda",
         "world_state_store": "world_state_store"
       },
       "model": "viam-labs:isaac-sim:world",
@@ -1213,6 +1213,7 @@
           "panda_joint6",
           "panda_joint7"
         ],
+        "kinematics_url": "https://raw.githubusercontent.com/viam-modules/viam-isaac-sim/39e787dbe1edd7740ae4855c854d5359bb23eb71/kinematics/franka_panda.urdf",
         "world": "world"
       },
       "frame": {
@@ -1384,7 +1385,7 @@
       "module_id": "hackathons:plug-bot",
       "name": "hackathons_plug-bot",
       "type": "registry",
-      "version": "0.0.1"
+      "version": "0.0.2"
     }
   ],
   "packages": [
@@ -1392,7 +1393,7 @@
       "name": "plug-vision-workcell",
       "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-vision-workcell",
       "type": "archive",
-      "version": "0.0.1"
+      "version": "0.0.2"
     }
   ],
   "services": [
@@ -1405,14 +1406,14 @@
     {
       "api": "rdk:service:generic",
       "attributes": {
-        "workflow": "cabinet-to-tray",
-        "world": "world",
         "bottle_detectors": {
           "A": "bottle-a-detector",
           "B": "bottle-b-detector",
           "C": "bottle-c-detector",
           "D": "bottle-d-detector"
-        }
+        },
+        "workflow": "cabinet-to-tray",
+        "world": "world"
       },
       "model": "hackathons:plug-bot:simjam-test",
       "name": "simjam-test"

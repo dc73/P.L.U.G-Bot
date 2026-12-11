@@ -136,7 +136,7 @@ def main():
     stage.GetRootLayer().Save()
     # Viam publishes configured props to its 3D viewer. Keep their geometry in
     # the local preview and let Viam spawn the same shapes in the cloud stage.
-    cloud_stage = BUILD / "cabinet-vision-viam.usda"
+    cloud_stage = BUILD / "cabinet-vision-v2.usda"
     stage.GetRootLayer().Export(str(cloud_stage))
     cloud = Usd.Stage.Open(str(cloud_stage))
     # The arm opens the cabinet. The cloud controller holds the measured hinge
