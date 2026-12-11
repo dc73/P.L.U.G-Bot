@@ -126,6 +126,33 @@ class ServiceTest(unittest.TestCase):
             config, {Camera.get_resource_name("wrist-camera"): self.camera}
         )
 
+    def test_cloud_shelf_frames(self):
+        from viam.components.camera import Camera
+        from viam.proto.app.robot import ComponentConfig
+        from viam.utils import dict_to_struct
+        from models.pill_barcode import PillBarcode
+
+        config = ComponentConfig(name="bottle-letter-detector", attributes=dict_to_struct(
+            {"camera": "lower", "other_camera": "upper"}))
+        frames = {}
+        for name in ("lower", "upper"):
+            path = Path(__file__).resolve().parents[1] / "docs" / f"{name}-labels.jpg"
+            frames[Camera.get_resource_name(name)] = FakeCamera(cv2.imread(str(path)))
+        detector = PillBarcode.new(config, frames)
+        for camera, expected in (("lower", ["B", "A"]), ("upper", ["D", "C"])):
+            reply = asyncio.run(detector.do_command({"command": "test_barcode", "camera": camera}))
+            self.assertEqual(reply["letter"], expected)
+            self.assertEqual(reply["value"], [PILLS[k]["label"] for k in expected])
+            self.assertEqual([r["code"] for r in reply["codes"]], [PILLS[k]["ean13"] for k in expected])
+
+    def test_wrong_barcode_never_returns_expected_label(self):
+        self.camera.frames = FakeCamera(render_label("C")).frames
+        output = asyncio.run(self.service.do_command({"command": "scan"}))
+        self.assertFalse(output["matched"])
+        self.assertEqual(output["letter"], "C")
+        self.assertEqual(output["value"], "demo-pill-c")
+        self.assertEqual(asyncio.run(self.service.get_detections_from_camera("")), [])
+
     def test_get_detections_from_image(self):
         from viam.media.video import CameraMimeType, ViamImage
 
@@ -154,6 +181,9 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(scan["camera"], "wrist-camera")
         self.assertEqual([c["letter"] for c in scan["codes"]], ["B"])
         self.assertTrue(scan["matched"])
+        self.assertEqual(scan["value"], "demo-pill-b")
+        self.assertEqual(scan["codes"][0]["code"], "2000000000022")
+        self.assertEqual(scan["codes"][0]["dose"], "500 mg")
         properties = asyncio.run(self.service.get_properties())
         self.assertTrue(properties.detections_supported)
 

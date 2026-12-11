@@ -1,6 +1,6 @@
 # P.L.U.G Bot
 
-P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. The cabinet workcell uses one Franka at a kitchen table, four color-coded demonstration bottles, a detachable roller hopper, and seven organizer wells. The cabinet controller uses shelf camera colors to select a bottle and tablet poses to verify each dispense. It requires live camera crops, arm waypoints, and individually tracked tablets before it can complete a run.
+P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. One Franka uses a wrist-mounted roller hopper, four EAN-13 labeled demo bottles and a seven-day organizer. The live scene uses an open cabinet. The arm physically retrieves and replaces bottle A. The weekly routine scripts the transfer of individual simulated tablets to the chute, then measures where they land.
 
 - Module ID for development `hackathons:plug-bot`
 - Implementation brief [BUILD_PROMPT.md](BUILD_PROMPT.md)
@@ -15,22 +15,33 @@ The earlier rail workcell remains available as a separate draft with a fixed rol
 
 ## Run the v3 demo in Plug
 
-Open **Control → simjam-test**. Send each command separately. Watch **camera-1** for the Franka and **overhead-cam** for the bins. Use the open-front configuration in [plug-v3.json](machine-configs/plug-v3.json) with module 0.0.15 and archive 0.0.8.
+On [Plug](https://app.viam.com/machine/a82f1705-1414-4985-8643-3c121ad0a073/control), open **Control → simjam-test**. Send each command separately and wait for the response. Use **camera-1** to watch the Franka or **overhead-cam** to see the wells. The [v3 config](machine-configs/plug-v3.json) uses module 0.0.17 and archive 0.0.9.
 
 | DoCommand | What to expect |
 | --- | --- |
-| `{"command":"reset"}` | Return to the v3 home pose and reload six colored 6 mm simulated tablets per vial. |
-| `{"command":"run","mode":"tray","schedule":"AB"}` | Move over Monday and Tuesday in order. Turn the roller a quarter turn per tablet and check each landing. |
-| `{"command":"status"}` | Inspect the result, measured joints, roller angles and tablet positions in meters. |
-| `{"command":"reset"}` then `{"command":"run","mode":"pick"}` | Attempt a physical grasp of red vial A, lift, withdrawal and return to its seat. This trial is experimental. |
+| `{"command":"reset"}` | Home the arm, restore the bottles and load six 6 mm demo tablets per bottle. Use before each trial. |
+| `{"command":"run"}` | Run the default week. Scan A, open the fingers, grip, lift, extract, return and release it. Read both shelves, then dispense ABCDABC from Monday through Sunday. |
+| `{"command":"status"}` | Read the result of the last run, including measured joints, barcodes, roller angles and tablet positions in meters. |
+| `{"command":"run","mode":"pick"}` | Test the physical pickup and release of A only. |
+| `{"command":"run","mode":"tray","schedule":"ABCDABC"}` | Skip pickup and verify the requested wells. Use one to seven letters A–D starting on Monday, up to six per bottle. |
+| `{"command":"run","mode":"pour"}` | Experimental physical pour of A. Count tablets inside the hopper at inversion and return the vial. Tablets can spill during reversal. Reset afterward. |
 
-The tray trial accepts one to seven letters, starting Monday. Each letter selects a known vial A–D. It checks alignment and roller feedback before scripting a single tablet from its vial to the chute exit. Isaac simulates the fall and the controller checks tracked tablet poses. This trial isolates dispensing and skips identification. Use `identify` for barcode checks. The complete physical pour remains unverified.
+The default week requires seven days beginning with A. Only the A seat has a calibrated grasp. The controller checks the requested labels at their expected seats, verifies chute alignment and waits for each 90° roller turn. It moves one tablet from its bottle to the chute exit by script. Isaac simulates the fall. The controller checks all 24 tablet poses for exactly one expected tablet per requested well. Physical metering from the hopper remains experimental.
 
-The live two-bin run passed in 22.69 seconds. After the run, the arm was separately parked for this unobstructed view. Reset before replaying.
+![Seven simulated tablets in the Monday through Sunday wells](docs/week.jpg)
 
-![One red tablet on Monday and one blue tablet on Tuesday](docs/plug-tray-AB.jpg)
+[Weekly tray measurements](docs/week.json) · [Gripper camera](docs/grip.jpg) · [Physical pickup measurements](docs/pick.json)
 
-[Live run metrics](docs/plug-tray-AB.json) · [Live Monday landing](docs/plug-monday.jpg) · [Live shelf approach](docs/plug-approach.jpg)
+## Check the bottle barcodes
+
+In **Control → bottle-letter-detector** send either command. The detector reads the selected camera, checks the EAN-13 and returns the decoded labels in image order. A single match returns a string, several matches return a list and no match returns an empty list. See [recorded Viam responses](docs/barcode-readings.json).
+
+| Command | Observed letters | Observed `value` |
+| --- | --- | --- |
+| `{"command":"Test_barcode","camera":"labels-lower"}` | B, A | `["demo-pill-b","demo-pill-a"]` |
+| `{"command":"Test_barcode","camera":"labels-upper"}` | D, C | `["demo-pill-d","demo-pill-c"]` |
+
+The four seat services `bottle-a-detector` through `bottle-d-detector` each read one half of one image. Send `{"command":"test_barcode"}` to see the observed value, the expected letter and whether they match. The color detectors are separate services named `bottle-a-color` through `bottle-d-color`. To run the barcode tests with the project dependencies, use `venv/bin/python -m unittest -v tests.test_barcode` after setup.
 
 ## v3 workcell
 
@@ -74,7 +85,7 @@ Run the preview with the Python from your Isaac Sim installation:
 
 The preview opens the compiled hopper, adds one QR-labeled token, and commands the gate to release it. It reports where the token lands and leaves the window open. The preview exercises the hopper on its own.
 
-## Classify pills at pickup
+## Classify QR tokens in the earlier rail draft
 
 The draft configuration adds a close-up `pill-inspection-cam` and a `pill-classifier` Viam Vision service. The workcell generator applies QR textures for pill types A–D to both faces. Park the hopper upright in a calibrated inspection pose before calling `GetClassificationsFromCamera`. The classifier returns one of `demo-pill-a` through `demo-pill-d` for a single recognized code. An unreadable, unknown, or ambiguous view yields no classification. Keep the overhead camera for counting pills in the tray wells.
 

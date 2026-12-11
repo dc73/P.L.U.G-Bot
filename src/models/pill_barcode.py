@@ -63,7 +63,10 @@ class PillBarcode(Vision, EasyResource):
         cls, config: ComponentConfig
     ) -> tuple[Sequence[str], Sequence[str]]:
         camera, _, _ = cls._settings(config)
-        return [camera], []
+        other = struct_to_dict(config.attributes).get("other_camera")
+        if other is not None and (not isinstance(other, str) or not other.strip() or other == camera):
+            raise ValueError("other_camera must name a distinct camera")
+        return ([camera, other] if other else [camera]), []
 
     @classmethod
     def new(cls, config, dependencies):
@@ -75,7 +78,9 @@ class PillBarcode(Vision, EasyResource):
         self, config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]
     ) -> None:
         name, roi, expected = self._settings(config)
-        self._camera = (name, dependencies[Camera.get_resource_name(name)])
+        self._cameras = {key: dependencies[Camera.get_resource_name(key)]
+                         for key in self.validate_config(config)[0]}
+        self._camera = (name, self._cameras[name])
         self._roi = roi
         self._expected = expected
 
@@ -87,9 +92,10 @@ class PillBarcode(Vision, EasyResource):
         )
 
     async def _frame(self, camera_name: str, timeout: float | None) -> ViamImage:
-        name, camera = self._camera
-        if camera_name and camera_name != name:
-            raise ValueError(f"Use configured label camera {name!r}")
+        name = camera_name or self._camera[0]
+        if name not in self._cameras:
+            raise ValueError(f"Use one of the configured label cameras {list(self._cameras)}")
+        camera = self._cameras[name]
         frames, _ = await camera.get_images(timeout=timeout)
         encoded = (CameraMimeType.JPEG, CameraMimeType.PNG)
         frames = [f for f in frames if f.mime_type in encoded]
@@ -99,7 +105,8 @@ class PillBarcode(Vision, EasyResource):
 
     async def _known(self, image: ViamImage) -> list[dict]:
         results = await asyncio.to_thread(scan, image.data, self._roi)
-        return [r for r in results if r["letter"]]
+        return [r for r in results if r["letter"] and
+                (self._expected is None or r["letter"] == self._expected)]
 
     async def get_classifications(self, image, count, **kwargs):
         results = await self._known(image) if count > 0 else []
@@ -159,19 +166,28 @@ class PillBarcode(Vision, EasyResource):
         )
 
     async def do_command(self, command, *, timeout=None, **kwargs):
-        if command.get("command") != "scan":
+        if str(command.get("command", "")).lower() not in ("scan", "test_barcode"):
             raise ValueError('Supported command: {"command": "scan"}')
-        name, _ = self._camera
+        name = command.get("camera") or self._camera[0]
         frame = await self._frame(name, timeout)
-        results = await asyncio.to_thread(scan, frame.data, self._roi)
+        image = cv2.imdecode(np.frombuffer(frame.data, dtype=np.uint8), cv2.IMREAD_COLOR)
+        if image is None:
+            raise ValueError("unreadable barcode frame")
+        results = await asyncio.to_thread(decode, image, self._roi)
         codes = [
-            {k: r[k] for k in ("code", "letter", "label", "name")}
-            | {"box": list(r["box"])}
+            {k: r[k] for k in ("code", "letter", "label", "name", "dose")}
+            | {"box": list(r["box"]), "detection": overlay(r) if r["letter"] else None}
             for r in results
         ]
-        reply = {"codes": codes, "camera": name}
+        # An expected label is a check, never a substitute for a decoded value.
+        labels = [item["label"] for item in codes if item["letter"]]
+        letters = [item["letter"] for item in codes if item["letter"]]
+        # Viam's Struct conversion can serialize None as zero. Use lists for
+        # a multi-bottle frame and an empty list for no read.
+        reply = {"codes": codes, "camera": name, "width": image.shape[1],
+                 "value": labels[0] if len(labels) == 1 else labels,
+                 "letter": letters[0] if len(letters) == 1 else letters}
         if self._expected:
             reply["expected"] = self._expected
-            reply["matched"] = any(r["letter"] == self._expected for r in results)
+            reply["matched"] = len(codes) == 1 and letters == [self._expected]
         return reply
-

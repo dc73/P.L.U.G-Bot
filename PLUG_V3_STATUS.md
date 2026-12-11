@@ -2,13 +2,19 @@
 
 ## December 11, 2026 update
 
-Use the [live demo instructions](README.md#run-the-v3-demo-in-plug) first. Earlier trials below used different doors and poses. The current shelf is open. Archive 0.0.8 contains 24 tracked tablets with 3 mm collision radii and matching colored meshes. The arm starts facing forward with the hopper turned clear of the shelf. Physics runs at a 120 Hz simulation step with one render per 24 steps.
+Start with the [live demo commands](README.md#run-the-v3-demo-in-plug). Plug now uses module 0.0.17 and archive 0.0.9. The default `week` path combines a physical pickup of A with barcode-gated scripted dispensing. The cabinet is open-front. No hinged-door motion or trained policy is involved in this trial.
 
-At 3:29 PM EST, Plug's deployed simjam-test 0.0.15 returned passed=true in 22.69 seconds for tray schedule AB. The service checked exactly one tracked tablet in each requested well. The operator separately parked the arm after the run to capture the [overhead view](docs/plug-tray-AB.jpg). See [recorded measurements](docs/plug-tray-AB.json).
+### Evidence from Plug
 
-In the live single-drop trial, the roller reached 89.5° and the red tablet settled at (0.00014, −0.41464, 0.75900) m in Monday’s well. See [overhead evidence](docs/plug-monday.jpg). The transfer from vial to chute was scripted. The [physical pickup approach](docs/plug-approach.jpg) stalled before finger closure. At the PRE waypoint joint 6 settled near 87° versus 99.4° requested. Inspect the bracket and link clearance before advancing the grasp. No extraction or physical pour has passed.
+- Local Isaac contact reports traced the approach stall to the wrist hopper shell hitting the shelf. Raising the upper shelf from 1.21 m to 1.30 m and raising the roof by the same 90 mm cleared its path. Side grip pads and retaining edges on the vials stabilize the grasp.
+- In the [physical pickup trial](docs/pick.json), the gripper opened to 80 mm, closed to 60 mm, lifted vial A by 21 mm and pulled its center to x = 0.362 m. Its 28 mm radius cleared the cabinet front at x = 0.420 m. The gripper reopened and returned A within 1 mm of its seat. The vial moved by contact. See the [shelf camera](docs/grip.jpg).
+- In the separate [tray trial](docs/week.json), the controller placed one simulated tablet in each of the seven wells. The [overhead image](docs/week.jpg) was taken with the arm clear of the tray. Each feed to the chute was scripted. Full physical transfer through the roller remains unverified.
+- The [barcode checks](docs/barcode-readings.json) cover all four seat services plus the two views on `bottle-letter-detector`. The detector now accepts `Test_barcode` and returns all observed labels for a multi-bottle frame. The old ambiguous result appeared as zero in Viam.
 
 ## Earlier workcell history
+
+The remaining notes refer to older experiments. For current commands and versions use the README.
+
 - the wrist-mounted pill hopper from `pill_hopper-20261211T180935Z-1-001.zip`;
 - a larger double-door cabinet with two bottles on each shelf;
 - barcode-labeled bottles;
@@ -32,7 +38,7 @@ To check the logic without a simulator, from the repository root:
 
 ```sh
 ./setup.sh
-venv/bin/python -m unittest discover -s tests   # 12 tests: barcodes, Vision service, controller
+venv/bin/python -m unittest discover -s tests
 ```
 
 To view the scene in local Isaac Sim, point `ISAAC_PY` at an Isaac Sim Python. Unzip the supplied hopper first.

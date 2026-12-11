@@ -279,6 +279,24 @@ def wrist_hopper(source):
     stage.GetRootLayer().Export(str(OUT / "wrist-hopper.usdc"))
 
 
+def grip_pads(stage, base):
+    """Rubber grips on the two sides of the vial, with retaining edges for the finger pads."""
+    material = UsdShade.Material.Define(stage, base + "/PhysicsMaterials/grip")
+    physics = UsdPhysics.MaterialAPI.Apply(material.GetPrim())
+    physics.CreateStaticFrictionAttr(1.3)
+    physics.CreateDynamicFrictionAttr(1.05)
+    physics.CreateRestitutionAttr(0.0)
+    for sign, side in ((1, "left"), (-1, "right")):
+        for name, y, z, width, height in (
+            ("pad", .027, .069, .006, .031),
+            ("low", .030, .056, .012, .004),
+            ("high", .030, .085, .012, .004),
+        ):
+            block = cube(stage, f"{base}/Grip_{side}_{name}", (0, sign*y, z),
+                         (.038, width, height), (.2, .2, .2))
+            UsdShade.MaterialBindingAPI.Apply(block.GetPrim()).Bind(material, materialPurpose="physics")
+
+
 def labeled_vial(letter):
     """Tracked vial body with a flat EAN-13 card on the side facing the opening."""
     lower = letter.lower()
@@ -291,6 +309,7 @@ def labeled_vial(letter):
     body = stage.OverridePrim("/Body")
     body.GetReferences().AddReference(f"./tracked-vial-{letter}.usdc")
     stage.SetDefaultPrim(body)
+    grip_pads(stage, "/Body")
     card = textured_quad(stage, "/Body/Visuals/label", f"./labels/label-{letter}.png", *LABEL_SIZE)
     card.AddTranslateOp().Set(Gf.Vec3d(-(L.VIAL_RADIUS + 0.0012), 0, LABEL_CENTER_Z))
     stage.GetRootLayer().Save()

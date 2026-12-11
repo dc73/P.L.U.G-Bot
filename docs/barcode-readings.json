@@ -1,0 +1,206 @@
+{
+  "bottle-d-detector": {
+    "value": "demo-pill-d",
+    "matched": true,
+    "camera": "labels-upper",
+    "letter": "D",
+    "width": 1920.0,
+    "codes": [
+      {
+        "box": [
+          203.0,
+          197.0,
+          429.0,
+          255.0
+        ],
+        "name": "Demo Vitamin C",
+        "dose": "500 mg",
+        "letter": "D",
+        "label": "demo-pill-d",
+        "code": "2000000000046",
+        "detection": "D demo-pill-d Demo Vitamin C 500 mg 2000000000046"
+      }
+    ],
+    "expected": "D",
+    "classification": [
+      "demo-pill-d"
+    ],
+    "detection": [
+      "D demo-pill-d Demo Vitamin C 500 mg 2000000000046"
+    ]
+  },
+  "bottle-c-detector": {
+    "value": "demo-pill-c",
+    "matched": true,
+    "camera": "labels-upper",
+    "letter": "C",
+    "width": 1920.0,
+    "codes": [
+      {
+        "box": [
+          1486.0,
+          205.0,
+          1712.0,
+          241.0
+        ],
+        "name": "Demo Magnesium",
+        "dose": "250 mg",
+        "letter": "C",
+        "label": "demo-pill-c",
+        "code": "2000000000039",
+        "detection": "C demo-pill-c Demo Magnesium 250 mg 2000000000039"
+      }
+    ],
+    "expected": "C",
+    "classification": [
+      "demo-pill-c"
+    ],
+    "detection": [
+      "C demo-pill-c Demo Magnesium 250 mg 2000000000039"
+    ]
+  },
+  "bottle-b-detector": {
+    "value": "demo-pill-b",
+    "matched": true,
+    "camera": "labels-lower",
+    "letter": "B",
+    "width": 1920.0,
+    "codes": [
+      {
+        "box": [
+          201.0,
+          209.0,
+          447.0,
+          247.0
+        ],
+        "detection": "B demo-pill-b Demo Metformin 500 mg 2000000000022",
+        "dose": "500 mg",
+        "letter": "B",
+        "label": "demo-pill-b",
+        "code": "2000000000022",
+        "name": "Demo Metformin"
+      }
+    ],
+    "expected": "B",
+    "classification": [
+      "demo-pill-b"
+    ],
+    "detection": [
+      "B demo-pill-b Demo Metformin 500 mg 2000000000022"
+    ]
+  },
+  "bottle-a-detector": {
+    "value": "demo-pill-a",
+    "matched": true,
+    "camera": "labels-lower",
+    "letter": "A",
+    "width": 1920.0,
+    "codes": [
+      {
+        "box": [
+          1477.0,
+          193.0,
+          1719.0,
+          255.0
+        ],
+        "detection": "A demo-pill-a Demo Vitamin D3 1000 IU 2000000000015",
+        "dose": "1000 IU",
+        "letter": "A",
+        "code": "2000000000015",
+        "label": "demo-pill-a",
+        "name": "Demo Vitamin D3"
+      }
+    ],
+    "expected": "A",
+    "classification": [
+      "demo-pill-a"
+    ],
+    "detection": [
+      "A demo-pill-a Demo Vitamin D3 1000 IU 2000000000015"
+    ]
+  },
+  "lower": {
+    "value": [
+      "demo-pill-b",
+      "demo-pill-a"
+    ],
+    "width": 1920.0,
+    "letter": [
+      "B",
+      "A"
+    ],
+    "camera": "labels-lower",
+    "codes": [
+      {
+        "box": [
+          201.0,
+          209.0,
+          447.0,
+          247.0
+        ],
+        "detection": "B demo-pill-b Demo Metformin 500 mg 2000000000022",
+        "dose": "500 mg",
+        "letter": "B",
+        "code": "2000000000022",
+        "label": "demo-pill-b",
+        "name": "Demo Metformin"
+      },
+      {
+        "box": [
+          1477.0,
+          193.0,
+          1719.0,
+          255.0
+        ],
+        "name": "Demo Vitamin D3",
+        "letter": "A",
+        "dose": "1000 IU",
+        "code": "2000000000015",
+        "label": "demo-pill-a",
+        "detection": "A demo-pill-a Demo Vitamin D3 1000 IU 2000000000015"
+      }
+    ]
+  },
+  "upper": {
+    "value": [
+      "demo-pill-d",
+      "demo-pill-c"
+    ],
+    "camera": "labels-upper",
+    "letter": [
+      "D",
+      "C"
+    ],
+    "width": 1920.0,
+    "codes": [
+      {
+        "box": [
+          203.0,
+          197.0,
+          429.0,
+          255.0
+        ],
+        "detection": "D demo-pill-d Demo Vitamin C 500 mg 2000000000046",
+        "dose": "500 mg",
+        "letter": "D",
+        "label": "demo-pill-d",
+        "code": "2000000000046",
+        "name": "Demo Vitamin C"
+      },
+      {
+        "box": [
+          1474.0,
+          205.0,
+          1714.0,
+          241.0
+        ],
+        "name": "Demo Magnesium",
+        "dose": "250 mg",
+        "letter": "C",
+        "code": "2000000000039",
+        "label": "demo-pill-c",
+        "detection": "C demo-pill-c Demo Magnesium 250 mg 2000000000039"
+      }
+    ]
+  }
+}

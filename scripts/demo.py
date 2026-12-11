@@ -44,7 +44,7 @@ def main() -> int:
     parser.add_argument(
         "--timeout", type=float, default=900, help="Timeout per operation in seconds"
     )
-    parser.add_argument("--mode", choices=("identify", "full", "pick", "tray", "dispense"), help="v3 run mode")
+    parser.add_argument("--mode", choices=("identify", "full", "pick", "pour", "tray", "week", "dispense"), help="v3 run mode")
     parser.add_argument("--schedule", help="v3 weekly schedule, e.g. ABCDABC")
     parser.add_argument("--force-seat", help="v3 wrong-pill test: pick this seat (A-D)")
     parser.add_argument("--expect-fail", action="store_true",

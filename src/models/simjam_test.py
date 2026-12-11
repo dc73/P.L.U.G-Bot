@@ -50,9 +50,9 @@ V3_RESOURCES = {
 }
 REQUEST_FORMAT = {
     "reset": {"command": "reset"},
-    "run": {"command": "run", "mode": "dispense (default) | identify | full | pick | tray",
+    "run": {"command": "run", "mode": "week (default) | dispense | identify | full | pick | pour | tray",
             "prescription": {"MON": "AB", "TUE": "C", "WED": "AD", "THU": "B", "FRI": "AC", "SAT": "D", "SUN": "BC"},
-            "schedule": "full or tray, e.g. ABCDABC",
+            "schedule": "week, full or tray, e.g. ABCDABC",
             "force_seat": "optional A-D: pick this seat whatever the schedule says (wrong-pill test)"},
     "status": {"command": "status"},
     "describe": {"command": "describe"},
@@ -76,6 +76,8 @@ class SimJamTest(Generic, EasyResource):
         if attrs.get("workflow") == "plug-v3":
             names = [str(attrs.get(key, name)) for key, (_, name) in V3_RESOURCES.items()]
             names += [str(attrs[k]) for k in ("cabinet_left", "cabinet_right") if attrs.get(k)]
+            if attrs.get("label_reader"):
+                names.append(attrs["label_reader"])
             return names + list(attrs.get("bottle_detectors", {}).values()), []
         if attrs.get("workflow") == "cabinet-to-tray":
             resources = CABINET_RESOURCES
@@ -101,6 +103,8 @@ class SimJamTest(Generic, EasyResource):
         elif self.workflow == "plug-v3":
             for key, (api, name) in V3_RESOURCES.items():
                 setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
+            self.label_reader = (dependencies[Vision.get_resource_name(attrs["label_reader"])]
+                                 if attrs.get("label_reader") else None)
             for key in ("cabinet_left", "cabinet_right"):  # optional: open-front cabinet has none
                 setattr(self, key, dependencies[Arm.get_resource_name(attrs[key])] if attrs.get(key) else None)
             self.gripper_name = str(attrs.get("gripper", "gripper"))
@@ -257,11 +261,13 @@ class SimJamTest(Generic, EasyResource):
             start = time.monotonic()
             try:
                 if self.workflow == "plug-v3":
-                    mode = command.get("mode", "dispense")
+                    default_mode = "dispense" if (command.get("prescription") or self.prescription
+                                                  or not self.label_reader or command.get("force_seat")) else "week"
+                    mode = command.get("mode", default_mode)
                     seat = command.get("force_seat")
-                    if mode in ("pick", "tray"):
+                    if mode in ("pick", "pour", "tray", "week"):
                         self.last_result = await BenchMotion(self, self.controller_settings).trial(
-                            mode, str(command.get("schedule", "A")).upper())
+                            mode, str(command.get("schedule", self.schedule)).upper())
                     elif mode == "identify":
                         self.last_result = await self.identify()
                     elif mode == "dispense":

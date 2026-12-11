@@ -69,12 +69,12 @@ def build(module_version, package_version):
          "attributes": {"world": "world", "asset": "franka", "end_effector_prim": "/World/arm_1/panda_hand",
                         "joint_names": [f"panda_joint{i}" for i in range(1, 8)],
                         "initial_joint_positions_deg": [0, -40, 0, -135, 0, 95, 135],
-                        "move_timeout_sec": 120, "max_joint_deg_s": 120,
+                        "move_timeout_sec": 120, "max_joint_deg_s": 55,
                         "kinematics_url": "PRESERVE_LIVE"},
          "frame": frame(L.ARM_BASE)},
         {"name": "gripper", "api": "rdk:component:gripper", "model": "viam-labs:isaac-sim:gripper",
          "attributes": {"world": "world", "arm": "arm-1", "joint_names": ["panda_finger_joint1", "panda_finger_joint2"],
-                        "open_position": 0.04, "closed_position": 0, "position_unit": "m"},
+                        "open_position": 0.04, "closed_position": 0, "position_unit": "m", "grab_timeout_sec": 30},
          "frame": {"parent": "arm-1", "translation": {"x": 0, "y": 0, "z": 103},
                    # Wrist hopper envelope in the gripper (TCP) frame, for collision-aware planning.
                    "geometry": {"type": "box", "x": 190, "y": 125, "z": 196, "label": "wrist-hopper",
@@ -99,6 +99,10 @@ def build(module_version, package_version):
          "frame": {"parent": "arm-1", "translation": {"x": -85, "y": 0, "z": 70},  # clear of the palm and fingers
                    "orientation": {"type": "ov_degrees", "value": {
                        "x": 0, "y": 0, "z": 1, "th": round(rot_to_ov(wrist_rot)["theta"], 3)}}}},
+        # Read both labels in each bay head-on. Keep the tilted shelf camera for color segmentation.
+        *[camera(f"labels-{bay}", (.32, L.CABINET_Y, z), (.56, L.CABINET_Y, z),
+                 depth=False, width=1920, height=400, fov=94, extra={"near_clip_m": .10})
+          for bay, z in zip(("lower", "upper"), (L.TABLE_TOP + h + .024 for h in L.SHELF_TOPS))],
         camera("shelf-cam", shelf_eye, shelf_target, fov=80),
         camera("overhead-cam", (well_mid[0], well_mid[1] + 0.03, L.TABLE_TOP + 0.65),
                (well_mid[0], well_mid[1], L.TABLE_TOP), fov=60, width=1280, height=720),
@@ -123,20 +127,29 @@ def build(module_version, package_version):
          "attributes": {}},
         {"name": "pill-barcode", "api": "rdk:service:vision", "model": "hackathons:plug-bot:pill-barcode",
          "attributes": {"camera": "wrist-cam"}},
-        *[{"name": f"bottle-{k.lower()}-detector", "api": "rdk:service:vision", "model": "rdk:builtin:color_detector",
+        {"name": "bottle-letter-detector", "api": "rdk:service:vision",
+         "model": "hackathons:plug-bot:pill-barcode",
+         "attributes": {"camera": "labels-lower", "other_camera": "labels-upper"}},
+        *[{"name": f"bottle-{k.lower()}-detector", "api": "rdk:service:vision",
+           "model": "hackathons:plug-bot:pill-barcode",
+           "attributes": {"camera": "labels-lower" if k in "AB" else "labels-upper",
+                          "expected": k, "roi": [0.5, 0, 1, 1] if k in "AC" else [0, 0, 0.5, 1]}}
+          for k in detectors],
+        *[{"name": f"bottle-{k.lower()}-color", "api": "rdk:service:vision", "model": "rdk:builtin:color_detector",
            "attributes": {"camera_name": "shelf-cam", "detect_color": color, "label": label,
                           "hue_tolerance_pct": 0.055, "saturation_cutoff_pct": 0.35,
                           "value_cutoff_pct": 0.16, "segment_size_px": 120}}
           for k, (color, label) in detectors.items()],
         {"name": "bottle-segmenter", "api": "rdk:service:vision", "model": "viam:vision:detections-to-segments",
-         "attributes": {"detector_name": "bottle-b-detector", "camera_name": "shelf-cam",
+         "attributes": {"detector_name": "bottle-b-color", "camera_name": "shelf-cam",
                         "confidence_threshold_pct": 0.5, "mean_k": 5, "sigma": 1.25}},
         {"name": "simjam-test", "api": "rdk:service:generic", "model": "hackathons:plug-bot:simjam-test",
          "attributes": {"workflow": "plug-v3", "world": "world", "arm": "arm-1", "gripper": "gripper",
                         "roller": "hopper-roller", "barcode": "pill-barcode",
+                        "label_reader": "bottle-letter-detector",
                         "wrist_camera": "wrist-cam", "shelf_camera": "shelf-cam", "schedule": "ABCDABC",
                         "pour_tcp_m": [0.30, -0.10, 1.12],
-                        "bottle_detectors": {k: f"bottle-{k.lower()}-detector" for k in "ABCD"},
+                        "bottle_detectors": {k: f"bottle-{k.lower()}-color" for k in "ABCD"},
                         "cabinet_layout": {},
                         # Powered hinges until the robot door-pull arcs are recorded (cabinet_layout).
                         "controller": {"doors": "none", "move_timeout_s": 150}}},
@@ -206,8 +219,8 @@ def write_kinematics():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--module-version", default="0.0.15")
-    parser.add_argument("--package-version", default="0.0.8")
+    parser.add_argument("--module-version", default="0.0.17")
+    parser.add_argument("--package-version", default="0.0.9")
     parser.add_argument("--live", type=Path, help="live config JSON to copy kinematics_url from")
     parser.add_argument("--out", type=Path, default=ROOT / "machine-configs/plug-v3.json")
     args = parser.parse_args()
