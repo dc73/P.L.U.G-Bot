@@ -188,6 +188,11 @@ async def replay_bottle(machine, world, arm, gripper, cabinet, plan):
                     palm["x"] += 77 * (palm["o_x"] - forward_x)
                     palm["y"] += 77 * (palm["o_y"] - forward_y)
                     palm["o_x"], palm["o_y"], palm["o_z"] = forward_x, forward_y, 0.0
+                if name in {"approach bottle", "lift bottle off shelf", "extract bottle from cabinet"}:
+                    # Use the measured 104 mm finger-pad position instead of
+                    # bringing the 200 mm-wide palm into the bottle row.
+                    for axis in ("x", "y", "z"):
+                        palm[axis] -= 26 * palm[f"o_{axis}"]
                 target = PoseInFrame(reference_frame="world", pose=Pose(**palm))
                 try:
                     if await motion.move("arm-1", target, world_state=obstacles, timeout=35):
