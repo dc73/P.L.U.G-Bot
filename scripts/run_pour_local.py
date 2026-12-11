@@ -134,21 +134,51 @@ def main():
         a.attach([rep.create.render_product(p, (1280, 720))])
         annotators[n] = a
 
-    timeline = omni.timeline.get_timeline_interface()
-    timeline.play()
     q_now = np.array(plan["home"], float)
     for motor, value in zip(motors, q_now):
         motor.Set(float(value))
     for f in fingers:
         f.Set(0.04)
+    timeline = omni.timeline.get_timeline_interface()
+    timeline.play()
+    for _ in range(3):
+        app.update()
+    # Isaac 6 runs physics on Fabric: USD drive targets and transforms are not live after
+    # play, so joints and poses go through the physics tensor views.
+    from isaacsim.core.experimental.prims import Articulation, RigidPrim
+    art = Articulation("/World/arm_1")
+    names = art.dof_names
+    print("DOFS", names, flush=True)
+    arm_idx = [names.index(f"panda_joint{i}") for i in range(1, 8)]
+    finger_idx = [names.index(f"panda_finger_joint{i}") for i in (1, 2)]
+    roller_idx = [names.index("feeder_roller")] if "feeder_roller" in names else None
+    q = art.get_dof_positions().numpy()[0]
+    q[arm_idx] = np.radians(q_now)
+    q[finger_idx] = 0.04
+    art.set_dof_positions(q[None])
+    art.set_dof_position_targets(q[None])
+    body_paths = {"hand": str(hand.GetPath()), **{f"vial-{k.lower()}": str(v.GetPath()) for k, v in vials.items()},
+                  **{n: str(t.GetPath()) for n, t in tablets.items()}}
+    order = list(body_paths)
+    bodies = RigidPrim([body_paths[n] for n in order])
     roller_deg = [0.0]
 
     def step(seconds):
         for _ in range(max(1, int(seconds * HZ))):
             app.update()
 
-    def pos(prim):
-        return world_tf(prim)[:3, 3]
+    def poses():
+        p, o = bodies.get_world_poses()
+        return dict(zip(order, p.numpy())), dict(zip(order, o.numpy()))
+
+    def pos(name):
+        return poses()[0][name]
+
+    def set_arm(q_deg):
+        art.set_dof_position_targets(np.radians(q_deg)[None], dof_indices=arm_idx)
+
+    def set_fingers(width):
+        art.set_dof_position_targets(np.full((1, 2), width), dof_indices=finger_idx)
 
     def snap(tag):
         rep.orchestrator.step(rt_subframes=4)
@@ -171,38 +201,43 @@ def main():
         span = float(np.max(np.abs(target - q_now)))
         frames = max(2, int(span / (speed or args.speed) * HZ))
         for f in np.linspace(0, 1, frames + 1)[1:]:
-            for motor, value in zip(motors, q_now + f * (target - q_now)):
-                motor.Set(float(value))
+            set_arm(q_now + f * (target - q_now))
             app.update()
         q_now = target
         step(0.4)
 
     def jaw():
-        tf = {n: pos(prims[n]) for n in ("panda_leftfinger", "panda_rightfinger")}
-        return float(np.linalg.norm(tf["panda_leftfinger"] - tf["panda_rightfinger"]))
+        return float(art.get_dof_positions().numpy()[0][finger_idx].sum())
 
     def in_hand_frame(point):
-        tf = world_tf(hand)
-        return tf[:3, :3].T @ (point - tf[:3, 3])
+        p, o = poses()
+        w, x, y, z = o["hand"]
+        rot = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                        [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                        [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]])
+        return rot.T @ (point - p["hand"])
 
     def in_hopper(names):
         out = []
         for name in names:
-            x, y, z = in_hand_frame(pos(tablets[name]))
+            x, y, z = in_hand_frame(pos(name))
             if .05 < x < .21 and np.hypot(y, z - .127) < .04:
                 out.append(name)
         return out
 
     def in_well(i):
         x0, y0, z0 = L.WELLS[i]
-        return [n for n, p in tablets.items()
-                if abs(pos(p)[0] - x0) < L.WELL_INNER[0] / 2 and abs(pos(p)[1] - y0) < L.WELL_INNER[1] / 2
-                and z0 < pos(p)[2] < z0 + 0.03]
+        p = poses()[0]
+        return [n for n in tablets if abs(p[n][0] - x0) < L.WELL_INNER[0] / 2
+                and abs(p[n][1] - y0) < L.WELL_INNER[1] / 2 and z0 < p[n][2] < z0 + 0.03]
 
     def roller_turn(deg):
         start = roller_deg[0]
         for f in np.linspace(0, 1, 31)[1:]:
-            roller.Set(start + f * deg)
+            if roller_idx:
+                art.set_dof_position_targets(np.radians([[start + f * deg]]), dof_indices=roller_idx)
+            else:
+                roller.Set(start + f * deg)
             app.update()
         roller_deg[0] = start + deg
         step(0.3)
@@ -219,18 +254,16 @@ def main():
             b = plan["bottles"].get(letter, {})
             if "error" in b:
                 raise Failed(f"no plan for bottle {letter}: {b['error'][:200]}")
-            pick, vial = b["pick"], vials[letter]
+            pick, vial = b["pick"], f"vial-{letter.lower()}"
             mine = [n for n in tablets if n.startswith(f"tablet-{letter.lower()}-")]
             mark(f"go to {letter}")
             move(plan["side"])
             move([pick["OUT"][0] - 70, *pick["OUT"][1:]])
-            for f in fingers:
-                f.Set(0.04)
+            set_fingers(0.04)
             step(0.6)
             for name in ("OUT", "PRE", "GRASP"):
                 move(pick[name], speed=25 if name == "GRASP" else None)
-            for f in fingers:
-                f.Set(0.0)
+            set_fingers(0.0)
             step(1.2)
             mark(f"grip {letter}", jaw_m=round(jaw(), 4))
             start_z = pos(vial)[2]
@@ -273,8 +306,7 @@ def main():
             step(1.5)
             for name in ("CLEAR", "BACK", "LIFT", "GRASP"):
                 move(pick[name], speed=20)
-            for f in fingers:
-                f.Set(0.04)
+            set_fingers(0.04)
             step(1.0)
             for name in ("PRE", "OUT"):
                 move(pick[name])
