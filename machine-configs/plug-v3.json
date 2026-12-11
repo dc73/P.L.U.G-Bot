@@ -316,8 +316,9 @@
           }
         ],
         "physics_dt": 0.008333333333333333,
-        "rendering_dt": 0.03333333333333333,
-        "camera_idle_sec": 20
+        "rendering_dt": 0.2,
+        "camera_idle_sec": 2,
+        "render_quality": "performance"
       }
     },
     {
@@ -338,13 +339,13 @@
           "panda_joint7"
         ],
         "initial_joint_positions_deg": [
-          160,
-          -30,
           0,
-          -150,
+          -40,
           0,
-          120,
-          45
+          -135,
+          0,
+          95,
+          135
         ],
         "move_timeout_sec": 120,
         "max_joint_deg_s": 120,
@@ -1337,7 +1338,7 @@
     {
       "name": "plug-workcell-v3",
       "type": "archive",
-      "version": "0.0.7",
+      "version": "0.0.8",
       "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-workcell-v3"
     }
   ],

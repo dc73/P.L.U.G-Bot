@@ -63,11 +63,12 @@ def build(module_version, package_version):
         {"name": "world", "api": "rdk:component:generic", "model": "viam-labs:isaac-sim:world",
          "attributes": {"headless": True, "livestream": True, "world_state_store": "world_state_store",
                         "usd_stage": f"{package}/plug-v3.usda", "props": props,
-                        "physics_dt": 1 / 120, "rendering_dt": 1 / 30, "camera_idle_sec": 20}},
+                        "physics_dt": 1 / 120, "rendering_dt": 1 / 5, "camera_idle_sec": 2,
+                        "render_quality": "performance"}},
         {"name": "arm-1", "api": "rdk:component:arm", "model": "viam-labs:isaac-sim:arm",
          "attributes": {"world": "world", "asset": "franka", "end_effector_prim": "/World/arm_1/panda_hand",
                         "joint_names": [f"panda_joint{i}" for i in range(1, 8)],
-                        "initial_joint_positions_deg": [160, -30, 0, -150, 0, 120, 45],
+                        "initial_joint_positions_deg": [0, -40, 0, -135, 0, 95, 135],
                         "move_timeout_sec": 120, "max_joint_deg_s": 120,
                         "kinematics_url": "PRESERVE_LIVE"},
          "frame": frame(L.ARM_BASE)},
@@ -205,8 +206,8 @@ def write_kinematics():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--module-version", default="0.0.3")
-    parser.add_argument("--package-version", default="0.0.1")
+    parser.add_argument("--module-version", default="0.0.13")
+    parser.add_argument("--package-version", default="0.0.8")
     parser.add_argument("--live", type=Path, help="live config JSON to copy kinematics_url from")
     parser.add_argument("--out", type=Path, default=ROOT / "machine-configs/plug-v3.json")
     args = parser.parse_args()

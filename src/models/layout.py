@@ -7,7 +7,7 @@ The Franka stands on the table facing +X. A double-door cabinet sits in front of
 it with two shelves and two bottles per shelf. The doors swing out to the sides,
 leaving a clear corridor for the arm. The supplied wrist hopper is bolted to
 ``panda_hand``. A bottle held in the fingers pours sideways into its mouth, and
-the roller drops one 8 mm tablet per quarter turn into a well on the -Y side.
+the roller drops one 6 mm tablet per quarter turn into a well on the -Y side.
 """
 
 from __future__ import annotations
@@ -42,6 +42,7 @@ BOTTLE_SEATS = {
 }
 
 # Supplied vial: outer radius and height, meters.
+TABLET_RADIUS = 0.003
 VIAL_RADIUS = 0.028
 VIAL_HEIGHT = 0.108
 # Grasp this far above the vial base. The approach is horizontal, so link 7 and the

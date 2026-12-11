@@ -297,6 +297,24 @@ def labeled_vial(letter):
     return f"vial-{lower}.usda"
 
 
+def small_tablet(letter):
+    """Scale the supplied tablet mesh, collision sphere and mass at constant density."""
+    name = f"tracked-tablet-{letter}.usdc"
+    stage = Usd.Stage.Open(str(BUILD / name))
+    sphere = UsdGeom.Sphere.Get(stage, "/Body/Collisions/tablet/Geom")
+    radius = L.TABLET_RADIUS
+    ratio = radius / sphere.GetRadiusAttr().Get()
+    sphere.GetRadiusAttr().Set(radius)
+    extent = [Gf.Vec3f(-radius), Gf.Vec3f(radius)]
+    sphere.CreateExtentAttr().Set(extent)
+    mesh = UsdGeom.Mesh.Get(stage, "/Body/Visuals/tablet/Geom")
+    mesh.GetPointsAttr().Set([v * ratio for v in mesh.GetPointsAttr().Get()])
+    mesh.GetExtentAttr().Set(extent)
+    mass = UsdPhysics.MassAPI(stage.GetDefaultPrim()).GetMassAttr()
+    mass.Set(mass.Get() * ratio**3)
+    stage.GetRootLayer().Export(str(OUT / name))
+
+
 def props(stage_local):
     """Viam world props (vials and tablets). Static obstacles go into the local stage only."""
     fixed = []
@@ -308,7 +326,7 @@ def props(stage_local):
         lower = letter.lower()
         spawn = L.bottle_position(letter)
         vial = labeled_vial(letter)
-        shutil.copyfile(BUILD / f"tracked-tablet-{letter}.usdc", OUT / f"tracked-tablet-{letter}.usdc")
+        small_tablet(letter)
         tracked.append({"name": f"vial-{lower}", "type": "usd", "usd_path": PACKAGE + vial,
                         "position": [round(v, 4) for v in spawn]})
         item = UsdGeom.Xform.Define(stage_local, f"/World/Vial_{letter}")
