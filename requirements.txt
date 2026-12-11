@@ -1,2 +1,4 @@
 viam-sdk==0.86.0
 typing-extensions
+opencv-python-headless>=4.10,<5
+numpy>=1.26,<3

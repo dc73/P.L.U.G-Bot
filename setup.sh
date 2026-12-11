@@ -29,11 +29,5 @@ if ! python3 -m venv $VENV_NAME >/dev/null 2>&1; then
     fi
 fi
 
-echo "Virtualenv found/created. Installing/upgrading Python packages..."
-if ! [ -f .installed ]; then
-    if ! $PYTHON -m pip install -r requirements.txt -Uqq; then
-        exit 1
-    else
-        touch .installed
-    fi
-fi
+echo "Virtualenv found/created. Installing Python dependencies..."
+"$PYTHON" -m pip install -r requirements.txt -qq

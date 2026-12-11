@@ -8,27 +8,597 @@
     },
     {
       "type": "registry",
-      "name": "hackathons_simjam-template",
-      "module_id": "hackathons:simjam-template",
+      "name": "hackathons_plug-bot",
+      "module_id": "hackathons:plug-bot",
       "version": "latest"
     }
   ],
   "components": [
     {
-      "name": "sim-world",
+      "name": "world",
       "api": "rdk:component:generic",
       "model": "viam-labs:isaac-sim:world",
-      "attributes": {}
+      "attributes": {
+        "headless": true,
+        "livestream": true,
+        "dome_light": true,
+        "world_state_store": "world_state_store",
+        "props": [
+          {
+            "name": "bottle-A",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/bottle-A.usdc",
+            "position": [
+              0.145,
+              0.285,
+              0.034
+            ],
+            "fixed": false
+          },
+          {
+            "name": "bottle-B",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/bottle-B.usdc",
+            "position": [
+              0.29,
+              0.285,
+              0.034
+            ],
+            "fixed": false
+          },
+          {
+            "name": "bottle-C",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/bottle-C.usdc",
+            "position": [
+              0.43499999999999994,
+              0.285,
+              0.034
+            ],
+            "fixed": false
+          },
+          {
+            "name": "bottle-D",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/bottle-D.usdc",
+            "position": [
+              0.58,
+              0.285,
+              0.034
+            ],
+            "fixed": false
+          },
+          {
+            "name": "pill-1",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/token-A.usdc",
+            "position": [
+              0.08,
+              1.25,
+              0.006
+            ],
+            "fixed": false
+          },
+          {
+            "name": "pill-2",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/token-B.usdc",
+            "position": [
+              0.12,
+              1.25,
+              0.006
+            ],
+            "fixed": false
+          },
+          {
+            "name": "pill-3",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/token-C.usdc",
+            "position": [
+              0.16,
+              1.25,
+              0.006
+            ],
+            "fixed": false
+          },
+          {
+            "name": "pill-4",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/token-D.usdc",
+            "position": [
+              0.2,
+              1.25,
+              0.006
+            ],
+            "fixed": false
+          },
+          {
+            "name": "pill-5",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/token-A.usdc",
+            "position": [
+              0.24,
+              1.25,
+              0.006
+            ],
+            "fixed": false
+          },
+          {
+            "name": "pill-6",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/token-B.usdc",
+            "position": [
+              0.28,
+              1.25,
+              0.006
+            ],
+            "fixed": false
+          },
+          {
+            "name": "pill-7",
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-workcell}/token-C.usdc",
+            "position": [
+              0.32,
+              1.25,
+              0.006
+            ],
+            "fixed": false
+          },
+          {
+            "name": "tray-divider-0",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.0925,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-divider-1",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.1975,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-divider-2",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.3025,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-divider-3",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.4075,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-divider-4",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.5125,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-divider-5",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.6175,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-divider-6",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.7225,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-divider-7",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.8275,
+              0.59,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.006,
+              0.105,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-side-0.539",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.46,
+              0.539,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.741,
+              0.006,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-side-0.641",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.46,
+              0.641,
+              0.014
+            ],
+            "size": 1,
+            "scale": [
+              0.741,
+              0.006,
+              0.028
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "tray-floor",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.46,
+              0.59,
+              0.006
+            ],
+            "size": 1,
+            "scale": [
+              0.741,
+              0.105,
+              0.012
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          },
+          {
+            "name": "bottle-dock",
+            "type": "cube",
+            "fixed": true,
+            "position": [
+              0.62,
+              0.24,
+              0.25
+            ],
+            "size": 1,
+            "scale": [
+              0.08,
+              0.065,
+              0.01
+            ],
+            "color": [
+              0.32,
+              0.36,
+              0.4
+            ]
+          }
+        ],
+        "world_state_render": "both"
+      }
+    },
+    {
+      "name": "rail",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "frame": {
+        "parent": "world"
+      },
+      "attributes": {
+        "world": "world",
+        "usd_path": "${packages.archive.plug-workcell}/rail.urdf",
+        "urdf_fix_base": true,
+        "prim_path": "/World/rail",
+        "joint_names": [
+          "rail_joint"
+        ],
+        "end_effector_prim": "/World/rail/carriage"
+      }
+    },
+    {
+      "name": "franka",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "frame": {
+        "parent": "rail",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 15
+        }
+      },
+      "attributes": {
+        "world": "world",
+        "asset": "franka",
+        "mount_prim": "/World/rail/carriage",
+        "mount_position": [
+          0,
+          0,
+          0.015
+        ],
+        "joint_names": [
+          "panda_joint1",
+          "panda_joint2",
+          "panda_joint3",
+          "panda_joint4",
+          "panda_joint5",
+          "panda_joint6",
+          "panda_joint7"
+        ],
+        "end_effector_prim": "/World/rail/franka/panda_hand"
+      }
+    },
+    {
+      "name": "gripper",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:isaac-sim:gripper",
+      "frame": {
+        "parent": "franka",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 103
+        }
+      },
+      "attributes": {
+        "world": "world",
+        "arm": "franka",
+        "joint_names": [
+          "panda_finger_joint1",
+          "panda_finger_joint2"
+        ],
+        "open_position": 0.04,
+        "closed_position": 0,
+        "position_unit": "m"
+      }
+    },
+    {
+      "name": "hopper-roller",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:isaac-sim:arm",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 620,
+          "y": 340,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "world",
+        "usd_path": "${packages.archive.plug-workcell}/roller.usdc",
+        "prim_path": "/World/roller",
+        "joint_names": [
+          "roller_index"
+        ],
+        "end_effector_prim": "/World/roller/Links/metering_roller"
+      }
+    },
+    {
+      "name": "overhead-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 350,
+          "y": 250,
+          "z": 1150
+        }
+      },
+      "attributes": {
+        "world": "world",
+        "target": [
+          0.35,
+          0.3,
+          0.15
+        ],
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "name": "pill-inspection-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 620,
+          "y": 339,
+          "z": 175
+        }
+      },
+      "attributes": {
+        "world": "world",
+        "target": [
+          0.62,
+          0.34,
+          0.045
+        ],
+        "width": 800,
+        "height": 600
+      }
+    },
+    {
+      "name": "camera-1",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:isaac-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1250,
+          "y": -500,
+          "z": 950
+        }
+      },
+      "attributes": {
+        "world": "world",
+        "target": [
+          0.15,
+          0.35,
+          0.25
+        ],
+        "width": 960,
+        "height": 540
+      }
     }
   ],
   "services": [
     {
       "name": "simjam-test",
       "api": "rdk:service:generic",
-      "model": "hackathons:simjam-template:simjam-test",
+      "model": "hackathons:plug-bot:simjam-test",
       "attributes": {
-        "world": "sim-world"
+        "world": "world",
+        "workflow": "single-franka",
+        "camera": "pill-inspection-cam"
       }
+    },
+    {
+      "name": "pill-classifier",
+      "api": "rdk:service:vision",
+      "model": "hackathons:plug-bot:pill-qr-classifier",
+      "attributes": {
+        "camera": "pill-inspection-cam"
+      }
+    },
+    {
+      "name": "world_state_store",
+      "api": "rdk:service:world_state_store",
+      "model": "rdk:builtin:builtin"
+    }
+  ],
+  "packages": [
+    {
+      "name": "plug-workcell",
+      "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-workcell",
+      "version": "0.0.1",
+      "type": "archive"
     }
   ]
 }

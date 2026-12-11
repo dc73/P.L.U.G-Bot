@@ -1,108 +1,165 @@
-"""The simjam-test service: reset the scene, run the task once, report the result.
+"""Control service for the Plug weekly organizer in Isaac Sim."""
 
-Judges and the Sim Jam check script send this service three DoCommands:
-
-    {"command": "reset"}   -> {"reset": true}
-    {"command": "run"}     -> {"passed": true, "summary": "<one line>", "metrics": {...}}
-    {"command": "status"}  -> the last run's result
-
-Write your task in `run_task`, and anything your scene needs before a run in
-`reset`. Add attributes and dependencies as your scene needs them.
-"""
-
+import asyncio
 import time
-from typing import ClassVar, Mapping, Optional, Sequence, Tuple
+from math import pi
 
-from typing_extensions import Self
+from viam.components.arm import Arm
 from viam.components.generic import Generic as GenericComponent
+from viam.components.gripper import Gripper
 from viam.logging import getLogger
-from viam.proto.app.robot import ComponentConfig
-from viam.proto.common import ResourceName
-from viam.resource.base import ResourceBase
+from viam.proto.common import Pose, PoseInFrame
 from viam.resource.easy_resource import EasyResource
-from viam.resource.types import Model, ModelFamily
 from viam.services.generic import Generic
-from viam.utils import ValueTypes, struct_to_dict
+from viam.services.motion import Motion
+from viam.services.vision import Vision
+from viam.utils import struct_to_dict
 
 LOGGER = getLogger(__name__)
+DAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+SCHEDULE = "ABCDABC"
+RESOURCES = {
+    "world": (GenericComponent, "sim-world"),
+    "rail": (Arm, "rail"),
+    "roller": (Arm, "hopper-roller"),
+    "gripper": (Gripper, "gripper"),
+    "motion": (Motion, "builtin"),
+    "classifier": (Vision, "pill-classifier"),
+}
+IDENTITY = [1, 0, 0, 0]
 
 
 class SimJamTest(Generic, EasyResource):
-    # The middle part is your module's name. scripts/rename.py sets it here, in meta.json and in the machine configs.
-    MODEL: ClassVar[Model] = Model(ModelFamily("hackathons", "simjam-template"), "simjam-test")
-
-    world: GenericComponent
-    last_result: Optional[dict] = None
+    MODEL = "hackathons:plug-bot:simjam-test"
 
     @classmethod
-    def new(cls, config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]) -> Self:
+    def new(cls, config, dependencies):
         resource = super().new(config, dependencies)
+        resource._lock = asyncio.Lock()
+        resource.last_result = None
         resource.reconfigure(config, dependencies)
         return resource
 
     @classmethod
-    def validate_config(cls, config: ComponentConfig) -> Tuple[Sequence[str], Sequence[str]]:
-        """Check the attributes and return the names of the resources this service depends on.
-
-        viam-server starts the required dependencies first and passes them to
-        `new` and `reconfigure`. TODO: add your arm, gripper, camera, ...
-        """
+    def validate_config(cls, config):
         attrs = struct_to_dict(config.attributes)
-        world = str(attrs.get("world", "sim-world"))
-        return [world], []
+        if attrs.get("workflow") != "single-franka":
+            return [str(attrs.get("world", "sim-world"))], []
+        return [str(attrs.get(key, name)) for key, (_, name) in RESOURCES.items()], []
 
-    def reconfigure(self, config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]) -> None:
+    def reconfigure(self, config, dependencies):
         attrs = struct_to_dict(config.attributes)
-        world = str(attrs.get("world", "sim-world"))
-        self.world = dependencies[GenericComponent.get_resource_name(world)]
-        # TODO: read your other attributes and dependencies here.
+        self.enabled = attrs.get("workflow") == "single-franka"
+        self.world = dependencies[GenericComponent.get_resource_name(str(attrs.get("world", "sim-world")))]
+        if self.enabled:
+            for key, (api, name) in RESOURCES.items():
+                setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
+            self.camera = str(attrs.get("camera", "pill-inspection-cam"))
+            self.gripper_name = str(attrs.get("gripper", "gripper"))
 
-    async def reset(self) -> dict:
-        """Put the scene back to its starting state."""
-        # The world's own reset sends arms home and props back to their spawn poses.
-        await self.world.do_command({"command": "reset"})
-        self.last_result = None
-        # TODO: anything else your scene needs before a run.
-        return {"reset": True}
+    async def _joint(self, arm, target, tolerance):
+        await arm.do_command({"command": "set_joint_targets_radians", "values": [target]}, timeout=5)
+        deadline = time.monotonic() + 12
+        while time.monotonic() < deadline:
+            positions = await arm.do_command({"command": "get_joint_positions_radians"}, timeout=3)
+            if abs(positions["values"][0] - target) <= tolerance:
+                return
+            await asyncio.sleep(0.1)
+        raise TimeoutError(f"joint did not settle at {target}")
 
-    async def run_task(self) -> dict:
-        """Your task: drive the robot once, then decide whether it passed.
+    async def _move(self, xyz):
+        x, y, z = xyz
+        destination = PoseInFrame(reference_frame="world", pose=Pose(x=x, y=y, z=z, o_z=-1))
+        if not await self.motion.move(self.gripper_name, destination, timeout=30):
+            raise RuntimeError(f"could not reach {xyz}")
 
-        Return {"passed": bool, "summary": "<one line>", "metrics": {...}}.
-        `run` adds the run time to metrics, so you don't need to time it.
-        As shipped it moves nothing.
-        """
-        # TODO: drive the robot, then measure the result.
-        return {"passed": False, "summary": "TODO: write your task in run_task", "metrics": {}}
+    async def _transfer(self, source, destination):
+        sx, sy, sz = source
+        dx, dy, dz = destination
+        await self.gripper.open(timeout=5)
+        await self._move((sx, sy, sz + 95))
+        await self._move(source)
+        if not await self.gripper.grab(timeout=5):
+            raise RuntimeError("gripper did not confirm a grasp")
+        await self._move((sx, sy, sz + 95))
+        await self._move((dx, dy, dz + 95))
+        await self._move(destination)
+        await self.gripper.open(timeout=5)
+        await self._move((dx, dy, dz + 95))
 
-    async def run(self) -> dict:
-        """Run the task once, time it, and keep the result for `status`."""
-        start = time.monotonic()
-        try:
-            result = await self.run_task()
-        except Exception as e:
-            LOGGER.exception("run_task failed")
-            result = {"passed": False, "summary": f"run_task raised {type(e).__name__}: {e}", "metrics": {}}
-        result.setdefault("metrics", {})["run_time_s"] = round(time.monotonic() - start, 2)
-        self.last_result = result
-        return result
+    async def _prop(self, name):
+        return (await self.world.do_command({"command": "get_prop_pose", "prop": name}, timeout=5))["pose"]["position"]
 
-    async def status(self) -> dict:
-        """The result of the last run."""
-        return self.last_result or {"passed": None, "summary": "no run yet", "metrics": {}}
+    async def run_task(self):
+        if not self.enabled:
+            return {"passed": False, "summary": "The single-Franka workcell is not configured", "metrics": {}}
 
-    async def do_command(
-        self,
-        command: Mapping[str, ValueTypes],
-        *,
-        timeout: Optional[float] = None,
-        **kwargs,
-    ) -> Mapping[str, ValueTypes]:
+        metrics = {"cycles": [], "feed": "scripted cartridge handoff; physical roller"}
+        for index, (day, letter) in enumerate(zip(DAYS, SCHEDULE)):
+            cycle = {"day": day, "expected": f"demo-pill-{letter.lower()}"}
+            metrics["cycles"].append(cycle)
+            bottle = f"bottle-{letter}"
+            token = f"pill-{index + 1}"
+            bottle_x = 145 + 145 * "ABCD".index(letter)
+            bottle_pose = (bottle_x, 285, 72)
+            destination = (145 + index * 105, 590, 24)
+            try:
+                cycle["stage"] = "load bottle"
+                await self._joint(self.rail, bottle_x / 1000, 0.006)
+                await self._transfer(bottle_pose, (620, 240, 326))
+                dock = await self._prop(bottle)
+                if abs(dock[0] - .620) > .06 or abs(dock[1] - .240) > .06:
+                    raise RuntimeError("bottle did not reach the hopper dock")
+                cycle["stage"] = "index roller"
+                await self.world.do_command({
+                    "command": "set_prop_pose", "prop": token,
+                    "position": [.620, .340, .235], "orientation_wxyz": IDENTITY,
+                }, timeout=5)
+                await asyncio.sleep(.8)
+                await self._joint(self.roller, pi, .05)
+                await asyncio.sleep(.5)
+                x, y, z = await self._prop(token)
+                if abs(x - .620) > .05 or abs(y - .340) > .035 or not .025 < z < .08:
+                    raise RuntimeError("no pill landed in the pickup pocket")
+                cycle["stage"] = "classify"
+                classes = await self.classifier.get_classifications_from_camera(self.camera, 1, timeout=8)
+                cycle["observed"] = [item.class_name for item in classes]
+                if cycle["observed"] != [cycle["expected"]]:
+                    raise RuntimeError("missing or mismatched QR classification")
+                cycle["stage"] = "place"
+                await self._transfer((x * 1000, y * 1000, z * 1000 + 4), destination)
+                await asyncio.sleep(.4)
+                actual = await self._prop(token)
+                if any(abs(actual[i] * 1000 - destination[i]) > 22 for i in range(3)):
+                    raise RuntimeError("pill missed the organizer well")
+                cycle["stage"] = "return bottle"
+                await self._joint(self.roller, 0, .05)
+                await self._transfer((620, 240, 326), bottle_pose)
+                cycle["stage"] = "verified"
+            except Exception as error:
+                LOGGER.warning("%s at %s: %s", day, cycle["stage"], error)
+                return {"passed": False, "summary": f"{day}, {cycle['stage']}: {error}", "metrics": metrics}
+        for index, day in enumerate(DAYS):
+            x, y, z = await self._prop(f"pill-{index + 1}")
+            if abs(x * 1000 - (145 + index * 105)) > 22 or abs(y - .590) > .022 or not .008 < z < .045:
+                return {"passed": False, "summary": f"{day}: pill moved out of its well", "metrics": metrics}
+        return {"passed": True, "summary": "Seven pills classified and verified in their wells", "metrics": metrics}
+
+    async def do_command(self, command, *, timeout=None, **kwargs):
         cmd = command.get("command")
-        if cmd == "reset":
-            return await self.reset()
-        if cmd == "run":
-            return await self.run()
         if cmd == "status":
-            return await self.status()
-        raise ValueError(f"Unknown command {cmd!r}. Use reset, run or status.")
+            return self.last_result or {"passed": None, "summary": "no run yet", "metrics": {}}
+        if cmd not in {"reset", "run"}:
+            raise ValueError(f"Unknown command {cmd!r}. Use reset, run or status.")
+        async with self._lock:
+            if cmd == "reset":
+                await self.world.do_command({"command": "reset"}, timeout=20)
+                self.last_result = None
+                return {"reset": True}
+            start = time.monotonic()
+            try:
+                self.last_result = await self.run_task()
+            except Exception as error:
+                self.last_result = {"passed": False, "summary": str(error), "metrics": {}}
+            self.last_result["metrics"]["run_time_s"] = round(time.monotonic() - start, 2)
+            return self.last_result
