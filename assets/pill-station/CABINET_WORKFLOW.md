@@ -25,6 +25,10 @@ To check just the door motion on Plug, export the local joint path, then replay 
 venv/bin/python scripts/replay_cabinet_motion.py plug-main.npt87cjkka.viam.cloud cabinet-path.json
 ```
 
+Add `--inspect --image dist/shelf.jpg` to hold the open door, use Viam Motion to plan the arm's retreat, and capture shelf detections. Plug's four built-in color detectors read the same shelf frame through the Viam Vision API. The open door, cabinet panels, table, and dispenser are explicit obstacles for the retreat. Bottle pickup also includes other bottles as obstacles and stops when the hinge angle falls below 70°.
+
+The local `--bottle B` sequence uses scripted joint waypoints and a simulated grasp constraint established only after both fingers contact the vial. `--bottle-path-out` saves the last completed checkpoint. The cloud replay uses the cloud gripper and checks the tracked vial pose after extraction. A pickup or pour checkpoint does not count as a successful dispense.
+
 Select `"workflow": "cabinet-to-tray"` on `simjam-test` once the Isaac machine has the named resources and the motion calibration below. Call `{"command":"reset"}`, then `{"command":"run","bottle":"B"}`. The sequence confirms 70° of hinge travel, rejects ambiguous shelf colors, checks grip state during transfer, and counts tracked tablets in each well.
 
 The workflow uses the existing `world`, `gripper`, `motion`, and `roller` attributes and adds `cabinet` (an arm resource exposing the hinge joint) and `cabinet_camera` (the shelf camera). The `cabinet_layout` attribute contains these calibrated paths:

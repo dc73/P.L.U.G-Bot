@@ -51,7 +51,7 @@ def handle_targets(hinge, closed_handle, angle):
     return handle, hand
 
 
-def plan(joints, hand_offset, base, hinge, closed_handle, max_angle):
+def kinematics(joints, hand_offset, base):
     frames = []
     lower = []
     upper = []
@@ -76,6 +76,31 @@ def plan(joints, hand_offset, base, hinge, closed_handle, max_angle):
             return pose, linear, np.array(axes).T
         return pose
 
+    def solve(goal, hand, seed):
+        def residual(q):
+            actual = forward(q)
+            rotation = Rotation.from_matrix(hand.T @ actual[:3, :3])
+            return np.r_[actual[:3, 3] - goal, 0.20 * rotation.as_rotvec()]
+
+        def derivative(q):
+            actual, linear, angular = forward(q, jacobian=True)
+            v = Rotation.from_matrix(hand.T @ actual[:3, :3]).as_rotvec()
+            length = np.linalg.norm(v)
+            cross = skew(v)
+            coefficient = (1 / 12 if length < 1e-5 else
+                           (1 - length / (2 * np.tan(length / 2))) / length**2)
+            inverse_left = np.eye(3) - cross / 2 + coefficient * cross @ cross
+            return np.vstack((linear, 0.20 * inverse_left @ hand.T @ angular))
+
+        solution = least_squares(residual, seed, jac=derivative, bounds=(lower, upper),
+                                 max_nfev=115, gtol=1e-7)
+        return solution.x, residual(solution.x)
+
+    return forward, solve, lower, upper
+
+
+def plan(joints, hand_offset, base, hinge, closed_handle, max_angle):
+    forward, solve, lower, upper = kinematics(joints, hand_offset, base)
     targets = [(0, 0.105), (0, 0.045), (0, 0)]
     targets.extend((np.deg2rad(angle), 0) for angle in range(3, max_angle + 1, 3))
     home = np.deg2rad(HOME)
@@ -91,29 +116,12 @@ def plan(joints, hand_offset, base, hinge, closed_handle, max_angle):
                     hand = hand @ np.diag([-1, -1, 1])
                 goal = handle - hand[:, 2] * (CONTACT_DEPTH + approach)
 
-                def residual(q):
-                    actual = forward(q)
-                    rotation = Rotation.from_matrix(hand.T @ actual[:3, :3])
-                    return np.r_[actual[:3, 3] - goal, 0.20 * rotation.as_rotvec()]
-
-                def derivative(q):
-                    actual, linear, angular = forward(q, jacobian=True)
-                    v = Rotation.from_matrix(hand.T @ actual[:3, :3]).as_rotvec()
-                    length = np.linalg.norm(v)
-                    cross = skew(v)
-                    coefficient = (1 / 12 if length < 1e-5 else
-                                   (1 - length / (2 * np.tan(length / 2))) / length**2)
-                    inverse_left = np.eye(3) - cross / 2 + coefficient * cross @ cross
-                    return np.vstack((linear, 0.20 * inverse_left @ hand.T @ angular))
-
-                solution = least_squares(residual, seed, jac=derivative, bounds=(lower, upper),
-                                         max_nfev=115, gtol=1e-7)
-                errors = residual(solution.x)
+                solution, errors = solve(goal, hand, seed)
                 if np.linalg.norm(errors[:3]) > 0.004 or np.linalg.norm(errors[3:]) > 0.012:
                     break
-                if waypoints and np.max(np.abs(solution.x - seed)) > 0.50:
+                if waypoints and np.max(np.abs(solution - seed)) > 0.50:
                     break
-                seed = solution.x
+                seed = solution
                 waypoints.append(seed)
             if len(waypoints) == len(targets):
                 return waypoints, forward
@@ -129,6 +137,10 @@ def main():
     parser.add_argument("--plan-only", action="store_true")
     parser.add_argument("--approach-only", action="store_true",
                         help="Check handle approach and finger closure without pulling")
+    parser.add_argument("--door-path", type=Path, help="Reuse a verified cabinet joint path")
+    parser.add_argument("--bottle", choices="ABCD", help="Continue with a scripted bottle pickup")
+    parser.add_argument("--pick-only", action="store_true", help="Stop after verifying extraction")
+    parser.add_argument("--bottle-path-out", type=Path, help="Save the last completed bottle checkpoint")
     parser.add_argument("--joint-path", type=Path, help="Save the planned joint path in degrees")
     args = parser.parse_args()
     app = SimulationApp({"headless": not args.gui, "multi_gpu": False, "width": 900,
@@ -146,7 +158,7 @@ def run(app, args):
     import omni.timeline
     import omni.usd
     from isaacsim.core.utils.viewports import set_camera_view
-    from pxr import Gf, PhysxSchema, Usd, UsdGeom, UsdPhysics
+    from pxr import Gf, PhysxSchema, Usd, UsdGeom, UsdPhysics, UsdShade
 
     context = omni.usd.get_context()
     if not context.open_stage(str(STAGE)):
@@ -174,7 +186,12 @@ def run(app, args):
     pivot = np.asarray(initial_door.ExtractTranslation())
     handle = np.asarray(initial_door.Transform(Gf.Vec3d(-0.041, -0.330, 0)))
     max_angle = 0 if args.approach_only else 75
-    waypoints, forward = plan(links, hand_offset, BASE, pivot, handle, max_angle)
+    if args.door_path:
+        recorded = json.loads(args.door_path.read_text())
+        waypoints = np.deg2rad(recorded["approach"] + ([] if args.approach_only else recorded["pull"]))
+        forward, _, _, _ = kinematics(links, hand_offset, BASE)
+    else:
+        waypoints, forward = plan(links, hand_offset, BASE, pivot, handle, max_angle)
     print(f"Planned {len(waypoints)} Franka waypoints with {max_angle}° of pull", flush=True)
     if args.joint_path:
         final_approach = forward(waypoints[2])[:3, 3] - BASE
@@ -198,6 +215,14 @@ def run(app, args):
               for i, j in enumerate(links)]
     fingers = [drive(arm[f"panda_finger_joint{i}"], "linear", 800, 25, 35)
                for i in (1, 2)]
+    if args.bottle:
+        vial = stage.GetPrimAtPath(f"/World/Bottle_{args.bottle}/Links/vial")
+        PhysxSchema.PhysxContactReportAPI.Apply(vial).CreateThresholdAttr().Set(0.0)
+        for number in range(1, 7):
+            tablet = stage.GetPrimAtPath(f"/World/Bottle_{args.bottle}/Links/pill_{number:02d}")
+            dynamics = PhysxSchema.PhysxRigidBodyAPI.Apply(tablet)
+            dynamics.CreateMaxDepenetrationVelocityAttr().Set(0.25)
+            dynamics.CreateMaxLinearVelocityAttr().Set(1.2)
     for finger in fingers:
         finger.Set(0.04)
     for motor, value in zip(motors, HOME):
@@ -252,12 +277,39 @@ def run(app, args):
     direction = door.ComputeLocalToWorldTransform(Usd.TimeCode.Default()).TransformDir(Gf.Vec3d(1, 0, 0))
     angle = -degrees(atan2(direction[1], direction[0]))
     print(json.dumps({"door_angle_deg": round(angle, 2), "passed": angle >= 70}), flush=True)
+    if angle < 70:
+        raise RuntimeError("Franka pull did not open the cabinet to 70°")
+    if args.bottle:
+        hold = drive(hinge.GetPrim(), "angular", 2.0, 0.25, 4.0)
+        hold.Set(angle)
+        pad = UsdShade.Material.Define(stage, "/World/BottleGraspMaterial")
+        friction = UsdPhysics.MaterialAPI.Apply(pad.GetPrim())
+        friction.CreateStaticFrictionAttr().Set(1.6)
+        friction.CreateDynamicFrictionAttr().Set(1.3)
+        for name in ("panda_leftfinger", "panda_rightfinger"):
+            for prim in Usd.PrimRange(arm[name]):
+                if prim.HasAPI(UsdPhysics.CollisionAPI):
+                    UsdShade.MaterialBindingAPI.Apply(prim).Bind(pad, materialPurpose="physics")
+
+        from bottle_motion import run_bottle
+
+        forward, solve, _, _ = kinematics(links, hand_offset, BASE)
+        operations = []
+
+        def save_checkpoint(stage_name):
+            if args.bottle_path_out:
+                args.bottle_path_out.write_text(json.dumps({
+                    "bottle": args.bottle,
+                    "completed": stage_name,
+                    "operations": operations,
+                }, indent=2) + "\n")
+
+        run_bottle(stage, args.bottle, previous, forward, solve, move, fingers, step,
+                   pick_only=args.pick_only, operations=operations, save_checkpoint=save_checkpoint)
     if args.gui:
         timeline.pause()
         while app.is_running():
             app.update()
-    if angle < 70:
-        raise RuntimeError("Franka pull did not open the cabinet to 70°")
 
 
 if __name__ == "__main__":

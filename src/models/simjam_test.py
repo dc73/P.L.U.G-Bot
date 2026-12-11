@@ -57,7 +57,10 @@ class SimJamTest(Generic, EasyResource):
             resources = RESOURCES
         else:
             return [str(attrs.get("world", "sim-world"))], []
-        return [str(attrs.get(key, name)) for key, (_, name) in resources.items()], []
+        names = [str(attrs.get(key, name)) for key, (_, name) in resources.items()]
+        if resources is CABINET_RESOURCES:
+            names += list(attrs.get("bottle_detectors", {}).values())
+        return names, []
 
     def reconfigure(self, config, dependencies):
         attrs = struct_to_dict(config.attributes)
@@ -74,6 +77,10 @@ class SimJamTest(Generic, EasyResource):
                 setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
             self.gripper_name = str(attrs.get("gripper", "gripper"))
             self.cabinet_layout = attrs.get("cabinet_layout")
+            self.bottle_detectors = {
+                letter: dependencies[Vision.get_resource_name(name)]
+                for letter, name in attrs.get("bottle_detectors", {}).items()
+            }
 
     async def _joint(self, arm, target, tolerance):
         await arm.do_command({"command": "set_joint_targets_radians", "values": [target]}, timeout=5)

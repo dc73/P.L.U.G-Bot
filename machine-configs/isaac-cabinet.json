@@ -113,6 +113,48 @@
           },
           {
             "color": [
+              0.23,
+              0.25,
+              0.27
+            ],
+            "fixed": true,
+            "name": "dock-left",
+            "position": [
+              0.25,
+              -0.2155,
+              0.774
+            ],
+            "scale": [
+              0.05,
+              0.012,
+              0.04800000000000004
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
+              0.23,
+              0.25,
+              0.27
+            ],
+            "fixed": true,
+            "name": "dock-right",
+            "position": [
+              0.25,
+              -0.2645,
+              0.774
+            ],
+            "scale": [
+              0.05,
+              0.012,
+              0.04800000000000004
+            ],
+            "size": 1,
+            "type": "cube"
+          },
+          {
+            "color": [
               0.31,
               0.43,
               0.49
@@ -120,14 +162,14 @@
             "fixed": true,
             "name": "well-1-floor",
             "position": [
-              0.45,
-              -0.29,
-              0.754
+              0.25,
+              -0.24,
+              0.7515
             ],
             "scale": [
-              0.052,
-              0.057,
-              0.008
+              0.044,
+              0.036,
+              0.003
             ],
             "size": 1,
             "type": "cube"
@@ -141,14 +183,14 @@
             "fixed": true,
             "name": "well-1-x-minus",
             "position": [
-              0.426,
-              -0.29,
-              0.766
+              0.23,
+              -0.24,
+              0.755
             ],
             "scale": [
               0.004,
-              0.057,
-              0.025
+              0.036,
+              0.01
             ],
             "size": 1,
             "type": "cube"
@@ -162,14 +204,14 @@
             "fixed": true,
             "name": "well-1-y-minus",
             "position": [
-              0.45,
-              -0.316,
-              0.766
+              0.25,
+              -0.256,
+              0.755
             ],
             "scale": [
-              0.045,
+              0.038,
               0.004,
-              0.025
+              0.01
             ],
             "size": 1,
             "type": "cube"
@@ -183,14 +225,14 @@
             "fixed": true,
             "name": "well-1-x-plus",
             "position": [
-              0.47400000000000003,
-              -0.29,
-              0.766
+              0.27,
+              -0.24,
+              0.755
             ],
             "scale": [
               0.004,
-              0.057,
-              0.025
+              0.036,
+              0.01
             ],
             "size": 1,
             "type": "cube"
@@ -204,14 +246,14 @@
             "fixed": true,
             "name": "well-1-y-plus",
             "position": [
-              0.45,
-              -0.26399999999999996,
-              0.766
+              0.25,
+              -0.22399999999999998,
+              0.755
             ],
             "scale": [
-              0.045,
+              0.038,
               0.004,
-              0.025
+              0.01
             ],
             "size": 1,
             "type": "cube"
@@ -225,7 +267,7 @@
             "fixed": true,
             "name": "well-2-floor",
             "position": [
-              0.511,
+              0.45,
               -0.29,
               0.754
             ],
@@ -246,7 +288,7 @@
             "fixed": true,
             "name": "well-2-x-minus",
             "position": [
-              0.487,
+              0.426,
               -0.29,
               0.766
             ],
@@ -267,7 +309,7 @@
             "fixed": true,
             "name": "well-2-y-minus",
             "position": [
-              0.511,
+              0.45,
               -0.316,
               0.766
             ],
@@ -288,7 +330,7 @@
             "fixed": true,
             "name": "well-2-x-plus",
             "position": [
-              0.535,
+              0.47400000000000003,
               -0.29,
               0.766
             ],
@@ -309,7 +351,7 @@
             "fixed": true,
             "name": "well-2-y-plus",
             "position": [
-              0.511,
+              0.45,
               -0.26399999999999996,
               0.766
             ],
@@ -330,7 +372,7 @@
             "fixed": true,
             "name": "well-3-floor",
             "position": [
-              0.5720000000000001,
+              0.511,
               -0.29,
               0.754
             ],
@@ -351,7 +393,7 @@
             "fixed": true,
             "name": "well-3-x-minus",
             "position": [
-              0.548,
+              0.487,
               -0.29,
               0.766
             ],
@@ -372,7 +414,7 @@
             "fixed": true,
             "name": "well-3-y-minus",
             "position": [
-              0.5720000000000001,
+              0.511,
               -0.316,
               0.766
             ],
@@ -393,7 +435,7 @@
             "fixed": true,
             "name": "well-3-x-plus",
             "position": [
-              0.5960000000000001,
+              0.535,
               -0.29,
               0.766
             ],
@@ -414,7 +456,7 @@
             "fixed": true,
             "name": "well-3-y-plus",
             "position": [
-              0.5720000000000001,
+              0.511,
               -0.26399999999999996,
               0.766
             ],
@@ -435,7 +477,7 @@
             "fixed": true,
             "name": "well-4-floor",
             "position": [
-              0.633,
+              0.5720000000000001,
               -0.29,
               0.754
             ],
@@ -456,7 +498,7 @@
             "fixed": true,
             "name": "well-4-x-minus",
             "position": [
-              0.609,
+              0.548,
               -0.29,
               0.766
             ],
@@ -477,7 +519,7 @@
             "fixed": true,
             "name": "well-4-y-minus",
             "position": [
-              0.633,
+              0.5720000000000001,
               -0.316,
               0.766
             ],
@@ -498,7 +540,7 @@
             "fixed": true,
             "name": "well-4-x-plus",
             "position": [
-              0.657,
+              0.5960000000000001,
               -0.29,
               0.766
             ],
@@ -519,7 +561,7 @@
             "fixed": true,
             "name": "well-4-y-plus",
             "position": [
-              0.633,
+              0.5720000000000001,
               -0.26399999999999996,
               0.766
             ],
@@ -540,7 +582,7 @@
             "fixed": true,
             "name": "well-5-floor",
             "position": [
-              0.694,
+              0.633,
               -0.29,
               0.754
             ],
@@ -561,7 +603,7 @@
             "fixed": true,
             "name": "well-5-x-minus",
             "position": [
-              0.6699999999999999,
+              0.609,
               -0.29,
               0.766
             ],
@@ -582,7 +624,7 @@
             "fixed": true,
             "name": "well-5-y-minus",
             "position": [
-              0.694,
+              0.633,
               -0.316,
               0.766
             ],
@@ -603,7 +645,7 @@
             "fixed": true,
             "name": "well-5-x-plus",
             "position": [
-              0.718,
+              0.657,
               -0.29,
               0.766
             ],
@@ -624,7 +666,7 @@
             "fixed": true,
             "name": "well-5-y-plus",
             "position": [
-              0.694,
+              0.633,
               -0.26399999999999996,
               0.766
             ],
@@ -645,7 +687,7 @@
             "fixed": true,
             "name": "well-6-floor",
             "position": [
-              0.755,
+              0.694,
               -0.29,
               0.754
             ],
@@ -666,7 +708,7 @@
             "fixed": true,
             "name": "well-6-x-minus",
             "position": [
-              0.731,
+              0.6699999999999999,
               -0.29,
               0.766
             ],
@@ -687,7 +729,7 @@
             "fixed": true,
             "name": "well-6-y-minus",
             "position": [
-              0.755,
+              0.694,
               -0.316,
               0.766
             ],
@@ -708,7 +750,7 @@
             "fixed": true,
             "name": "well-6-x-plus",
             "position": [
-              0.779,
+              0.718,
               -0.29,
               0.766
             ],
@@ -729,7 +771,7 @@
             "fixed": true,
             "name": "well-6-y-plus",
             "position": [
-              0.755,
+              0.694,
               -0.26399999999999996,
               0.766
             ],
@@ -750,7 +792,7 @@
             "fixed": true,
             "name": "well-7-floor",
             "position": [
-              0.8160000000000001,
+              0.755,
               -0.29,
               0.754
             ],
@@ -771,7 +813,7 @@
             "fixed": true,
             "name": "well-7-x-minus",
             "position": [
-              0.792,
+              0.731,
               -0.29,
               0.766
             ],
@@ -792,7 +834,7 @@
             "fixed": true,
             "name": "well-7-y-minus",
             "position": [
-              0.8160000000000001,
+              0.755,
               -0.316,
               0.766
             ],
@@ -813,7 +855,7 @@
             "fixed": true,
             "name": "well-7-x-plus",
             "position": [
-              0.8400000000000001,
+              0.779,
               -0.29,
               0.766
             ],
@@ -834,7 +876,7 @@
             "fixed": true,
             "name": "well-7-y-plus",
             "position": [
-              0.8160000000000001,
+              0.755,
               -0.26399999999999996,
               0.766
             ],
@@ -847,49 +889,311 @@
             "type": "cube"
           },
           {
-            "name": "dock-left",
-            "type": "cube",
-            "size": 1,
-            "scale": [
-              0.05,
-              0.012,
-              0.04800000000000004
-            ],
+            "name": "vial-a",
             "position": [
-              0.25,
-              -0.2155,
-              0.774
+              0.615,
+              0.07,
+              0.769
             ],
-            "color": [
-              0.23,
-              0.25,
-              0.27
-            ],
-            "fixed": true
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-vial-A.usdc"
           },
           {
-            "name": "dock-right",
-            "type": "cube",
-            "size": 1,
-            "scale": [
-              0.05,
-              0.012,
-              0.04800000000000004
-            ],
+            "name": "tablet-a-1",
             "position": [
-              0.25,
-              -0.2645,
-              0.774
+              0.627,
+              0.07,
+              0.777
             ],
-            "color": [
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-A.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-2",
+            "position": [
+              0.621,
+              0.08039230484541326,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-A.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-3",
+            "position": [
+              0.609,
+              0.08039230484541326,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-A.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-4",
+            "position": [
+              0.603,
+              0.07,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-A.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-5",
+            "position": [
+              0.609,
+              0.05960769515458675,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-A.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-a-6",
+            "position": [
+              0.621,
+              0.05960769515458674,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-A.usdc",
+            "world_state": false
+          },
+          {
+            "name": "vial-b",
+            "position": [
+              0.615,
+              0.15000000000000002,
+              0.769
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-vial-B.usdc"
+          },
+          {
+            "name": "tablet-b-1",
+            "position": [
+              0.627,
+              0.15000000000000002,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-B.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-2",
+            "position": [
+              0.621,
+              0.16039230484541328,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-B.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-3",
+            "position": [
+              0.609,
+              0.16039230484541328,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-B.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-4",
+            "position": [
+              0.603,
+              0.15000000000000002,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-B.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-5",
+            "position": [
+              0.609,
+              0.13960769515458676,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-B.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-b-6",
+            "position": [
+              0.621,
+              0.13960769515458676,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-B.usdc",
+            "world_state": false
+          },
+          {
+            "name": "vial-c",
+            "position": [
+              0.615,
               0.23,
-              0.25,
-              0.27
+              0.769
             ],
-            "fixed": true
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-vial-C.usdc"
+          },
+          {
+            "name": "tablet-c-1",
+            "position": [
+              0.627,
+              0.23,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-C.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-2",
+            "position": [
+              0.621,
+              0.24039230484541327,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-C.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-3",
+            "position": [
+              0.609,
+              0.24039230484541327,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-C.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-4",
+            "position": [
+              0.603,
+              0.23,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-C.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-5",
+            "position": [
+              0.609,
+              0.21960769515458675,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-C.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-c-6",
+            "position": [
+              0.621,
+              0.21960769515458675,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-C.usdc",
+            "world_state": false
+          },
+          {
+            "name": "vial-d",
+            "position": [
+              0.615,
+              0.31,
+              0.769
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-vial-D.usdc"
+          },
+          {
+            "name": "tablet-d-1",
+            "position": [
+              0.627,
+              0.31,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-D.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-2",
+            "position": [
+              0.621,
+              0.32039230484541326,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-D.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-3",
+            "position": [
+              0.609,
+              0.32039230484541326,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-D.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-4",
+            "position": [
+              0.603,
+              0.31,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-D.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-5",
+            "position": [
+              0.609,
+              0.29960769515458674,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-D.usdc",
+            "world_state": false
+          },
+          {
+            "name": "tablet-d-6",
+            "position": [
+              0.621,
+              0.29960769515458674,
+              0.777
+            ],
+            "type": "usd",
+            "usd_path": "${packages.archive.plug-vision-workcell}/tracked-tablet-D.usdc",
+            "world_state": false
           }
         ],
-        "usd_stage": "${packages.archive.plug-supplied-dispenser-workcell}/cabinet-supplied-viam.usda",
+        "usd_stage": "${packages.archive.plug-vision-workcell}/cabinet-vision-viam.usda",
         "world_state_store": "world_state_store"
       },
       "model": "viam-labs:isaac-sim:world",
@@ -1085,8 +1389,8 @@
   ],
   "packages": [
     {
-      "name": "plug-supplied-dispenser-workcell",
-      "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-supplied-dispenser-workcell",
+      "name": "plug-vision-workcell",
+      "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-vision-workcell",
       "type": "archive",
       "version": "0.0.1"
     }
@@ -1102,7 +1406,13 @@
       "api": "rdk:service:generic",
       "attributes": {
         "workflow": "cabinet-to-tray",
-        "world": "world"
+        "world": "world",
+        "bottle_detectors": {
+          "A": "bottle-a-detector",
+          "B": "bottle-b-detector",
+          "C": "bottle-c-detector",
+          "D": "bottle-d-detector"
+        }
       },
       "model": "hackathons:plug-bot:simjam-test",
       "name": "simjam-test"
@@ -1110,10 +1420,67 @@
     {
       "api": "rdk:service:vision",
       "attributes": {
-        "camera": "cabinet-camera"
+        "camera": "cabinet-camera",
+        "method": "color"
       },
       "model": "hackathons:plug-bot:pill-qr-classifier",
       "name": "pill-classifier"
+    },
+    {
+      "api": "rdk:service:vision",
+      "attributes": {
+        "camera_name": "cabinet-camera",
+        "detect_color": "#EB2920",
+        "hue_tolerance_pct": 0.055,
+        "label": "red-bottle",
+        "saturation_cutoff_pct": 0.35,
+        "segment_size_px": 55,
+        "value_cutoff_pct": 0.16
+      },
+      "model": "rdk:builtin:color_detector",
+      "name": "bottle-a-detector"
+    },
+    {
+      "api": "rdk:service:vision",
+      "attributes": {
+        "camera_name": "cabinet-camera",
+        "detect_color": "#1F8FF2",
+        "hue_tolerance_pct": 0.055,
+        "label": "blue-bottle",
+        "saturation_cutoff_pct": 0.35,
+        "segment_size_px": 55,
+        "value_cutoff_pct": 0.16
+      },
+      "model": "rdk:builtin:color_detector",
+      "name": "bottle-b-detector"
+    },
+    {
+      "api": "rdk:service:vision",
+      "attributes": {
+        "camera_name": "cabinet-camera",
+        "detect_color": "#A838DE",
+        "hue_tolerance_pct": 0.055,
+        "label": "purple-bottle",
+        "saturation_cutoff_pct": 0.35,
+        "segment_size_px": 55,
+        "value_cutoff_pct": 0.16
+      },
+      "model": "rdk:builtin:color_detector",
+      "name": "bottle-c-detector"
+    },
+    {
+      "api": "rdk:service:vision",
+      "attributes": {
+        "camera_name": "cabinet-camera",
+        "detect_color": "#4DCC36",
+        "hue_tolerance_pct": 0.055,
+        "label": "green-bottle",
+        "saturation_cutoff_pct": 0.35,
+        "segment_size_px": 55,
+        "value_cutoff_pct": 0.16
+      },
+      "model": "rdk:builtin:color_detector",
+      "name": "bottle-d-detector"
     }
   ]
 }

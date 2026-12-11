@@ -7,6 +7,7 @@ import cv2
 from viam.media.video import CameraMimeType
 from viam.proto.common import Pose, PoseInFrame
 
+from .cabinet_scene import OPEN_ANGLE, cabinet_world_state, hinge_angle
 from .pill_qr import HUES, _crop
 
 
@@ -31,10 +32,16 @@ def bottle_color(image, roi):
     )
 
 
-async def _move(service, poses, held=False):
+async def _move(service, poses, held=False, *, avoid_cabinet=False):
     for pose in poses:
         target = PoseInFrame(reference_frame="world", pose=Pose(**pose))
-        if not await service.motion.move(service.gripper_name, target, timeout=30):
+        world_state = None
+        if avoid_cabinet:
+            opening = await hinge_angle(service.cabinet)
+            if opening < OPEN_ANGLE:
+                raise RuntimeError("Cabinet door moved into the working area")
+            world_state = cabinet_world_state(opening)
+        if not await service.motion.move(service.gripper_name, target, world_state=world_state, timeout=30):
             raise RuntimeError("arm could not reach a calibrated waypoint")
         if (
             held
@@ -45,9 +52,9 @@ async def _move(service, poses, held=False):
             raise RuntimeError("gripper lost its object")
 
 
-async def _pick(service, approach):
+async def _pick(service, approach, *, avoid_cabinet=False):
     await service.gripper.open(timeout=5)
-    await _move(service, approach)
+    await _move(service, approach, avoid_cabinet=avoid_cabinet)
     if not await service.gripper.grab(timeout=5):
         raise RuntimeError("grasp failed")
 
@@ -71,32 +78,49 @@ async def cabinet_to_tray(service, requested):
         metrics["stage"] = "open cabinet"
         await _pick(service, layout["handle_approach"])
         await _move(service, layout["door_arc"], held=True)
-        angle = (
-            await service.cabinet.do_command(
-                {"command": "get_joint_positions_radians"}, timeout=5
-            )
-        )["values"][0]
+        angle = await hinge_angle(service.cabinet)
         metrics["door_angle_rad"] = angle
-        if angle < 1.22:
+        if angle < OPEN_ANGLE:
             raise RuntimeError("cabinet opened less than 70 degrees")
+        await service.cabinet.do_command(
+            {"command": "set_joint_targets_radians", "values": [angle]}, timeout=5
+        )
         await service.gripper.open(timeout=5)
-        await _move(service, layout["inspection_approach"])
+        await _move(service, layout["inspection_approach"], avoid_cabinet=True)
 
         metrics["stage"] = "identify bottle"
         frames, _ = await service.cabinet_camera.get_images(timeout=10)
-        image = next(
+        current_frame = next(
             (
-                f.data
+                f
                 for f in frames
                 if f.mime_type in (CameraMimeType.JPEG, CameraMimeType.PNG)
             ),
             None,
         )
-        if image is None:
+        if current_frame is None:
             raise RuntimeError("cabinet camera returned no usable image")
+        image = current_frame.data
         slots = layout["bottle_slots"]
-        for slot in slots:
-            metrics["slot_colors"].append(bottle_color(image, slot["roi"]))
+        if service.bottle_detectors:
+            decoded = _crop(image, (0, 0, 1, 1), cv2.IMREAD_COLOR)
+            if decoded is None:
+                raise RuntimeError("cabinet camera returned an unreadable shelf image")
+            height, width = decoded.shape[:2]
+            proposals = []
+            for letter, detector in service.bottle_detectors.items():
+                detections = await detector.get_detections(current_frame, timeout=8)
+                proposals.extend(
+                    (letter, (d.x_min + d.x_max) / (2 * width),
+                     (d.y_min + d.y_max) / (2 * height))
+                    for d in detections if d.confidence >= .5
+                )
+            for slot in slots:
+                left, top, right, bottom = slot["roi"]
+                detected = {let for let, x, y in proposals if left < x < right and top < y < bottom}
+                metrics["slot_colors"].append(next(iter(detected)) if len(detected) == 1 else None)
+        else:
+            metrics["slot_colors"] = [bottle_color(image, slot["roi"]) for slot in slots]
         matches = [
             i for i, color in enumerate(metrics["slot_colors"]) if color == requested
         ]
@@ -105,9 +129,9 @@ async def cabinet_to_tray(service, requested):
         slot = slots[matches[0]]
 
         metrics["stage"] = "extract and load bottle"
-        await _pick(service, slot["approach"])
-        await _move(service, slot["extract"], held=True)
-        await _move(service, layout["pour_into_hopper"], held=True)
+        await _pick(service, slot["approach"], avoid_cabinet=True)
+        await _move(service, slot["extract"], held=True, avoid_cabinet=True)
+        await _move(service, layout["pour_into_hopper"], held=True, avoid_cabinet=True)
         await asyncio.sleep(0.75)
         await _move(service, layout["set_bottle_down"], held=True)
         await service.gripper.open(timeout=5)

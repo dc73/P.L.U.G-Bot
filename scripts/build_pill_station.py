@@ -1,9 +1,10 @@
 """Prepare color variants of the supplied pill-station USD exports."""
 
 import shutil
+from math import cos, pi, sin, tan
 from pathlib import Path
 
-from pxr import Gf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade
 
 ROOT = Path(__file__).resolve().parents[1]
 STATION = ROOT / "assets/pill-station"
@@ -22,13 +23,53 @@ def linear_color(rgb):
     )
 
 
+def open_vial_collision(stage):
+    """Approximate the supplied hollow vial with an open compound collider."""
+    path = "/Asset/Links/vial/Collisions"
+    original = stage.GetPrimAtPath(f"{path}/vial_shell/Geom/pill_bottle_obj")
+    UsdPhysics.CollisionAPI(original).GetCollisionEnabledAttr().Set(False)
+    material = UsdShade.Material.Get(stage, "/Asset/PhysicsMaterials/pet")
+
+    def contact(prim):
+        UsdPhysics.CollisionAPI.Apply(prim)
+        UsdShade.MaterialBindingAPI.Apply(prim).Bind(material, materialPurpose="physics")
+
+    base = UsdGeom.Cylinder.Define(stage, f"{path}/Base")
+    base.CreateRadiusAttr(0.028)
+    base.CreateHeightAttr(0.004)
+    base.AddTranslateOp().Set(Gf.Vec3d(0, 0, 0.002))
+    contact(base.GetPrim())
+    for name, inner, outer, low, high in (
+        ("Body", 0.0255, 0.028, 0.004, 0.090),
+        ("Neck", 0.0195, 0.022, 0.087, 0.108),
+        ("Shoulder", 0.0195, 0.028, 0.086, 0.090),
+    ):
+        radius = (inner + outer) / 2
+        for index in range(16):
+            angle = index * pi / 8
+            panel = UsdGeom.Cube.Define(stage, f"{path}/{name}_{index}")
+            panel.CreateSizeAttr(1)
+            panel.AddTranslateOp().Set(Gf.Vec3d(radius * cos(angle), radius * sin(angle), (low + high) / 2))
+            panel.AddRotateZOp().Set(angle * 180 / pi)
+            panel.AddScaleOp().Set(Gf.Vec3d(outer - inner, 2 * outer * tan(pi / 16), high - low))
+            contact(panel.GetPrim())
+
+
 def bottle_variant(letter, rgb, form):
     source = Usd.Stage.Open(str(STATION / "source/bottle.usdc"))
     stage = Usd.Stage.Open(source.Flatten())
     for material in ("amber_vial", "tablet_white"):
         shader = UsdShade.Shader.Get(stage, f"/Asset/Looks/{material}/PreviewSurface")
-        shader.GetInput("diffuseColor").Set(linear_color(rgb))
+        color = linear_color(rgb)
+        shader.GetInput("diffuseColor").Set(color)
+        shader.GetInput("opacity").Set(1.0)
+        shader.CreateInput("emissiveColor", Sdf.ValueTypeNames.Color3f).Set(color * 0.15)
+    for prim in stage.Traverse():
+        if "/Visuals/" in str(prim.GetPath()) and prim.IsA(UsdGeom.Gprim):
+            UsdGeom.Gprim(prim).CreateDisplayColorAttr().Set([linear_color(rgb)])
     links = stage.GetPrimAtPath("/Asset/Links")
+    if form != "tablet":
+        open_vial_collision(stage)
     if form != "bottle":
         for prim in list(links.GetChildren()):
             if prim.GetName() != ("vial" if form == "vial" else "pill_01"):
