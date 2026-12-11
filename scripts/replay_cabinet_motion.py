@@ -201,6 +201,9 @@ async def replay_bottle(machine, world, arm, gripper, cabinet, plan):
                         break
                 except GRPCError as error:
                     print(error.message, flush=True)
+                except TimeoutError:
+                    await arm.stop(timeout=5)
+                    raise RuntimeError(f"Viam Motion timed out during {name}") from None
             else:
                 raise RuntimeError(f"Viam found no safe route for {name}")
         elif item.get("gripper") == "open":
