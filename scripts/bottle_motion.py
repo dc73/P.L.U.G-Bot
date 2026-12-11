@@ -25,6 +25,7 @@ def run_bottle(stage, letter, q, forward, solve, move, fingers, step, *, pick_on
     time = Usd.TimeCode.Default()
     held_band_in_hand = None
     door = UsdGeom.Xformable(stage.GetPrimAtPath("/World/Cabinet/Links/door"))
+    door_contacts = set()
 
     def world(xform):
         return xform.ComputeLocalToWorldTransform(time)
@@ -63,8 +64,10 @@ def run_bottle(stage, letter, q, forward, solve, move, fingers, step, *, pick_on
             q = destination
         step(0.30)
         normal = world(door).TransformDir(Gf.Vec3d(1, 0, 0))
-        if -degrees(atan2(normal[1], normal[0])) < 68:
+        if -degrees(atan2(normal[1], normal[0])) < 70:
             raise RuntimeError(f"{label}: cabinet door moved into the working area")
+        if door_contacts:
+            raise RuntimeError(f"{label}: contact with the cabinet door by {sorted(door_contacts)}")
         palm_tf = forward(q)
         _, _, twist = Rotation.from_matrix(palm_tf[:3, :3]).as_euler("ZYZ", degrees=True)
         operations.append({
@@ -88,6 +91,15 @@ def run_bottle(stage, letter, q, forward, solve, move, fingers, step, *, pick_on
     wrist = forward(q)
     retreat = Rotation.from_euler("z", 25, degrees=True).as_matrix() @ wrist[:3, :3]
     travel("clear the left edge of the open door", (0.145, 0.330, 0.955), retreat)
+
+    def watch_door(headers, _data):
+        for header in headers:
+            if header.num_contact_data:
+                paths = [PhysicsSchemaTools.intToSdfPath(body) for body in (header.actor0, header.actor1)]
+                if door.GetPath() in paths:
+                    door_contacts.update(p.name for p in paths if str(p).startswith("/World/Franka/"))
+
+    monitor = get_physx_simulation_interface().subscribe_contact_report_events(watch_door)
     travel("move outside the door sweep", (0.115, 0.330, 0.965), retreat)
     travel("retreat past the door swing", (0.115, 0.180, 0.965), retreat)
     travel("cross to the shelf approach", (0.28, 0.065, 0.93), SIDE_GRASP)

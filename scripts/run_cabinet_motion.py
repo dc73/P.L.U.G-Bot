@@ -218,6 +218,7 @@ def run(app, args):
     if args.bottle:
         vial = stage.GetPrimAtPath(f"/World/Bottle_{args.bottle}/Links/vial")
         PhysxSchema.PhysxContactReportAPI.Apply(vial).CreateThresholdAttr().Set(0.0)
+        PhysxSchema.PhysxContactReportAPI.Apply(door.GetPrim()).CreateThresholdAttr().Set(0.0)
         for number in range(1, 7):
             tablet = stage.GetPrimAtPath(f"/World/Bottle_{args.bottle}/Links/pill_{number:02d}")
             dynamics = PhysxSchema.PhysxRigidBodyAPI.Apply(tablet)

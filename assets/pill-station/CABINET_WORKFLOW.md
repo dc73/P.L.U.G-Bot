@@ -29,6 +29,8 @@ Add `--inspect --image dist/shelf.jpg` to hold the open door, use Viam Motion to
 
 The local `--bottle B` sequence uses scripted joint waypoints and a simulated grasp constraint established only after both fingers contact the vial. `--bottle-path-out` saves the last completed checkpoint. The cloud replay uses the cloud gripper and checks the tracked vial pose after extraction. A pickup or pour checkpoint does not count as a successful dispense.
 
+Use `--from-open --bottle-path <json-file>` after the inspection retreat to attempt a bottle pickup without closing the cabinet. Viam replans the shelf approach with the neighboring vials and door in its collision model. It can try another wrist heading when the initial heading has no safe route.
+
 Select `"workflow": "cabinet-to-tray"` on `simjam-test` once the Isaac machine has the named resources and the motion calibration below. Call `{"command":"reset"}`, then `{"command":"run","bottle":"B"}`. The sequence confirms 70° of hinge travel, rejects ambiguous shelf colors, checks grip state during transfer, and counts tracked tablets in each well.
 
 The workflow uses the existing `world`, `gripper`, `motion`, and `roller` attributes and adds `cabinet` (an arm resource exposing the hinge joint) and `cabinet_camera` (the shelf camera). The `cabinet_layout` attribute contains these calibrated paths:

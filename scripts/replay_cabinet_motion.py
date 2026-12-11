@@ -4,7 +4,7 @@ import argparse
 import asyncio
 import json
 import os
-from math import degrees, radians
+from math import cos, degrees, radians, sin
 from pathlib import Path
 import sys
 
@@ -43,7 +43,8 @@ async def identify(machine, image_path=None):
     return results
 
 
-async def replay(machine, path, bottle_path=None, *, inspect=False, image_path=None):
+async def replay(machine, path, bottle_path=None, *, inspect=False, image_path=None,
+                 from_open=False):
     world = GenericComponent.from_robot(machine, "world")
     status = await world.do_command({"command": "status"}, timeout=8)
     if status.get("booted") is not True or status.get("mock") is not False:
@@ -54,6 +55,17 @@ async def replay(machine, path, bottle_path=None, *, inspect=False, image_path=N
     arm = Arm.from_robot(machine, "arm-1")
     cabinet = Arm.from_robot(machine, "cabinet")
     gripper = Gripper.from_robot(machine, "gripper")
+    if from_open:
+        angle = await hinge_angle(cabinet)
+        if angle < OPEN_ANGLE:
+            raise RuntimeError("The cabinet must already be held open")
+        start = next(index for index, op in enumerate(bottle_path["operations"])
+                     if op.get("movement") == "align with bottle")
+        operations = [{"gripper": "open"}, *bottle_path["operations"][start:]]
+        result = await replay_bottle(machine, world, arm, gripper, cabinet,
+                                     {**bottle_path, "operations": operations})
+        result["door_after_pick_deg"] = round(degrees(await hinge_angle(cabinet)), 2)
+        return result
     control = GenericService.from_robot(machine, "simjam-test")
     tracked = []
     if bottle_path:
@@ -117,6 +129,10 @@ async def replay(machine, path, bottle_path=None, *, inspect=False, image_path=N
                 except GRPCError as error:
                     result["planned_retreat"] = False
                     result["retreat_error"] = error.message
+                except TimeoutError:
+                    await arm.stop(timeout=5)
+                    result["planned_retreat"] = False
+                    result["retreat_error"] = "Viam Motion timed out during the retreat"
                 result["door_after_retreat_deg"] = round(degrees(await hinge_angle(cabinet)), 2)
                 result["detections"] = await identify(machine, image_path)
                 result["passed"] = result["planned_retreat"] and result["door_after_retreat_deg"] >= 70
@@ -144,6 +160,7 @@ async def replay_bottle(machine, world, arm, gripper, cabinet, plan):
     # Require the tracked workcell before any bottle moves are sent.
     original = await pose(f"vial-{letter}")
     metrics = {"bottle": plan["bottle"], "bottle_extracted": False, "passed": False}
+    approach_yaw = None
     for item in operations:
         if "joints_deg" in item:
             print(f"Executing {item['movement']}", flush=True)
@@ -159,11 +176,28 @@ async def replay_bottle(machine, world, arm, gripper, cabinet, plan):
                 raise ValueError("Regenerate the bottle path with collision-planning poses")
             neighbors = [f"vial-{other}" for other in "abcd" if other != letter]
             points = await asyncio.gather(*(pose(name) for name in neighbors))
-            target = PoseInFrame(reference_frame="world", pose=Pose(**item["palm"]))
-            if not await motion.move("arm-1", target,
-                                     world_state=cabinet_world_state(angle, zip(neighbors, points)),
-                                     timeout=35):
-                raise RuntimeError(f"Viam found no safe route for {item['movement']}")
+            obstacles = cabinet_world_state(angle, zip(neighbors, points))
+            name = item["movement"]
+            headings = (None, 15, 0, -12) if name == "approach bottle" else [None]
+            if name in {"lift bottle off shelf", "extract bottle from cabinet"}:
+                headings = [approach_yaw]
+            for heading in headings:
+                palm = dict(item["palm"])
+                if heading is not None:
+                    forward_x, forward_y = cos(radians(heading)), sin(radians(heading))
+                    palm["x"] += 77 * (palm["o_x"] - forward_x)
+                    palm["y"] += 77 * (palm["o_y"] - forward_y)
+                    palm["o_x"], palm["o_y"], palm["o_z"] = forward_x, forward_y, 0.0
+                target = PoseInFrame(reference_frame="world", pose=Pose(**palm))
+                try:
+                    if await motion.move("arm-1", target, world_state=obstacles, timeout=35):
+                        if name == "approach bottle":
+                            approach_yaw = heading
+                        break
+                except GRPCError as error:
+                    print(error.message, flush=True)
+            else:
+                raise RuntimeError(f"Viam found no safe route for {name}")
         elif item.get("gripper") == "open":
             await gripper.open(timeout=8)
         elif item.get("gripper") == "grab":
@@ -208,6 +242,8 @@ async def replay_bottle(machine, world, arm, gripper, cabinet, plan):
     hand = await arm.get_end_position(timeout=8)
     metrics["last_checkpoint"] = plan["completed"]
     metrics["final_hand_xyz_in_base_mm"] = [hand.x, hand.y, hand.z]
+    if plan["completed"] == "extracted":
+        metrics["passed"] = metrics["bottle_extracted"]
     return metrics
 
 
@@ -218,6 +254,8 @@ async def main():
     parser.add_argument("--bottle-path", type=Path, help="JSON exported with --bottle-path-out")
     parser.add_argument("--inspect", action="store_true", help="Open, plan a retreat, and detect bottles")
     parser.add_argument("--image", type=Path, help="Save the shelf camera frame with --inspect")
+    parser.add_argument("--from-open", action="store_true",
+                        help="Start the bottle path after a completed inspection retreat")
     args = parser.parse_args()
     key = os.environ.get("VIAM_API_KEY")
     key_id = os.environ.get("VIAM_API_KEY_ID")
@@ -225,9 +263,12 @@ async def main():
         parser.error("Set VIAM_API_KEY and VIAM_API_KEY_ID")
     path = json.loads(args.path.read_text())
     bottle_path = json.loads(args.bottle_path.read_text()) if args.bottle_path else None
+    if args.from_open and (not bottle_path or args.inspect):
+        parser.error("--from-open requires --bottle-path and a completed inspection")
     options = RobotClient.Options.with_api_key(key, key_id)
     async with await RobotClient.at_address(args.address, options) as machine:
-        result = await replay(machine, path, bottle_path, inspect=args.inspect, image_path=args.image)
+        result = await replay(machine, path, bottle_path, inspect=args.inspect,
+                              image_path=args.image, from_open=args.from_open)
     print(json.dumps(result, indent=2))
     return 0 if result["passed"] else 1
 
