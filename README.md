@@ -61,7 +61,7 @@ The v3 scene uses:
 
 ## Build locally
 
-Use Python 3.10+ with virtual environment support. From this directory, run:
+You can use Python 3.10+ with virtual environment support. From this directory, run:
 
 ```sh
 ./setup.sh && ./build.sh
