@@ -2,7 +2,7 @@
   "$schema": "https://dl.viam.dev/module.schema.json",
   "module_id": "hackathons:plug-bot",
   "visibility": "public",
-  "url": "https://github.com/dc73/simjam-module-template",
+  "url": "https://github.com/dc73/P.L.U.G-Bot",
   "description": "P.L.U.G Bot, a Sim Jam workcell for a vision-verified weekly pill organizer in Isaac Sim.",
   "markdown_link": "README.md",
   "models": [

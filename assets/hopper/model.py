@@ -1,4 +1,4 @@
-"""USDCraft source for the simulated P.L.U.G_Bot hopper."""
+"""USDCraft source for the simulated P.L.U.G Bot hopper."""
 
 from sdk import (
     ArticulatedObject,
