@@ -6,6 +6,7 @@ P.L.U.G_Bot is a Viam Sim Jam project for Isaac Sim. One rail-mounted Franka ser
 - Implementation brief [BUILD_PROMPT.md](BUILD_PROMPT.md)
 - Slide hopper [asset source and deployment](assets/hopper/README.md)
 - Roller hopper prototype [asset source and preview](assets/roller-hopper/README.md)
+- Kitchen background [Viam props and Isaac stage](assets/kitchen/README.md)
 
 The single-arm workcell uses a scripted cartridge handoff in Isaac Sim. After the Franka docks a bottle, the controller introduces one corresponding pre-staged token at the hopper intake. The roller then moves that token through physics. Bottle bulk flow and live workcell calibration are pending.
 

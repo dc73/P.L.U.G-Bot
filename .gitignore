@@ -35,3 +35,6 @@ dist/
 *.env
 .env*
 viam.json
+
+# Small, authored OpenUSD kitchen stage
+!assets/kitchen/kitchen.usda
