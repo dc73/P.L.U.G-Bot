@@ -44,8 +44,6 @@ V3_RESOURCES = {
     "arm": (Arm, "arm-1"),
     "gripper": (Gripper, "gripper"),
     "motion": (Motion, "builtin"),
-    "cabinet_left": (Arm, "cabinet-left"),
-    "cabinet_right": (Arm, "cabinet-right"),
     "roller": (Arm, "hopper-roller"),
     "barcode": (Vision, "pill-barcode"),
 }
@@ -76,6 +74,7 @@ class SimJamTest(Generic, EasyResource):
         attrs = struct_to_dict(config.attributes)
         if attrs.get("workflow") == "plug-v3":
             names = [str(attrs.get(key, name)) for key, (_, name) in V3_RESOURCES.items()]
+            names += [str(attrs[k]) for k in ("cabinet_left", "cabinet_right") if attrs.get(k)]
             return names + list(attrs.get("bottle_detectors", {}).values()), []
         if attrs.get("workflow") == "cabinet-to-tray":
             resources = CABINET_RESOURCES
@@ -101,6 +100,8 @@ class SimJamTest(Generic, EasyResource):
         elif self.workflow == "plug-v3":
             for key, (api, name) in V3_RESOURCES.items():
                 setattr(self, key, dependencies[api.get_resource_name(str(attrs.get(key, name)))])
+            for key in ("cabinet_left", "cabinet_right"):  # optional: open-front cabinet has none
+                setattr(self, key, dependencies[Arm.get_resource_name(attrs[key])] if attrs.get(key) else None)
             self.gripper_name = str(attrs.get("gripper", "gripper"))
             self.wrist_camera_name = str(attrs.get("wrist_camera", "wrist-cam"))
             self.shelf_camera_name = str(attrs.get("shelf_camera", "shelf-cam"))

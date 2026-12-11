@@ -426,50 +426,6 @@
       }
     },
     {
-      "name": "cabinet-left",
-      "api": "rdk:component:arm",
-      "model": "viam-labs:isaac-sim:arm",
-      "attributes": {
-        "world": "world",
-        "prim_path": "/World/Cabinet",
-        "joint_names": [
-          "left_hinge"
-        ],
-        "end_effector_prim": "/World/Cabinet/Links/door_left",
-        "kinematics_url": "file://${packages.archive.plug-workcell-v3}/kinematics/cabinet-left.json"
-      },
-      "frame": {
-        "parent": "world",
-        "translation": {
-          "x": 600.0,
-          "y": 120.0,
-          "z": 750.0
-        }
-      }
-    },
-    {
-      "name": "cabinet-right",
-      "api": "rdk:component:arm",
-      "model": "viam-labs:isaac-sim:arm",
-      "attributes": {
-        "world": "world",
-        "prim_path": "/World/Cabinet",
-        "joint_names": [
-          "right_hinge"
-        ],
-        "end_effector_prim": "/World/Cabinet/Links/door_right",
-        "kinematics_url": "file://${packages.archive.plug-workcell-v3}/kinematics/cabinet-right.json"
-      },
-      "frame": {
-        "parent": "world",
-        "translation": {
-          "x": 600.0,
-          "y": 120.0,
-          "z": 750.0
-        }
-      }
-    },
-    {
       "name": "wrist-cam",
       "api": "rdk:component:camera",
       "model": "viam-labs:isaac-sim:camera",
@@ -1305,8 +1261,6 @@
         "world": "world",
         "arm": "arm-1",
         "gripper": "gripper",
-        "cabinet_left": "cabinet-left",
-        "cabinet_right": "cabinet-right",
         "roller": "hopper-roller",
         "barcode": "pill-barcode",
         "wrist_camera": "wrist-cam",
@@ -1325,7 +1279,7 @@
         },
         "cabinet_layout": {},
         "controller": {
-          "doors": "motorized"
+          "doors": "none"
         }
       }
     },
@@ -1361,7 +1315,7 @@
       "type": "registry",
       "name": "hackathons_plug-bot",
       "module_id": "hackathons:plug-bot",
-      "version": "0.0.10"
+      "version": "0.0.12"
     },
     {
       "type": "registry",
@@ -1380,7 +1334,7 @@
     {
       "name": "plug-workcell-v3",
       "type": "archive",
-      "version": "0.0.6",
+      "version": "0.0.7",
       "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-workcell-v3"
     }
   ],

@@ -90,7 +90,7 @@ def build(module_version, package_version):
            # viam-isaac-sim places the shared /World/Cabinet prim at this frame: use the cabinet
            # origin (center of its base). The hinge offsets live in the kinematics files.
            "frame": frame((L.CABINET_FRONT_X + L.CABINET_DEPTH / 2, L.CABINET_Y, L.TABLE_TOP))}
-          for side in ("left", "right")],
+          for side in ()],  # open-front cabinet: no doors
         {"name": "wrist-cam", "api": "rdk:component:camera", "model": "viam-labs:isaac-sim:camera",
          "attributes": {"world": "world", "parent_prim": "/World/arm_1/panda_hand", "width": 1280,
                         "height": 720, "fov_deg": 55, "depth": True, "max_depth_m": 1.5},
@@ -131,13 +131,13 @@ def build(module_version, package_version):
                         "confidence_threshold_pct": 0.5, "mean_k": 5, "sigma": 1.25}},
         {"name": "simjam-test", "api": "rdk:service:generic", "model": "hackathons:plug-bot:simjam-test",
          "attributes": {"workflow": "plug-v3", "world": "world", "arm": "arm-1", "gripper": "gripper",
-                        "cabinet_left": "cabinet-left", "cabinet_right": "cabinet-right", "roller": "hopper-roller", "barcode": "pill-barcode",
+                        "roller": "hopper-roller", "barcode": "pill-barcode",
                         "wrist_camera": "wrist-cam", "shelf_camera": "shelf-cam", "schedule": "ABCDABC",
                         "pour_tcp_m": [0.30, -0.10, 1.12],
                         "bottle_detectors": {k: f"bottle-{k.lower()}-detector" for k in "ABCD"},
                         "cabinet_layout": {},
                         # Powered hinges until the robot door-pull arcs are recorded (cabinet_layout).
-                        "controller": {"doors": "motorized"}}},
+                        "controller": {"doors": "none"}}},
     ]
     model_info = ROOT / "assets/pill-station/build/v3/models/pill-classifier.json"
     if model_info.exists():

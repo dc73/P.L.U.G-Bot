@@ -29,6 +29,7 @@ from models.barcode import PILLS, render_label  # noqa: E402
 BUILD = ROOT / "assets/pill-station/build"
 OUT = BUILD / "v3"
 PACKAGE = "${packages.archive.plug-workcell-v3}/"
+NO_DOORS = True  # open-front cabinet: the shelves are obstacle components, no door joints
 CREAM = (0.90, 0.88, 0.82)
 STEEL = (0.25, 0.31, 0.34)
 LABEL_SIZE = (0.060, 0.032)  # card width (Y) and height (Z), meters
@@ -112,15 +113,19 @@ def author_cabinet(stage):
     origin = (L.CABINET_FRONT_X + depth / 2, L.CABINET_Y, L.TABLE_TOP)
     root = UsdGeom.Xform.Define(stage, "/World/Cabinet")
     root.AddTranslateOp().Set(Gf.Vec3d(*origin))
-    UsdPhysics.ArticulationRootAPI.Apply(root.GetPrim())
+    if not NO_DOORS:
+        UsdPhysics.ArticulationRootAPI.Apply(root.GetPrim())
     UsdGeom.Scope.Define(stage, "/World/Cabinet/Links")
     UsdGeom.Scope.Define(stage, "/World/Cabinet/Joints")
 
     housing = "/World/Cabinet/Links/housing"
+    if NO_DOORS:
+        housing = None
     # The housing panels and shelves are Viam obstacle components (layout.static_obstacles):
     # one shape for both Isaac's collider and Viam's planner. The housing link only anchors the doors.
-    body = link(stage, housing, (0, 0, 0), 9.0)
-    UsdPhysics.MassAPI(body.GetPrim()).CreateDiagonalInertiaAttr(Gf.Vec3f(0.3, 0.3, 0.3))
+    if housing:
+        body = link(stage, housing, (0, 0, 0), 9.0)
+        UsdPhysics.MassAPI(body.GetPrim()).CreateDiagonalInertiaAttr(Gf.Vec3f(0.3, 0.3, 0.3))
     # Viam builds obstacle colliders after it spawns the props, so the surfaces the vials
     # stand on also exist in the stage from the first physics step (invisible, collision only).
     UsdGeom.Scope.Define(stage, "/World/Supports")
@@ -128,10 +133,11 @@ def author_cabinet(stage):
         if name in ("table-top", "cabinet-floor", "cabinet-shelf"):
             support = cube(stage, f"/World/Supports/{name.replace('-', '_')}", center, size, (1, 1, 1))
             UsdGeom.Imageable(support).MakeInvisible()
-    fixed = UsdPhysics.FixedJoint.Define(stage, "/World/Cabinet/Joints/root_fixed")
-    fixed.CreateBody1Rel().SetTargets([housing])
+    if housing:
+        fixed = UsdPhysics.FixedJoint.Define(stage, "/World/Cabinet/Joints/root_fixed")
+        fixed.CreateBody1Rel().SetTargets([housing])
 
-    for side, sign in (("left", -1), ("right", 1)):
+    for side, sign in (() if NO_DOORS else (("left", -1), ("right", 1))):
         hinge_local = (-depth / 2 - t / 2, sign * width / 2, 0)
         door = f"/World/Cabinet/Links/door_{side}"
         link(stage, door, hinge_local, 0.9)

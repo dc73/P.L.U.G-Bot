@@ -155,6 +155,8 @@ class PlugController:
         self.log.append({"t_s": round(time.monotonic() - self.t0, 2), "step": step, **info})
 
     async def _doors(self):
+        if self.cfg["doors"] == "none" or self.svc.cabinet_left is None:
+            return [radians(L.DOOR_OPEN_DEG)] * 2  # open-front cabinet
         angles = []
         for door in (self.svc.cabinet_left, self.svc.cabinet_right):
             result = await door.do_command({"command": "get_joint_positions_radians"}, timeout=5)
@@ -205,6 +207,8 @@ class PlugController:
         doors = await self._doors()
         if min(doors) >= L.OPEN_ANGLE:
             return doors
+        if self.cfg["doors"] == "none" or self.svc.cabinet_left is None:
+            return await self._doors()
         if self.cfg["doors"] == "motorized":
             # Cabinet with powered hinges: drive both doors open and verify the measured angle.
             target = radians(L.DOOR_OPEN_DEG)
