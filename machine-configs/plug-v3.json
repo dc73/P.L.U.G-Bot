@@ -556,8 +556,8 @@
       "model": "viam-labs:isaac-sim:camera",
       "attributes": {
         "world": "world",
-        "width": 1280,
-        "height": 720,
+        "width": 960,
+        "height": 540,
         "fov_deg": 60,
         "depth": true,
         "max_depth_m": 3.0
@@ -1181,8 +1181,8 @@
       "model": "viam-labs:isaac-sim:camera",
       "attributes": {
         "world": "world",
-        "width": 1280,
-        "height": 720,
+        "width": 960,
+        "height": 600,
         "fov_deg": 60,
         "depth": false
       },
@@ -1469,7 +1469,7 @@
     {
       "name": "plug-workcell-v3",
       "type": "archive",
-      "version": "0.0.11",
+      "version": "0.0.10",
       "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-workcell-v3"
     }
   ],

@@ -376,19 +376,14 @@ def studio_backdrop(path):
     physics = UsdPhysics.Scene.Define(stage, "/World/Physics")
     physics.CreateGravityDirectionAttr(Gf.Vec3f(0, 0, -1))
     physics.CreateGravityMagnitudeAttr(9.81)
-    # Warm tone: a soft 4000 K fill from the dome and a 3200 K key, like indoor lamp light.
     dome = UsdLux.DomeLight.Define(stage, "/World/Light")
     dome.CreateIntensityAttr(850)
-    dome.CreateEnableColorTemperatureAttr(True)
-    dome.CreateColorTemperatureAttr(4000)
     key = UsdLux.DistantLight.Define(stage, "/World/KeyLight")
     key.CreateIntensityAttr(1500)
     key.CreateAngleAttr(1.0)
-    key.CreateEnableColorTemperatureAttr(True)
-    key.CreateColorTemperatureAttr(3200)
     key.AddRotateXYZOp().Set(Gf.Vec3f(35, 0, -40))
     # Same slab, pose and collision as the kitchen floor, so props settle identically.
-    cube(stage, "/World/floor", (0.35, 0.5, -0.035), (3.7, 3.6, 0.07), (0.56, 0.52, 0.47))
+    cube(stage, "/World/floor", (0.35, 0.5, -0.035), (3.7, 3.6, 0.07), (0.5, 0.5, 0.5))
     stage.GetRootLayer().Save()
 
 

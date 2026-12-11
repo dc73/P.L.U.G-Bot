@@ -24,8 +24,10 @@ PROPS = ROOT / "assets/pill-station/build/v3/plug-v3-props.json"
 LEAN_SIZES = {
     "labels-lower": (1920, 192), "labels-upper": (1920, 192),
     "wrist-cam": (640, 360), "shelf-cam": (480, 300),
-    "shelf-fisheye": (320, 200),
-    # camera-1 and overhead-cam stay at 1280x720: the Control tab upscales smaller frames into a blur.
+    "shelf-fisheye": (320, 200), "overhead-cam": (960, 540),
+    # camera-1 is the judges' view: 960x600 is sharp in the Control tab. At 1280x720 for both
+    # camera-1 and overhead-cam, the cloud GPU degraded the barcode cameras until no label decoded.
+    "camera-1": (960, 600),
 }
 
 
@@ -136,8 +138,7 @@ def build(module_version, package_version):
            "frame": {"parent": "world", "translation": dict(zip("xyz", L.mm(center))),
                      "geometry": {"type": "box", **dict(zip("xyz", L.mm(size)))}}}
           for name, center, size, color in L.static_obstacles()],
-        camera("camera-1", (-0.75, -0.95, 1.75), (0.35, 0.05, 0.95), depth=False, fov=60,
-               width=1280, height=720),
+        camera("camera-1", (-0.75, -0.95, 1.75), (0.35, 0.05, 0.95), depth=False, fov=60),
         {"name": "shelf-fisheye", "api": "rdk:component:camera", "model": "viam-labs:isaac-sim:camera",
          "attributes": {"world": "world", "prim_path": "/World/Sensors/shelf_fisheye",
                         "width": 1280, "height": 800}},
@@ -243,7 +244,7 @@ def write_kinematics():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--module-version", default="0.0.19")
-    parser.add_argument("--package-version", default="0.0.11")
+    parser.add_argument("--package-version", default="0.0.10")
     parser.add_argument("--render-hz", type=int, default=15,
                         help="render target per simulated second, e.g. 60 for two physics steps per frame")
     parser.add_argument("--lean-cameras", action=argparse.BooleanOptionalAction, default=True,

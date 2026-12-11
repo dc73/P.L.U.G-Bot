@@ -28,7 +28,7 @@ _src = (ROOT / "src/models/bench_motion.py").read_text()
 BM = {}
 exec(_src[_src.index("HOME = "):_src.index("class BenchMotion")], BM)  # constants only, no viam import
 
-DISPENSE_GAP = 0.045  # chute exit above the well centre, as in plug_controller.dispense
+DISPENSE_GAP = 0.07  # chute exit above the well centre; 0.045 put the hopper box on the tray dividers
 PICK_NAMES = ("OUT", "PRE", "GRASP", "LIFT", "BACK", "CLEAR")
 
 
@@ -96,14 +96,34 @@ def best_grasp(T, obs):
 
 
 def plan_bottle(letter):
-    """Pickup, pour and dispense joint paths for one bottle, all on one IK branch."""
+    """Try approach yaws until one gives a continuous pick, pour and dispense plan."""
+    errors = []
+    for yaw in (0, 10, -10, 20, -20, 30, -30, 35, -35):
+        try:
+            plan = plan_bottle_yaw(letter, yaw)
+            plan["approach_yaw_deg"] = yaw
+            return plan
+        except RuntimeError as error:
+            errors.append(f"yaw {yaw}: {str(error)[:60]}")
+    raise RuntimeError("; ".join(errors))
+
+
+def plan_bottle_yaw(letter, yaw_deg):
+    """Pickup, pour and dispense joint paths for one bottle, all on one IK branch.
+
+    The approach is A's, moved to this seat and turned by yaw_deg about the bottle axis."""
+    if letter == "A" and yaw_deg:
+        raise RuntimeError("A keeps its calibrated path")
     a_seat = np.array(L.bottle_position("A"))
-    shift = np.array(L.bottle_position(letter)) - a_seat
+    seat = np.array(L.bottle_position(letter))
+    c, s_ = math.cos(math.radians(yaw_deg)), math.sin(math.radians(yaw_deg))
+    Rz = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1]])
     seat_obs, carry_obs = obstacles(skip_vial=letter), obstacles(skip_vial=letter)
     target = {}
     for name in PICK_NAMES:
         T = hand(BM[name]).copy()
-        T[:3, 3] += shift
+        T[:3, :3] = Rz @ T[:3, :3]
+        T[:3, 3] = seat + Rz @ (T[:3, 3] - a_seat)
         target[name] = T
     if letter == "A":
         pick = {name: list(BM[name]) for name in PICK_NAMES}

@@ -32,6 +32,17 @@ class BenchTest(unittest.TestCase):
         self.assertIn("seat A", result["summary"])
         np.testing.assert_allclose(self.svc.arm.values, np.radians(HOME))
 
+    def test_soft_frame_and_unknown_code_are_rescanned(self):
+        frames = iter([
+            {"width": 100, "codes": [{"letter": None, "box": [10, 0, 40, 30]}]},  # misread, no pill
+            {"width": 100, "codes": [{"letter": "B", "box": [60, 0, 90, 30]}]},   # wrong seat, one frame
+            {"width": 100, "codes": [{"letter": "A", "box": [60, 0, 90, 30]}]},
+        ])
+        self.svc.label_reader.do_command.side_effect = lambda request, timeout: next(frames)
+        result = asyncio.run(self.trial.trial("tray", "A"))
+        self.assertTrue(result["passed"], result["summary"])
+        self.assertEqual(self.svc.label_reader.do_command.await_count, 3)
+
     def test_bin(self):
         result = asyncio.run(self.trial.trial("tray", "A"))
         self.assertTrue(result["passed"], result["summary"])
