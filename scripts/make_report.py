@@ -154,7 +154,7 @@ def main():
         "it lands is physics, and the test counts the tracked tablets in each well. The physical grasp and pour mode is "
         "implemented but not yet calibrated.", SMALL))
     story.append(p(
-        "One simulated Franka has a supplied pill hopper bolted to its hand. It opens a double-door cabinet, reads the "
+        "One simulated Franka has a supplied pill hopper bolted to its hand. It reaches into an open-front two-shelf cabinet, reads the "
         "EAN-13 barcode on the requested bottle with a wrist RGB-D camera, and verifies the pill against the weekly "
         "schedule. The full task then lifts the bottle, pours it into the wrist hopper, and drops one tablet per day "
         "into a labeled seven-well tray. Every step is measured: door angles, barcode reads, vial poses, and the "
@@ -178,9 +178,9 @@ def main():
     story.append(p("The scene", H2))
     story.append(table([
         ["Item", "Configuration"],
-        ["Robot", f"Franka Panda at {L.mm(L.ARM_BASE)} mm. The planner uses the pinned URDF. Home faces away from the cabinet, clear of both door sweeps."],
+        ["Robot", f"Franka Panda at {L.mm(L.ARM_BASE)} mm. The planner uses the pinned URDF. Home faces away from the cabinet."],
         ["Wrist hopper", "Supplied pill_hopper, emptied, with a position-driven roller, mounted on panda_hand. The gripper frame carries a 190 x 125 x 196 mm hopper box, so the planner keeps it clear."],
-        ["Cabinet", f"{L.CABINET_WIDTH:.2f} x {L.CABINET_DEPTH:.2f} x {L.CABINET_HEIGHT:.2f} m, two shelves, two doors (each a 1-joint Viam arm with its own kinematics), lit bays."],
+        ["Cabinet", f"{L.CABINET_WIDTH:.2f} x {L.CABINET_DEPTH:.2f} x {L.CABINET_HEIGHT:.2f} m, open front (doors removed), two shelves, lit bays."],
         ["Bottles", "Two per shelf, 0.30 m apart: A and B on the lower shelf, C and D on the upper. Each has an EAN-13 label card."],
         ["Pill tray", "Seven wells (MON to SUN cards) at y = -0.415 m, with ArUco tags 10 and 11 at both ends for camera calibration."],
         ["Cameras", "wrist-cam RGB-D, shelf-cam RGB-D, overhead-cam RGB-D, shelf-fisheye (190 deg fisheye prim), camera-1 overview, wrist-cam-labels (barcode overlay)."],
