@@ -13,10 +13,25 @@ P.L.U.G Bot is a Viam Sim Jam project for Isaac Sim. The cabinet workcell uses o
 
 The earlier rail workcell remains available as a separate draft with a fixed roller and QR-labeled tokens.
 
-## v3 workcell (new): start here
+## Run the v3 demo in Plug
+
+Open **Control → simjam-test**. Send each command separately. Watch **camera-1** for the Franka and **overhead-cam** for the bins. Use the open-front configuration in [plug-v3.json](machine-configs/plug-v3.json) with module 0.0.15 and archive 0.0.8.
+
+| DoCommand | What to expect |
+| --- | --- |
+| `{"command":"reset"}` | Return to the v3 home pose and reload six colored 6 mm simulated tablets per vial. |
+| `{"command":"run","mode":"tray","schedule":"AB"}` | Move over Monday and Tuesday in order. Turn the roller a quarter turn per tablet and check each landing. |
+| `{"command":"status"}` | Inspect the result, measured joints, roller angles and tablet positions in meters. |
+| `{"command":"reset"}` then `{"command":"run","mode":"pick"}` | Attempt a physical grasp of red vial A, lift, withdrawal and return to its seat. This trial is experimental. |
+
+The tray trial accepts one to seven letters, starting Monday. Each letter selects a known vial A–D. It checks alignment and roller feedback before scripting a single tablet from its vial to the chute exit. Isaac simulates the fall and the controller checks tracked tablet poses. This trial isolates dispensing and skips identification. Use `identify` for barcode checks. The complete physical pour remains unverified.
+
+[Live Monday landing](docs/plug-monday.jpg) · [Live shelf approach](docs/plug-approach.jpg)
+
+## v3 workcell
 
 The v3 scene uses:
-- a double-door cabinet with two shelves and lit bays;
+- an open-front cabinet with two shelves and lit bays;
 - four EAN-13-labeled bottles, two per shelf;
 - the supplied pill hopper bolted to the Franka's hand;
 - wrist RGB-D, shelf RGB-D, overhead RGB-D, and fisheye cameras.

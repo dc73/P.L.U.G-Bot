@@ -1319,7 +1319,7 @@
       "type": "registry",
       "name": "hackathons_plug-bot",
       "module_id": "hackathons:plug-bot",
-      "version": "0.0.13"
+      "version": "0.0.15"
     },
     {
       "type": "registry",

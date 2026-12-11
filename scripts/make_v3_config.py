@@ -206,7 +206,7 @@ def write_kinematics():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--module-version", default="0.0.13")
+    parser.add_argument("--module-version", default="0.0.15")
     parser.add_argument("--package-version", default="0.0.8")
     parser.add_argument("--live", type=Path, help="live config JSON to copy kinematics_url from")
     parser.add_argument("--out", type=Path, default=ROOT / "machine-configs/plug-v3.json")

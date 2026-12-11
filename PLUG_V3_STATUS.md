@@ -1,12 +1,18 @@
 # P.L.U.G Bot v3: what is done and what is left
 
-Status as of December 11, 2026, 3:10 PM EST. This file covers the v3 workcell:
+## December 11, 2026 update
+
+Use the [live demo instructions](README.md#run-the-v3-demo-in-plug) first. Earlier trials below used different doors and poses. The current shelf is open. Archive 0.0.8 contains 24 tracked tablets with 3 mm collision radii and matching colored meshes. The arm starts facing forward with the hopper turned clear of the shelf. Physics runs at a 120 Hz simulation step with one render per 24 steps.
+
+In the live single-drop trial, the roller reached 89.5° and the red tablet settled at (0.00014, −0.41464, 0.75900) m in Monday’s well. See [overhead evidence](docs/plug-monday.jpg). The transfer from vial to chute was scripted. The [physical pickup approach](docs/plug-approach.jpg) stalled before finger closure. At the PRE waypoint joint 6 settled near 87° versus 99.4° requested. Inspect the bracket and link clearance before advancing the grasp. No extraction or physical pour has passed.
+
+## Earlier workcell history
 - the wrist-mounted pill hopper from `pill_hopper-20261211T180935Z-1-001.zip`;
 - a larger double-door cabinet with two bottles on each shelf;
 - barcode-labeled bottles;
 - RGB-D and fisheye cameras.
 
-[CLAUDE.md](CLAUDE.md) records the older single-door workcell, which is still deployed on Plug.
+[CLAUDE.md](CLAUDE.md) records the older single-door workcell, which predates the v3 deployment.
 
 The judging rubric drives the priorities:
 

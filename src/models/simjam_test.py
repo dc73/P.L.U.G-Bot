@@ -17,6 +17,7 @@ from viam.services.vision import Vision
 from viam.utils import struct_to_dict
 
 from . import layout
+from .bench_motion import BenchMotion
 from .cabinet_workflow import cabinet_to_tray
 from .plug_controller import PlugController
 
@@ -49,9 +50,9 @@ V3_RESOURCES = {
 }
 REQUEST_FORMAT = {
     "reset": {"command": "reset"},
-    "run": {"command": "run", "mode": "dispense (default) | identify | full",
+    "run": {"command": "run", "mode": "dispense (default) | identify | full | pick | tray",
             "prescription": {"MON": "AB", "TUE": "C", "WED": "AD", "THU": "B", "FRI": "AC", "SAT": "D", "SUN": "BC"},
-            "schedule": "full mode only, e.g. ABCDABC",
+            "schedule": "full or tray, e.g. ABCDABC",
             "force_seat": "optional A-D: pick this seat whatever the schedule says (wrong-pill test)"},
     "status": {"command": "status"},
     "describe": {"command": "describe"},
@@ -258,7 +259,10 @@ class SimJamTest(Generic, EasyResource):
                 if self.workflow == "plug-v3":
                     mode = command.get("mode", "dispense")
                     seat = command.get("force_seat")
-                    if mode == "identify":
+                    if mode in ("pick", "tray"):
+                        self.last_result = await BenchMotion(self, self.controller_settings).trial(
+                            mode, str(command.get("schedule", "A")).upper())
+                    elif mode == "identify":
                         self.last_result = await self.identify()
                     elif mode == "dispense":
                         from .plug_controller import PRESCRIPTION

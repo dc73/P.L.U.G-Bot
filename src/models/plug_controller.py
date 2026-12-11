@@ -58,7 +58,7 @@ def ov_to_rot(o_x, o_y, o_z, theta) -> np.ndarray:
     n = np.linalg.norm([o_x, o_y, o_z])
     o_x, o_y, o_z = o_x / n, o_y / n, o_z / n
     lat = acos(max(-1.0, min(1.0, o_z)))
-    lon = atan2(o_y, o_x) if 1 - abs(o_z) > 1e-6 else 0.0
+    lon = atan2(o_y, o_x) if 1 - abs(o_z) > 1e-4 else 0.0
     th = radians(theta)
 
     def rz(a):
@@ -351,7 +351,7 @@ class PlugController:
         current = (await self.svc.roller.do_command({"command": "get_joint_positions_radians"}, timeout=5))["values"][0]
         target = current + radians(degrees_)
         await self.svc.roller.do_command({"command": "set_joint_targets_radians", "values": [target]}, timeout=5)
-        deadline = time.monotonic() + 6
+        deadline = time.monotonic() + 35
         while time.monotonic() < deadline:
             now = (await self.svc.roller.do_command({"command": "get_joint_positions_radians"}, timeout=5))["values"][0]
             if abs(now - target) < radians(4):
@@ -407,10 +407,7 @@ class PlugController:
         well = L.WELLS[day_index]
         self._mark("dispense", day=DAYS[day_index], pill=letter)
         point = await self._chute_over(well)
-        try:
-            angle = await self._roller_step()
-        except StepFailed as error:
-            angle = f"roller: {error}"
+        angle = await self._roller_step()
         tablet = next((f"tablet-{letter.lower()}-{n}" for n in range(1, 7)
                        if f"tablet-{letter.lower()}-{n}" not in used), None)
         if tablet is None:
