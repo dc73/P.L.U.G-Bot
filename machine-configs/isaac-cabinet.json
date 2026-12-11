@@ -845,9 +845,51 @@
             ],
             "size": 1,
             "type": "cube"
+          },
+          {
+            "name": "dock-left",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.05,
+              0.012,
+              0.04800000000000004
+            ],
+            "position": [
+              0.25,
+              -0.2155,
+              0.774
+            ],
+            "color": [
+              0.23,
+              0.25,
+              0.27
+            ],
+            "fixed": true
+          },
+          {
+            "name": "dock-right",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.05,
+              0.012,
+              0.04800000000000004
+            ],
+            "position": [
+              0.25,
+              -0.2645,
+              0.774
+            ],
+            "color": [
+              0.23,
+              0.25,
+              0.27
+            ],
+            "fixed": true
           }
         ],
-        "usd_stage": "${packages.archive.plug-cabinet-workcell}/cabinet-viam.usda",
+        "usd_stage": "${packages.archive.plug-supplied-dispenser-workcell}/cabinet-supplied-viam.usda",
         "world_state_store": "world_state_store"
       },
       "model": "viam-labs:isaac-sim:world",
@@ -984,9 +1026,9 @@
     {
       "api": "rdk:component:arm",
       "attributes": {
-        "end_effector_prim": "/World/DockedHopper/Links/roller",
+        "end_effector_prim": "/World/DockedHopper/Links/metering_roller",
         "joint_names": [
-          "feeder_roller"
+          "roller_joint"
         ],
         "prim_path": "/World/DockedHopper",
         "visual_models": true,
@@ -997,7 +1039,7 @@
         "translation": {
           "x": 250,
           "y": -240,
-          "z": 751
+          "z": 798
         }
       },
       "model": "viam-labs:isaac-sim:arm",
@@ -1043,10 +1085,10 @@
   ],
   "packages": [
     {
-      "name": "plug-cabinet-workcell",
-      "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-cabinet-workcell",
+      "name": "plug-supplied-dispenser-workcell",
+      "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-supplied-dispenser-workcell",
       "type": "archive",
-      "version": "0.0.3"
+      "version": "0.0.1"
     }
   ],
   "services": [

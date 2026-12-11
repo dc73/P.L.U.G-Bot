@@ -9,6 +9,7 @@ from pxr import Gf, Usd, UsdGeom, UsdPhysics
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "assets/pill-station/build"
 COLORS = "ABCD"
+DISPENSER_POSE = (0.25, -0.24, 0.798)
 WELLS = [(0.45 + 0.061 * day, -0.29, 0.75) for day in range(7)]
 
 
@@ -17,17 +18,10 @@ def main():
     shutil.copyfile(
         ROOT / "assets/cabinet/build/isaac/model.usdc", BUILD / "cabinet.usdc"
     )
-    tool = Usd.Stage.Open(str(BUILD / "hopper-tool.usdc"))
-    deployed = Usd.Stage.Open(tool.Flatten())
-    for prim in list(deployed.Traverse()):
-        if prim.IsA(UsdPhysics.FixedJoint):
-            joint = UsdPhysics.FixedJoint(prim)
-            if not (
-                joint.GetBody0Rel().GetTargets() and joint.GetBody1Rel().GetTargets()
-            ):
-                prim.SetActive(False)
-    UsdPhysics.ArticulationRootAPI.Apply(deployed.GetPrimAtPath("/Asset/Links/housing"))
-    deployed.GetRootLayer().Export(str(BUILD / "detachable-hopper.usdc"))
+    shutil.copyfile(
+        ROOT / "assets/pill-station/source/dispenser.usdc",
+        BUILD / "supplied-dispenser.usdc",
+    )
 
     stage = Usd.Stage.CreateNew(str(BUILD / "cabinet-workcell.usda"))
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
@@ -72,7 +66,11 @@ def main():
             f"./bottle-{letter}.usdc",
             (0.75, 0.07 + 0.08 * i, 0.769),
         )
-    place("DockedHopper", "./detachable-hopper.usdc", (0.25, -0.24, 0.751))
+    place("DockedHopper", "./supplied-dispenser.usdc", DISPENSER_POSE)
+    for side, sign in (("Left", 1), ("Right", -1)):
+        x, y, z = DISPENSER_POSE
+        box(f"Dock_{side}", (x, y + sign * 0.0245, 0.75 + (z - 0.75) / 2),
+            (0.050, 0.012, z - 0.75), (0.23, 0.25, 0.27))
 
     # Individual wells have an open top and a real collidable floor and rim.
     for index, (x, y, z) in enumerate(WELLS, start=1):
@@ -94,12 +92,12 @@ def main():
     stage.GetRootLayer().Save()
     # Viam publishes configured props to its 3D viewer. Keep their geometry in
     # the local preview and let Viam spawn the same shapes in the cloud stage.
-    cloud_stage = BUILD / "cabinet-viam.usda"
+    cloud_stage = BUILD / "cabinet-supplied-viam.usda"
     stage.GetRootLayer().Export(str(cloud_stage))
     cloud = Usd.Stage.Open(str(cloud_stage))
     for prim in list(cloud.GetDefaultPrim().GetChildren()):
         name = prim.GetName()
-        if name == "Worktable" or name.startswith(("Well_", "Leg_")):
+        if name == "Worktable" or name.startswith(("Well_", "Leg_", "Dock_")):
             cloud.RemovePrim(prim.GetPath())
     cloud.GetRootLayer().Save()
     (BUILD / "cabinet-viam-props.json").write_text(json.dumps(fixed_props, indent=2) + "\n")

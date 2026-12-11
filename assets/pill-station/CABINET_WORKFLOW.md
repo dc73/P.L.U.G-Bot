@@ -1,10 +1,10 @@
 # Cabinet to individual pill wells
 
-The local workcell starts with four supplied bottle colors on the shelf behind the closed kitchen cabinet door. Seven separate wells sit on the table. The hopper starts in its table dock. The Franka opens the door, checks the four shelf camera regions for the requested bottle color, takes that bottle out, and tips it into the docked hopper. The robot sets the bottle down, grips the hopper's grasp tab as its tool, and dispenses over one well per gate cycle. One supplied bottle holds six tablets.
+The workcell starts with four supplied bottle colors on the shelf behind the closed kitchen cabinet door and seven separate wells on the table. The supplied dispenser sits on two supports that clear its bottom outlet. It has a `roller_joint` position drive and a `dispense_tip` outlet. The intended sequence opens the cabinet, checks the shelf camera for the requested bottle, and tips that bottle into the dispenser. Using the dispenser as the Franka's tool still requires a calibrated grasp or attachment. One supplied bottle holds six tablets.
 
 ## Local Isaac view
 
-Build the station assets following [the pill-station README](README.md), including the hopper prototype, and compile the [cabinet asset](../../training/README.md). Then run:
+Build the colored station assets following [the pill-station README](README.md) and compile the [cabinet asset](../../training/README.md). Then run:
 
 ```sh
 python scripts/build_cabinet_workcell.py
@@ -14,9 +14,11 @@ python scripts/build_cabinet_workcell.py
 
 The preview uses the cabinet hinge drive to show the open shelf. This is a scene and physics check. In the robot workflow the Franka must grasp the handle and pull the door open.
 
+Use `scripts/run_cabinet_motion.py` with Isaac Sim Python to solve and exercise the Franka's handle approach, finger closure, and pull. Use `--plan-only` for the inverse-kinematics check or `--gui` to watch the attempt. The script measures the resulting hinge angle and requires at least 70°.
+
 ## Viam workflow configuration
 
-Select `"workflow": "cabinet-to-tray"` on `simjam-test` once the Isaac machine has the named resources and the motion calibration below. Call `{"command":"reset"}`, then `{"command":"run","bottle":"B"}`. The sequence confirms 70° of hinge travel, rejects ambiguous shelf colors, checks grip state during transfer, and counts tracked tablets in each well. The hopper uses a detachable housing with a grasp tab and a separate `feeder_roller` drive.
+Select `"workflow": "cabinet-to-tray"` on `simjam-test` once the Isaac machine has the named resources and the motion calibration below. Call `{"command":"reset"}`, then `{"command":"run","bottle":"B"}`. The sequence confirms 70° of hinge travel, rejects ambiguous shelf colors, checks grip state during transfer, and counts tracked tablets in each well.
 
 The workflow uses the existing `world`, `gripper`, `motion`, and `roller` attributes and adds `cabinet` (an arm resource exposing the hinge joint) and `cabinet_camera` (the shelf camera). The `cabinet_layout` attribute contains these calibrated paths:
 

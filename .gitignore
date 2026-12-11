@@ -45,3 +45,4 @@ viam.json
 # Supplied flattened source USDs for the pill station
 !assets/pill-station/source/bottle.usdc
 !assets/pill-station/source/tray.usdc
+!assets/pill-station/source/dispenser.usdc
