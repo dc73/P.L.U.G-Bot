@@ -66,21 +66,26 @@ class BenchMotion(PlugController):
             if not wanted:
                 continue
             self._mark(f"scan {bay}")
-            for _ in range(3):
+            seen = []
+            for _ in range(4):
                 result = await reader.do_command({"command": "scan", "camera": f"labels-{bay}"}, timeout=20)
-                observed = {}
+                observed, conflict = {}, None
                 for item in result["codes"]:
+                    if item.get("letter") is None:
+                        continue  # a checksum-valid misread of no known pill: noise, not a bottle
                     # Facing +X, the negative-Y seat is on the right of the image.
                     seat = seats[0] if sum(item["box"][::2]) > result["width"] else seats[1]
                     if item["letter"] != seat or seat in observed:
-                        raise StepFailed(f"unexpected or ambiguous label at seat {seat}")
+                        conflict = f"{item['letter']} at seat {seat}"
                     observed[seat] = item
-                if wanted.issubset(observed):
+                seen.append(conflict or sorted(observed))
+                if conflict is None and wanted.issubset(observed):
                     metrics["barcodes"].update(observed)
                     break
-                await asyncio.sleep(.3)
+                await asyncio.sleep(.5)  # a freshly woken camera can return one soft frame
             else:
-                raise StepFailed(f"unreadable label on {bay} shelf")
+                metrics.setdefault("label_frames", {})[bay] = seen
+                raise StepFailed(f"wrong or unreadable label on {bay} shelf: {seen}")
 
     async def joints(self):
         result = await self.svc.arm.do_command({"command": "get_joint_positions_radians"}, timeout=10)

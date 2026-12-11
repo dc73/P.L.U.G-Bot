@@ -139,6 +139,8 @@ def _detect(image: np.ndarray) -> tuple[list[tuple[str, np.ndarray]], int]:
 
 def _variants(crop: np.ndarray):
     yield crop, 1.0
+    # The first frame after an idle RTX camera resumes can blur adjacent bars.
+    yield cv2.addWeighted(crop, 2, cv2.GaussianBlur(crop, (0, 0), 1.5), -1, 0), 1.0
     yield cv2.resize(crop, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC), 2.0
     yield cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(crop), 1.0
     for scale in (1.0, 0.5, 0.25):

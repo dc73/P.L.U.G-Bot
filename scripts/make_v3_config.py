@@ -20,6 +20,28 @@ from models.plug_controller import rot_to_ov  # noqa: E402
 
 PROPS = ROOT / "assets/pill-station/build/v3/plug-v3-props.json"
 
+# Keep horizontal EAN-13 resolution. Only crop the redundant vertical field.
+LEAN_SIZES = {
+    "labels-lower": (1920, 192), "labels-upper": (1920, 192),
+    "wrist-cam": (640, 360), "shelf-cam": (480, 300),
+    "shelf-fisheye": (320, 200),
+    # camera-1 and overhead-cam stay at 1280x720: the Control tab upscales smaller frames into a blur.
+}
+
+
+def tune_rendering(config, render_hz, lean_cameras):
+    """Change rendering only. A faster render target can slow wall-clock physics."""
+    if render_hz <= 0 or 120 % render_hz:
+        raise ValueError("render rate must be a positive divisor of 120 Hz")
+    for component in config["components"]:
+        name, attrs = component["name"], component["attributes"]
+        if name == "world":
+            attrs["rendering_dt"] = 1 / render_hz
+            if lean_cameras:
+                attrs["camera_idle_sec"] = 0.75
+        elif lean_cameras and name in LEAN_SIZES:
+            attrs["width"], attrs["height"] = LEAN_SIZES[name]
+
 
 def look_at(eye, target):
     """Camera rotation: Z toward the target, Y as close to world -Z as possible."""
@@ -114,7 +136,8 @@ def build(module_version, package_version):
            "frame": {"parent": "world", "translation": dict(zip("xyz", L.mm(center))),
                      "geometry": {"type": "box", **dict(zip("xyz", L.mm(size)))}}}
           for name, center, size, color in L.static_obstacles()],
-        camera("camera-1", (-0.75, -0.95, 1.75), (0.35, 0.05, 0.95), depth=False, fov=60),
+        camera("camera-1", (-0.75, -0.95, 1.75), (0.35, 0.05, 0.95), depth=False, fov=60,
+               width=1280, height=720),
         {"name": "shelf-fisheye", "api": "rdk:component:camera", "model": "viam-labs:isaac-sim:camera",
          "attributes": {"world": "world", "prim_path": "/World/Sensors/shelf_fisheye",
                         "width": 1280, "height": 800}},
@@ -219,13 +242,18 @@ def write_kinematics():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--module-version", default="0.0.17")
-    parser.add_argument("--package-version", default="0.0.9")
+    parser.add_argument("--module-version", default="0.0.19")
+    parser.add_argument("--package-version", default="0.0.11")
+    parser.add_argument("--render-hz", type=int, default=15,
+                        help="render target per simulated second, e.g. 60 for two physics steps per frame")
+    parser.add_argument("--lean-cameras", action=argparse.BooleanOptionalAction, default=True,
+                        help="reduce camera pixels and pause unused sensors sooner")
     parser.add_argument("--live", type=Path, help="live config JSON to copy kinematics_url from")
     parser.add_argument("--out", type=Path, default=ROOT / "machine-configs/plug-v3.json")
     args = parser.parse_args()
     write_kinematics()
     config = build(args.module_version, args.package_version)
+    tune_rendering(config, args.render_hz, args.lean_cameras)
     kinematics = None
     if args.live:
         live = json.loads(args.live.read_text())

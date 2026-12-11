@@ -3,7 +3,7 @@
 Run with a Python that has OpenUSD, NumPy, and OpenCV, after
 ``scripts/build_pill_station.py``. Writes ``assets/pill-station/build/v3``:
 
-- ``plug-v3.usda``: cloud stage (kitchen, cabinet, lights, calibration board,
+- ``plug-v3.usda``: cloud stage (plain studio or kitchen backdrop, cabinet, lights, calibration board,
   fisheye sensor prim). Viam spawns the table, wells, vials, and tablets as props.
 - ``plug-v3-local.usda``: the same stage plus those props, for local Isaac checks.
 - ``wrist-hopper.usdc``: the supplied pill hopper, emptied, with a position drive.
@@ -366,13 +366,46 @@ def props(stage_local):
     return fixed + tracked
 
 
+def studio_backdrop(path):
+    """Plain Isaac-style stage: physics, the kitchen's floor slab, a dome and a key light."""
+    stage = Usd.Stage.CreateNew(str(path))
+    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
+    UsdGeom.SetStageMetersPerUnit(stage, 1)
+    world = UsdGeom.Xform.Define(stage, "/World")
+    stage.SetDefaultPrim(world.GetPrim())
+    physics = UsdPhysics.Scene.Define(stage, "/World/Physics")
+    physics.CreateGravityDirectionAttr(Gf.Vec3f(0, 0, -1))
+    physics.CreateGravityMagnitudeAttr(9.81)
+    # Warm tone: a soft 4000 K fill from the dome and a 3200 K key, like indoor lamp light.
+    dome = UsdLux.DomeLight.Define(stage, "/World/Light")
+    dome.CreateIntensityAttr(850)
+    dome.CreateEnableColorTemperatureAttr(True)
+    dome.CreateColorTemperatureAttr(4000)
+    key = UsdLux.DistantLight.Define(stage, "/World/KeyLight")
+    key.CreateIntensityAttr(1500)
+    key.CreateAngleAttr(1.0)
+    key.CreateEnableColorTemperatureAttr(True)
+    key.CreateColorTemperatureAttr(3200)
+    key.AddRotateXYZOp().Set(Gf.Vec3f(35, 0, -40))
+    # Same slab, pose and collision as the kitchen floor, so props settle identically.
+    cube(stage, "/World/floor", (0.35, 0.5, -0.035), (3.7, 3.6, 0.07), (0.56, 0.52, 0.47))
+    stage.GetRootLayer().Save()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hopper", type=Path, required=True,
                         help="pill_hopper/export/isaac/model.usdc from the supplied zip")
+    parser.add_argument("--backdrop", choices=("plain", "kitchen"), default="plain",
+                        help="plain: floor and studio lights only; kitchen: the walls and counters")
     args = parser.parse_args()
     (OUT / "labels").mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / "assets/kitchen/kitchen.usda", OUT / "kitchen.usda")
+    (OUT / "kitchen.usda").unlink(missing_ok=True)
+    (OUT / "studio.usda").unlink(missing_ok=True)
+    if args.backdrop == "kitchen":
+        shutil.copyfile(ROOT / "assets/kitchen/kitchen.usda", OUT / "kitchen.usda")
+    else:
+        studio_backdrop(OUT / "studio.usda")
     wrist_hopper(args.hopper)
 
     stage = Usd.Stage.CreateNew(str(OUT / "plug-v3.usda"))
@@ -380,7 +413,7 @@ def main():
     UsdGeom.SetStageMetersPerUnit(stage, 1)
     world = UsdGeom.Xform.Define(stage, "/World")
     stage.SetDefaultPrim(world.GetPrim())
-    world.GetPrim().GetReferences().AddReference("./kitchen.usda")
+    world.GetPrim().GetReferences().AddReference(f"./{args.backdrop.replace('plain', 'studio')}.usda")
     author_cabinet(stage)
     board = calibration_board(stage)
     tray_tags = tray_markings(stage)

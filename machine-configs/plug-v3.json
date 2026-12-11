@@ -316,8 +316,8 @@
           }
         ],
         "physics_dt": 0.008333333333333333,
-        "rendering_dt": 0.2,
-        "camera_idle_sec": 2,
+        "rendering_dt": 0.06666666666666667,
+        "camera_idle_sec": 0.75,
         "render_quality": "performance"
       }
     },
@@ -436,8 +436,8 @@
       "attributes": {
         "world": "world",
         "parent_prim": "/World/arm_1/panda_hand",
-        "width": 1280,
-        "height": 720,
+        "width": 640,
+        "height": 360,
         "fov_deg": 55,
         "depth": true,
         "max_depth_m": 1.5
@@ -467,7 +467,7 @@
       "attributes": {
         "world": "world",
         "width": 1920,
-        "height": 400,
+        "height": 192,
         "fov_deg": 94,
         "depth": false,
         "near_clip_m": 0.1
@@ -497,7 +497,7 @@
       "attributes": {
         "world": "world",
         "width": 1920,
-        "height": 400,
+        "height": 192,
         "fov_deg": 94,
         "depth": false,
         "near_clip_m": 0.1
@@ -526,8 +526,8 @@
       "model": "viam-labs:isaac-sim:camera",
       "attributes": {
         "world": "world",
-        "width": 960,
-        "height": 600,
+        "width": 480,
+        "height": 300,
         "fov_deg": 80,
         "depth": true,
         "max_depth_m": 3.0
@@ -1181,8 +1181,8 @@
       "model": "viam-labs:isaac-sim:camera",
       "attributes": {
         "world": "world",
-        "width": 960,
-        "height": 600,
+        "width": 1280,
+        "height": 720,
         "fov_deg": 60,
         "depth": false
       },
@@ -1211,8 +1211,8 @@
       "attributes": {
         "world": "world",
         "prim_path": "/World/Sensors/shelf_fisheye",
-        "width": 1280,
-        "height": 800
+        "width": 320,
+        "height": 200
       }
     },
     {
@@ -1450,7 +1450,7 @@
       "type": "registry",
       "name": "hackathons_plug-bot",
       "module_id": "hackathons:plug-bot",
-      "version": "0.0.17"
+      "version": "0.0.19"
     },
     {
       "type": "registry",
@@ -1469,7 +1469,7 @@
     {
       "name": "plug-workcell-v3",
       "type": "archive",
-      "version": "0.0.9",
+      "version": "0.0.11",
       "package": "6d6c7293-bc67-43e4-9c8b-31c76aac27d3/plug-workcell-v3"
     }
   ],

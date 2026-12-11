@@ -86,6 +86,11 @@ class BarcodeTest(unittest.TestCase):
         self.assertEqual([r["letter"] for r in results], ["C"])
         self.assertGreater(results[0]["box"][0], 1200)
 
+    def test_upper_camera_wakeup(self):
+        frame = cv2.imread(str(Path(__file__).resolve().parents[1] / "docs/upper-wakeup.jpg"))
+        self.assertEqual([r["letter"] for r in decode(frame)], ["D", "C"])
+        self.assertEqual([r["letter"] for r in decode(frame, (.5, 0, 1, 1))], ["C"])
+
     def test_garbage_returns_nothing(self):
         rng = np.random.default_rng(3)
         noise = rng.integers(0, 256, (480, 640, 3), dtype=np.uint8)
