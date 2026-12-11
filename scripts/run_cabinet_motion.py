@@ -177,10 +177,12 @@ def run(app, args):
     waypoints, forward = plan(links, hand_offset, BASE, pivot, handle, max_angle)
     print(f"Planned {len(waypoints)} Franka waypoints with {max_angle}° of pull", flush=True)
     if args.joint_path:
+        final_approach = forward(waypoints[2])[:3, 3] - BASE
         args.joint_path.write_text(json.dumps({
             "home": HOME,
             "approach": np.rad2deg(waypoints[:3]).tolist(),
             "pull": np.rad2deg(waypoints[3:]).tolist(),
+            "hand_target_mm": (final_approach * 1000).tolist(),
         }, indent=2) + "\n")
     if args.plan_only:
         return

@@ -18,6 +18,13 @@ Use `scripts/run_cabinet_motion.py` with Isaac Sim Python to solve and exercise 
 
 ## Viam workflow configuration
 
+To check just the door motion on Plug, export the local joint path, then replay it using the same cabinet scene and Franka placement. Set `VIAM_API_KEY` and `VIAM_API_KEY_ID` for the machine. The replay checks the grasp and hinge angle and resets the scene when it ends.
+
+```sh
+/path/to/isaac/python scripts/run_cabinet_motion.py --plan-only --joint-path cabinet-path.json
+venv/bin/python scripts/replay_cabinet_motion.py plug-main.npt87cjkka.viam.cloud cabinet-path.json
+```
+
 Select `"workflow": "cabinet-to-tray"` on `simjam-test` once the Isaac machine has the named resources and the motion calibration below. Call `{"command":"reset"}`, then `{"command":"run","bottle":"B"}`. The sequence confirms 70° of hinge travel, rejects ambiguous shelf colors, checks grip state during transfer, and counts tracked tablets in each well.
 
 The workflow uses the existing `world`, `gripper`, `motion`, and `roller` attributes and adds `cabinet` (an arm resource exposing the hinge joint) and `cabinet_camera` (the shelf camera). The `cabinet_layout` attribute contains these calibrated paths:
@@ -27,4 +34,4 @@ The workflow uses the existing `world`, `gripper`, `motion`, and `roller` attrib
 - `pour_into_hopper`, `set_bottle_down`, `bottle_retreat`, `hopper_grasp`, `hopper_lift`, and `dock_hopper`
 - One `wells` entry per planned dispense, with `name`, `waypoints`, and its world-space `center_m`
 
-Paths are lists of Viam pose objects in world coordinates. Use millimeters for pose translations and meters for the well center. For Viam pose verification, configure each tablet as a distinct named USD prop, initially placed inside its associated single-body vial. The local preview composes each loaded bottle and its six bodies in one reference. A cloud rollout still needs asset deployment, camera crops, waypoint calibration, and validation of pouring and tool pickup.
+Paths are lists of Viam pose objects in world coordinates. Use millimeters for pose translations and meters for the well center. For Viam pose verification, configure each tablet as a distinct named USD prop, initially placed inside its associated single-body vial. The local preview composes each loaded bottle and its six bodies in one reference. The full workflow still needs bottle selection crops, extraction and transfer waypoints, and validation of pouring and tool pickup.
